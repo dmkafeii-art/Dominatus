@@ -12,6 +12,10 @@ Update this file when you stop working. Newest first. Keep it short: the details
 
 - Astra Militarum cobalt UI accent `#528fff` and Korthax markers now committed directly to `main` at Kafeii's request. Regimental base colour `#0047ab`; pale blue label `#b6d3ff`. Preserve these values when merging the earlier War Room branches; their older colour edits may conflict. Other faction colours unchanged.
 
+## 2026-12-07, Nova — visible cobalt and mobile header
+
+- Main now has explicit `data-faction` styling for Astra honours, force cards, transmissions and faction labels, plus the mobile navigation grid. Preserve these changes when merging the earlier War Room branches. Static source checks passed; live browser and Pages workflow verification unavailable (no workflow runs/status returned).
+
 ## Open branches
 
 | Branch | Owner | What | Touches | State |
