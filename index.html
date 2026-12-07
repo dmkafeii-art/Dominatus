@@ -925,6 +925,44 @@ const cardReference=[
   ['Natural Leader','skill','One CHARACTER. Friendly units within 9" that are not Below Half-strength pass Battle-shock tests automatically. If it is your Warlord, they also gain +1 Leadership.','Un CHARACTER. Las unidades amigas a 9" o menos que no estén Below Half-strength pasan automáticamente los tests de Battle-shock. Si es tu Warlord, además ganan +1 de Liderazgo.']
 ];
 
+/* Named commanders, units and vehicles. Only what CANON.md says: no invented ranks,
+   fates or loadouts. `status` is optional (the latest recorded state). `match` lists the
+   words that find a record in the narrative; leave it out to match the English name.
+   Where each record appears (battles, dispatches, transmissions) is found automatically. */
+const records=[
+  {id:'kafeii-bloise',faction:'astra',kind:'commander',
+    name:['High Commander Kafeii Bloise','Alto Comandante Kafeii Bloise'],
+    role:['Directs the defence from Vardos Planetary Command','Dirige la defensa desde el Mando Planetario de Vardos'],
+    match:['Kafeii Bloise']},
+  {id:'garran-draev',faction:'astra',kind:'commander',
+    name:['Major Garran Draev','Mayor Garran Draev'],
+    role:['Armoured command, from a Leman Russ','Mando blindado, desde un Leman Russ'],
+    match:['Draev']},
+  {id:'helena-veyr',faction:'astra',kind:'commander',
+    name:['Commissar Helena Veyr','Comisaria Helena Veyr'],
+    role:['Warlord of the 500-point reserve','Señora de la guerra de la reserva de 500 puntos'],
+    match:['Veyr']},
+  {id:'krag-da-killa',faction:'orks',kind:'commander',
+    name:['Warboss Krag da Killa','Warboss Krag da Killa'],
+    role:['Leads the Waaagh!','Lidera la Waaagh!'],
+    status:['Still at large','Sigue suelto'],
+    match:['Krag da Killa']},
+  {id:'baatar-khan',faction:'scars',kind:'commander',
+    name:['Baatar Khan','Baatar Khan'],
+    role:['Leads the Hunters of Vardos','Lidera a los Cazadores de Vardos'],
+    match:['Baatar Khan']},
+  {id:'kappa-3',faction:null,kind:'unit', // allegiance not stated in the sources
+    name:['Recon Patrol Kappa-3','Patrulla de Reconocimiento Kappa-3'],
+    role:['Entered Restricted Zone Epsilon-Seven, 180 km behind the Ork advance','Entró en la Zona Restringida Épsilon-Siete, a 180 km por detrás del avance orko'],
+    status:['Missing. Last words: “They were waiting.”','Desaparecida. Últimas palabras: “Nos estaban esperando.”'],
+    match:['Kappa-3']},
+  {id:'old-vengeance',faction:'astra',kind:'vehicle',
+    name:['Old Vengeance','Old Vengeance'],
+    role:['Baneblade','Baneblade'],
+    status:['Sealed in a hangar beneath Korthax until the start of Phase II','Sellado en un hangar bajo Korthax hasta el comienzo de la Fase II'],
+    match:['Old Vengeance']}
+];
+
 /* =====================================================================
    DERIVED DATA AND CHECKS: computed from `recorded`, so nothing is typed twice.
    Battle Honours, Battle Skills and agenda totals all come from each battle's
@@ -946,6 +984,24 @@ for(const f of Object.keys(factions)){
   factions[f].honours=[...new Set([...earned.honour,...(factions[f].honours||[])])];
   factions[f].skills=[...new Set([...earned.skill,...(factions[f].skills||[])])];
 }
+
+// Where each named record appears. Searches every string (English and Spanish) in the
+// phases, battles and transmissions, so new reports pick up their characters by themselves.
+function textOf(v){return typeof v==='string'?v:Array.isArray(v)?v.map(textOf).join('\n'):v&&typeof v==='object'?Object.values(v).map(textOf).join('\n'):''}
+function recordMentions(rec){
+  const words=(rec.match||[rec.name[0]]).map(w=>w.toLowerCase());
+  const hit=v=>{const t=textOf(v).toLowerCase();return words.some(w=>t.includes(w))};
+  const out=[];
+  for(const p of phases){
+    const parts=[['opening',p.opening],['closure',p.closure]].filter(([,v])=>v&&hit(v)).map(([k])=>k);
+    if(parts.length)out.push({type:'phase',phase:p.id,parts});
+  }
+  for(const r of recorded)if(hit(r))out.push({type:'battle',phase:r.phase,title:r.title,a:r.a,b:r.b});
+  transmissions.forEach((t,i)=>{if(hit(t))out.push({type:'transmission',index:i,title:t.title})});
+  for(const [k,f] of Object.entries(factions))if(hit([f.command,f.details,f.reserve,f.note]))out.push({type:'force',faction:k});
+  return out;
+}
+for(const rec of records)rec.mentions=recordMentions(rec);
 
 // Returns a list of problems in the campaign data (empty when everything is consistent).
 function validateData(){
@@ -975,6 +1031,17 @@ function validateData(){
   }
   for(const p of phases){sameShape(p.opening,'Phase '+p.roman+' opening');if(p.closure)sameShape(p.closure.text,'Phase '+p.roman+' closure')}
   for(const t of transmissions)sameShape(t.lines,'Transmission "'+t.title[0]+'"');
+  const ids=new Set();
+  for(const rec of records){
+    const where='Record "'+rec.id+'"';
+    if(ids.has(rec.id))problems.push(where+': id used twice');
+    ids.add(rec.id);
+    if(rec.faction!==null&&!factions[rec.faction])problems.push(where+': unknown faction "'+rec.faction+'"');
+    if(!['commander','unit','vehicle'].includes(rec.kind))problems.push(where+': kind must be commander, unit or vehicle');
+    for(const k of ['name','role','status'])if(rec[k]&&!(Array.isArray(rec[k])&&rec[k].length===2&&rec[k].every(x=>typeof x==='string'&&x)))problems.push(where+': '+k+' needs an English and a Spanish text');
+    if(!rec.name||!rec.role)problems.push(where+': name and role are required');
+    if(!recordMentions(rec).length)problems.push(where+': not found anywhere in the narrative (check `match`)');
+  }
   return problems;
 }
 
@@ -1192,10 +1259,11 @@ function campaignState(){
     agendas:Object.fromEntries(phases.map(p=>[p.id,agendasAchieved(p.id)])),
     honours:Object.fromEntries(Object.entries(factions).map(([k,f])=>[k,{honours:f.honours,skills:f.skills}])),
     latestBattle:latest&&{phase:latest.phase,title:latest.title,a:latest.a,b:latest.b,score:latest.score,winner:winner(latest)},
-    nextEngagements:battles.filter(b=>b.phase===current.id&&!done(b)).map(b=>({phase:b.phase,slot:b.slot,a:b.a,b:b.b}))
+    nextEngagements:battles.filter(b=>b.phase===current.id&&!done(b)).map(b=>({phase:b.phase,slot:b.slot,a:b.a,b:b.b})),
+    records:records.map(r=>({id:r.id,faction:r.faction,kind:r.kind,name:r.name,role:r.role,status:r.status||null,mentions:r.mentions}))
   };
 }
-window.DOMINATUS={factions,phases,recorded,battles,cardReference,campaignState,validateData};
+window.DOMINATUS={factions,phases,recorded,battles,records,cardReference,campaignState,validateData};
 {const problems=validateData();if(problems.length)console.warn('[DOMINATUS] data check:',problems)}
 
 // Forces

@@ -9,7 +9,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const start = html.indexOf('const factions={');
 const end = html.indexOf('/* =====================================================================\n   RENDERING');
 if (start < 0 || end < 0) throw new Error('Could not find the CAMPAIGN DATA block or the RENDERING marker in index.html');
-const D = vm.runInNewContext(html.slice(start, end) + '\n;({factions,phases,pairs,recorded,transmissions,cardReference,phaseOneAgendas,agendasAchieved,validateData})', {});
+const D = vm.runInNewContext(html.slice(start, end) + '\n;({factions,phases,pairs,recorded,transmissions,cardReference,phaseOneAgendas,agendasAchieved,validateData,records})', {});
 
 let failures = 0;
 const check = (ok, message) => { console.log((ok ? 'PASS  ' : 'FAIL  ') + message); if (!ok) failures++; };
@@ -60,6 +60,17 @@ for (const [k, c] of Object.entries(canon)) {
 check(D.pairs.length === 6 && D.pairs.every(([a, b]) => a !== b && D.factions[a] && D.factions[b]), 'Round robin has six valid pairings');
 const pairKeys = new Set(D.pairs.map(p => [...p].sort().join('-')));
 check(pairKeys.size === 6, 'Every pairing appears once');
+
+// 5. Named records: the seven in CANON.md, each found where the sources put it
+const rec = Object.fromEntries(D.records.map(r => [r.id, r]));
+const where = (id, test) => (rec[id]?.mentions || []).some(test);
+check(D.records.length === 7, `Seven named records (${D.records.map(r => r.id).join(', ')})`);
+check(where('kafeii-bloise', m => m.type === 'transmission'), 'Kafeii Bloise signs the High Command transmissions');
+check(where('garran-draev', m => m.type === 'battle' && m.title === 'Xenos Incursion'), 'Garran Draev reports in Xenos Incursion');
+check(where('helena-veyr', m => m.type === 'force' && m.faction === 'astra'), 'Helena Veyr commands the Astra Militarum reserve');
+check(where('kappa-3', m => m.type === 'phase' && m.phase === 1), 'Kappa-3 vanishes in the Phase I opening');
+check(where('old-vengeance', m => m.type === 'phase' && m.phase === 2), 'Old Vengeance leaves its hangar in the Phase II dispatch');
+check(where('krag-da-killa', m => m.type === 'battle') && where('baatar-khan', m => m.type === 'battle'), 'Both warlords appear in battle records');
 
 console.log(failures ? `\n${failures} check(s) failed.` : '\nAll checks passed.');
 process.exit(failures ? 1 : 0);

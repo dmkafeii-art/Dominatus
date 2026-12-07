@@ -77,4 +77,5 @@ Rewards for battles II to IV are derived from the cards each army listed in the 
 - **Crossing Paths, White Scars agenda:** the briefing gives Clandestine Infiltration; the after-action report says "Establish Contact: failed". The site uses Clandestine Infiltration (failed).
 - **Old Vengeance at the start:** the first briefing says High Command directs the defence from it; the Phase II dispatch says it was sealed in the hangar. The site uses the Phase II version.
 - **Phase II name:** not set ("The wall held. Now the guns answer." is the dispatch tagline).
+- **Recon Patrol Kappa-3:** the sources do not say which force it belonged to. The site leaves its faction empty.
 - **Spanish naming:** "White Scars" (Kafeii's own Spanish posts) or "Cicatrices Blancas" (current interface).
