@@ -1,24 +1,442 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101311"><title>DOMINATUS | The War for Vardos</title><style>
-:root{color-scheme:dark;--bg:#101311;--panel:#181d19;--line:#363b32;--muted:#a1a79a;--ink:#e9e6d9;--gold:#c7ad72;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0,#303e2b 0,transparent 40%),var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.wrap{max-width:1200px;margin:auto;padding:0 26px}.top{position:sticky;top:0;background:#101311f2;border-bottom:1px solid var(--line);z-index:5;backdrop-filter:blur(12px)}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px}.brand,.kicker{font:700 11px var(--mono);letter-spacing:.15em;color:var(--gold);text-transform:uppercase}.brand{font-size:14px;white-space:nowrap}nav{display:flex;gap:20px;overflow:auto;white-space:nowrap;font-size:12px;color:var(--muted)}nav a:hover{color:var(--gold)}.hero{position:relative;overflow:hidden;padding:85px 0 50px;border-bottom:1px solid var(--line)}.hero .wrap{position:relative;z-index:1}.hero h1{font:700 clamp(44px,10vw,120px)/.95 Georgia,serif;letter-spacing:-.055em;margin:25px 0 12px;text-shadow:0 4px 25px #000}.hero h2{letter-spacing:.09em;color:#d4cbb2;font-size:clamp(20px,3.5vw,34px)}h2{font:400 30px Georgia,serif;margin:6px 0}h3{font:400 22px Georgia,serif;margin:8px 0}p{margin:8px 0}.hero p{max-width:560px;margin:23px 0;color:var(--muted)}.planet{position:absolute;right:-80px;top:-130px;width:min(680px,90vw);opacity:.5}.metrics{display:grid;grid-template-columns:repeat(4,1fr);max-width:850px;border:1px solid var(--line);background:#101311aa;margin:32px 0 20px}.metric{padding:17px;border:1px solid #30392e}.metric strong{display:block;font:32px Georgia,serif;color:var(--gold)}.metric small,.small{font-size:12px;color:var(--muted)}.bar{height:4px;background:#2c352b;max-width:850px}.bar i{display:block;height:100%;background:var(--gold)}main{padding:45px 0}section{margin:0 0 55px;scroll-margin-top:100px}.head{display:flex;justify-content:space-between;align-items:end;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:17px}.phases,.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.phase,.rule,.detail,.battle,.army{border:1px solid var(--line);background:var(--panel);padding:20px}.phase{text-align:left}.phase.active{border-color:var(--gold);box-shadow:inset 0 3px var(--gold)}.phase .roman{font:34px Georgia,serif;color:var(--gold)}.detail{margin-top:14px;background:#131813}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.filter{font:11px var(--mono);background:transparent;border:1px solid var(--line);padding:9px 12px}.filter.active{color:var(--gold);border-color:var(--gold)}.battles,.armies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.battle{background:linear-gradient(130deg,#202920,#151916)}.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:10px var(--mono);letter-spacing:.06em}.tag{padding:4px 6px;border:1px solid #5a674c;color:#b9c6a3}.tag.pending{color:var(--muted);border-color:#494a41}.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:18px 0}.side:last-child{text-align:right}.side strong{display:block;font:30px Georgia,serif}.side.win strong{color:var(--gold)}.side span{font-size:12px;font-weight:650}.note{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:12px}.tablewrap{overflow:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;white-space:nowrap;background:var(--panel)}th,td{text-align:right;padding:13px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font:10px var(--mono);color:var(--muted)}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}.rank{color:var(--gold)}.army{border-top:3px solid var(--accent)}.army h3{font-size:25px}.army dl{display:grid;grid-template-columns:95px 1fr;gap:9px;font-size:13px}.army dt{color:var(--muted)}.army dd{margin:0}.honour{display:inline-block;border:1px solid var(--line);padding:5px 8px;margin:4px;font:11px var(--mono);color:var(--gold)}.rule strong{font:26px Georgia,serif;color:var(--gold)}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:10px var(--mono)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:20px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}@media(max-width:700px){.wrap{padding:0 15px}.top .wrap{flex-direction:column;align-items:flex-start;gap:6px;padding-top:10px;padding-bottom:10px}nav{width:100%;gap:17px}.hero{padding:55px 0 35px}.planet{right:-140px;top:-30px;width:480px;opacity:.32}.metrics{grid-template-columns:repeat(2,1fr)}.phases,.battles,.armies,.rules{grid-template-columns:1fr}.head{align-items:start;flex-direction:column;gap:5px}.detail{padding:12px}.metric strong{font-size:28px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.closure{border:1px solid #766344;background:linear-gradient(120deg,#2d3023,#171d17);padding:20px;margin:18px 0}.closure h3{color:#e3d3a8}.closure p{color:var(--muted)}.closure[hidden]{display:none}.outcome{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.outcome>div{border:1px solid var(--line);padding:13px;background:#151a15}.outcome strong,.outcome small{display:block}.outcome strong{font:24px Georgia,serif;margin:6px 0}.outcome small{color:var(--muted)}.battle details{margin-top:12px;color:var(--muted);font-size:12px}.battle summary{cursor:pointer;color:var(--gold)}.battle details p{margin:9px 0 0}.roster{font-size:12px;color:var(--muted);padding:7px 0;line-height:1.65}@media(max-width:700px){.outcome{grid-template-columns:1fr}} </style></head><body><header class="top"><div class="wrap"><a class="brand" href="#top">✥ DOMINATUS // VARDOS</a><nav><a href="#operations">Operations</a><a href="#standings">Standings</a><a href="#forces">Forces</a><a href="#honours">Honours</a><a href="#protocol">Protocol</a></nav></div></header><div class="hero" id="top"><svg class="planet" viewBox="0 0 600 600" aria-hidden="true"><defs><radialGradient id="p"><stop stop-color="#82906a"/><stop offset="1" stop-color="#19291f"/></radialGradient><clipPath id="d"><circle cx="300" cy="300" r="205"/></clipPath></defs><circle cx="300" cy="300" r="205" fill="url(#p)" stroke="#a2a88e"/><g clip-path="url(#d)" fill="#a4a789" opacity=".38"><path d="M80 185L176 135 232 177 280 158 327 211 300 270 233 285 195 345 116 325ZM365 90L475 150 522 227 457 264 412 238 357 287 336 249 379 185ZM330 335L405 309 466 348 435 432 370 496 316 437 280 385Z"/></g><g transform="translate(300 300)" fill="none" stroke="#b9c2a7" opacity=".5"><ellipse rx="205" ry="75"/><ellipse rx="205" ry="150"/><ellipse rx="75" ry="205"/><ellipse rx="150" ry="205"/><circle r="230" stroke-dasharray="3 8"/><circle r="250" opacity=".4"/></g><g stroke="#c7ad72" fill="none"><circle cx="238" cy="267" r="20"/><path d="M238 238V296M209 267H267M259 248L345 180H448"/></g><circle cx="238" cy="267" r="5" fill="#c7ad72"/><text x="350" y="170" fill="#c7ad72" font-size="11" font-family="monospace">MANNHEIM GAP</text></svg><div class="wrap"><div class="kicker">Campaign archive / Warhammer 40,000 / 11th edition</div><h1>DOMINATUS</h1><h2>THE WAR FOR VARDOS</h2><p>Four armies. Three phases. One war for Vardos. Consult the operational ledger for engagements, faction deployments and battlefield distinctions.</p><div class="metrics"><div class="metric"><strong>04</strong><small>FACTIONS</small></div><div class="metric"><strong>03</strong><small>CAMPAIGN PHASES</small></div><div class="metric"><strong id="count"></strong><small>RECORDED BATTLES</small></div><div class="metric"><strong>2,500</strong><small>ARMY POOL · PTS</small></div></div><div class="bar"><i id="fill"></i></div><p class="small" id="progress"></p></div></div><main class="wrap"><section id="operations"><div class="head"><div><div class="kicker">01 / Operations ledger</div><h2>Campaign phases</h2></div><span class="small">Select a phase to inspect its engagements.</span></div><div class="phases" id="phases"></div><div class="detail"><div class="head"><div><div class="kicker" id="phase-label"></div><h2 id="phase-title"></h2></div><span class="small" id="phase-count"></span></div><p class="small" id="phase-desc"></p><div id="phase-closure" class="closure"><div class="kicker">+++ FINAL THEATRE ASSESSMENT / PHASE I COMPLETE +++</div><h3>The Mannheim Gap falls under Aeldari control</h3><p>The Ork invasion opened the fighting. The White Scars pursued the Warboss, while the Aeldari sought the Veiled Gate. After six engagements, the Aeldari secured the Mannheim Gap through their campaign Battle Honours. Imperial forces held Korthax in the final battle.</p><div class="outcome"><div><span class="kicker">Theatre control</span><strong>Aeldari</strong><small>3 victories · 3 agendas achieved</small></div><div><span class="kicker">Imperial defensive line</span><strong>Korthax held</strong><small>143rd Vardos Defence Army · 100–80</small></div></div></div><div class="toolbar" id="filters"></div><div class="battles" id="battles"></div></div></section><section id="standings"><div class="head"><div><div class="kicker">02 / Strategic assessment</div><h2>Battle record</h2></div><span class="small">Phase I complete · campaign totals</span></div><div class="tablewrap"><table><thead><tr><th>#</th><th>FACTION</th><th>PLAYED</th><th>WINS</th><th>LOSSES</th><th>DRAWS</th><th>VP</th><th>Δ VP</th><th>PH I AGENDAS</th></tr></thead><tbody id="stats"></tbody></table></div><p class="small">All six Phase I scores are included. Agendas are the recorded Phase I totals, separate from VP. Ranked by wins, then win rate; ties remain tied. Theatre control is determined by campaign Battle Honours, not VP alone.</p></section><section id="forces"><div class="head"><div><div class="kicker">03 / Order of battle</div><h2>Belligerents</h2></div><span class="small">Phase I · recovered roster records</span></div><div class="armies" id="armies"></div></section><section id="honours"><div class="head"><div><div class="kicker">04 / Roll of distinction</div><h2>Battle honours &amp; skills</h2></div><span class="small">Recorded distinctions</span></div><div class="armies" id="honour-list"></div></section><section id="protocol"><div class="head"><div><div class="kicker">05 / Campaign protocol</div><h2>Rules of engagement</h2></div></div><div class="rules"><div class="rule"><strong>2,000 + 500</strong><p>Fixed 2,500-point army pool. Rebuild within the main force and reserves.</p></div><div class="rule"><strong>6 / phase</strong><p>Round robin: each faction faces every other faction once per phase.</p></div><div class="rule"><strong>9 / faction</strong><p>Three games per phase, nine per faction and eighteen across the campaign.</p></div></div><p class="small">Phase I results are complete. Full individual agenda reports, original narrative briefings and some army roster details remain unavailable in this archive. Later phases remain open.</p></section></main><footer><div class="wrap">DOMINATUS // VARDOS CAMPAIGN ARCHIVE · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP</div></footer>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101311">
+<title>DOMINATUS | The War for Vardos</title>
+<meta name="description" content="Campaign archive for DOMINATUS: The War for Vardos, a four-army Warhammer 40,000 campaign. Results, standings, forces and battle honours.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DOMINATUS // Vardos">
+<meta property="og:title" content="DOMINATUS | The War for Vardos">
+<meta property="og:description" content="Four armies. Three phases. One war for Vardos. Results, standings, forces and battle honours.">
+<meta property="og:url" content="https://dmkafeii-art.github.io/Dominatus/">
+<meta property="og:image" content="https://dmkafeii-art.github.io/Dominatus/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DOMINATUS: The War for Vardos campaign archive">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/libre-caslon-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face{font-family:'Libre Caslon Display';src:url(assets/fonts/libre-caslon-display-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Libre Caslon Text';src:url(assets/fonts/libre-caslon-text-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Libre Caslon Text';src:url(assets/fonts/libre-caslon-text-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(assets/fonts/ibm-plex-mono-500.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(assets/fonts/ibm-plex-mono-600.woff2) format('woff2');font-weight:600 700;font-display:swap}
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#101311;--panel:#181d19;--panel-deep:#131813;--line:#363b32;--line-soft:#2c332b;
+  --muted:#a1a79a;--ink:#e9e6d9;--gold:#c7ad72;--gold-pale:#e3d3a8;--sealed:#7f7a66;
+  --display:'Libre Caslon Display','Libre Caslon Text',Georgia,serif;
+  --serif:'Libre Caslon Text',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#303e2b 0,transparent 40%),var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h2{font:400 30px/1.15 var(--serif);margin:6px 0}
+h3{font:400 22px/1.2 var(--serif);margin:8px 0}
+p{margin:8px 0}
+.wrap{max-width:1200px;margin:auto;padding:0 26px}
+.kicker{font:600 11px/1.5 var(--mono);letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.small{font-size:12px;color:var(--muted)}
+.nowrap{white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--gold);color:var(--bg);padding:8px 12px;font:600 12px var(--mono)}
+.skip:focus{top:12px}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;background:#101311f2;border-bottom:1px solid var(--line);z-index:5;backdrop-filter:blur(12px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px}
+.brand{font:600 14px var(--mono);letter-spacing:.15em;color:var(--gold);white-space:nowrap}
+nav{display:flex;gap:20px;overflow:auto;white-space:nowrap;font-size:13px;color:var(--muted);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a:hover{color:var(--gold)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:85px 0 50px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font:400 clamp(56px,11.5vw,138px)/.9 var(--display);letter-spacing:-.015em;margin:26px 0 14px;text-shadow:0 4px 25px #000}
+.hero h2{font-size:clamp(19px,3.4vw,32px);letter-spacing:.12em;color:#d4cbb2}
+.hero p{max-width:560px;margin:23px 0;color:var(--muted)}
+.planet{position:absolute;right:-80px;top:-130px;width:min(680px,90vw);opacity:.55}
+.planet .label{font:500 11px var(--mono);letter-spacing:.08em}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);max-width:850px;border:1px solid var(--line);background:#101311aa;margin:32px 0 20px}
+.metric{padding:17px;border:1px solid #30392e}
+.metric strong{display:block;font:400 34px/1.2 var(--serif);color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
+.metric small{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.bar{height:4px;background:#2c352b;max-width:850px}
+.bar i{display:block;height:100%;background:var(--gold)}
+
+/* ---------- Sections ---------- */
+main{padding:45px 0}
+section{margin:0 0 64px;scroll-margin-top:96px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+
+/* ---------- Phases ---------- */
+.phases,.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.phase,.rule,.detail,.battle,.army{border:1px solid var(--line);background:var(--panel);padding:20px}
+.phase{display:block;text-align:left;transition:border-color .15s}
+.phase>span{display:block}
+.phase .roman{font:400 34px/1.1 var(--serif);color:var(--gold)}
+.phase .phase-name{font:400 22px/1.2 var(--serif);margin:8px 0 6px}
+.phase .small{font-size:12px}
+.phase.sealed{background:transparent;border-style:dashed}
+.phase.sealed .roman{color:var(--sealed)}
+.phase.sealed .phase-name{color:#c9c5b6}
+.phase:hover{border-color:#5b5a48}
+.phase.active{border:1px solid var(--gold);box-shadow:inset 0 3px var(--gold);background:var(--panel)}
+.detail{margin-top:14px;background:var(--panel-deep)}
+
+/* ---------- Phase closure ---------- */
+.closure{border:1px solid #766344;background:linear-gradient(120deg,#2d3023,#171d17);padding:20px;margin:18px 0}
+.closure h3{color:var(--gold-pale)}
+.closure p{color:var(--muted);max-width:78ch}
+.outcome{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.outcome>div{border:1px solid var(--line);padding:13px;background:#151a15}
+.outcome strong,.outcome small{display:block}
+.outcome strong{font:400 24px/1.25 var(--serif);margin:6px 0}
+.outcome small{color:var(--muted)}
+
+/* ---------- Filters ---------- */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.filter{font:500 12px var(--mono);background:transparent;border:1px solid var(--line);padding:9px 12px}
+.filter:hover{border-color:#5b5a48}
+.filter.active{color:var(--gold);border-color:var(--gold)}
+
+/* ---------- Engagements ---------- */
+.battles,.armies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.battle{background:linear-gradient(130deg,#202920,#151916);box-shadow:inset 0 2px var(--win,transparent)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font:500 11px var(--mono);letter-spacing:.06em}
+.tag{padding:3px 7px;border:1px solid #5a674c;color:#b9c6a3}
+.tag.pending{color:var(--muted);border-color:#494a41;border-style:dashed}
+.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:18px 0}
+.side:last-child{text-align:right}
+.side span{font-size:12px;font-weight:650}
+.side strong{display:block;font:400 32px/1.2 var(--serif);color:var(--muted);font-variant-numeric:lining-nums tabular-nums}
+.side.win strong{color:var(--gold)}
+.vs{font:500 11px var(--mono);color:var(--muted);letter-spacing:.1em}
+.note{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:13px}
+.battle details{margin-top:12px;color:var(--muted);font-size:13px}
+.battle summary{cursor:pointer;color:var(--gold)}
+.battle details p{margin:9px 0 0}
+.battle.pending{background:transparent;border-style:dashed;padding:16px 20px}
+.matchup{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:12px;font:400 19px/1.3 var(--serif)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;border:1px dashed var(--line)}
+
+/* ---------- Standings ---------- */
+.tablewrap{overflow:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;background:var(--panel)}
+th,td{text-align:right;padding:13px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+th{font:500 11px var(--mono);color:var(--muted);letter-spacing:.06em}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left;position:sticky;background:var(--panel);z-index:1}
+th:first-child,td:first-child{left:0;width:52px;min-width:52px}
+th:nth-child(2),td:nth-child(2){left:52px;box-shadow:1px 0 0 var(--line-soft)}
+.rank{color:var(--gold);font-family:var(--mono);font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.table-note{max-width:90ch}
+
+/* ---------- Forces & honours ---------- */
+.army{border-top:3px solid var(--accent)}
+.army h3{font-size:25px}
+.army dl{display:grid;grid-template-columns:95px 1fr;gap:9px;font-size:13px}
+.army dt{color:var(--muted)}
+.army dd{margin:0}
+.honour{display:inline-block;border:1px solid var(--line);padding:5px 8px;margin:4px 6px 4px 0;font:500 12px var(--mono);color:var(--gold)}
+.honours-group{margin-top:12px}
+.honours-group .kicker{margin-bottom:2px}
+
+/* ---------- Protocol ---------- */
+.rule strong{display:block;font:400 26px/1.25 var(--serif);color:var(--gold)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:500 11px/1.7 var(--mono);letter-spacing:.04em}
+
+/* ---------- Mobile ---------- */
+@media(max-width:700px){
+  .wrap{padding:0 16px}
+  .top .wrap{flex-direction:column;align-items:flex-start;gap:6px;padding-top:10px;padding-bottom:10px}
+  nav{width:100%;gap:18px}
+  .hero{padding:52px 0 34px}
+  .hero h1{margin-top:20px}
+  .planet{right:-150px;top:-40px;width:480px;opacity:.3}
+  .planet .label{display:none}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metric strong{font-size:28px}
+  .phases{gap:8px}
+  .phase{padding:12px 10px}
+  .phase .roman{font-size:24px}
+  .phase .phase-name{font-size:15px;margin:4px 0}
+  .phase .small{font-size:11px}
+  .battles,.armies,.rules,.outcome{grid-template-columns:1fr}
+  .head{align-items:start;flex-direction:column;gap:5px}
+  .detail{padding:14px}
+  .closure{padding:16px}
+  .battle{padding:16px}
+  th,td{padding:12px 10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phase{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#operations">Skip to the operations ledger</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">✥ DOMINATUS // VARDOS</a>
+  <nav aria-label="Sections"><a href="#operations">Operations</a><a href="#standings">Standings</a><a href="#forces">Forces</a><a href="#honours">Honours</a><a href="#protocol">Protocol</a></nav>
+</div></header>
+
+<div class="hero" id="top">
+  <!-- Theatre map. Markers show the current state of the war. -->
+  <svg class="planet" viewBox="0 0 600 600" aria-hidden="true">
+    <defs><radialGradient id="p"><stop stop-color="#82906a"/><stop offset="1" stop-color="#19291f"/></radialGradient><clipPath id="d"><circle cx="300" cy="300" r="205"/></clipPath></defs>
+    <circle cx="300" cy="300" r="205" fill="url(#p)" stroke="#a2a88e"/>
+    <g clip-path="url(#d)" fill="#a4a789" opacity=".38"><path d="M80 185L176 135 232 177 280 158 327 211 300 270 233 285 195 345 116 325ZM365 90L475 150 522 227 457 264 412 238 357 287 336 249 379 185ZM330 335L405 309 466 348 435 432 370 496 316 437 280 385Z"/></g>
+    <g transform="translate(300 300)" fill="none" stroke="#b9c2a7" opacity=".5"><ellipse rx="205" ry="75"/><ellipse rx="205" ry="150"/><ellipse rx="75" ry="205"/><ellipse rx="150" ry="205"/><circle r="230" stroke-dasharray="3 8"/><circle r="250" opacity=".4"/></g>
+    <!-- Mannheim Gap: Aeldari held -->
+    <g stroke="#c7ad72" fill="none"><circle cx="238" cy="267" r="20"/><path d="M238 238V296M209 267H267M259 248L345 180H458"/></g>
+    <circle cx="238" cy="267" r="5" fill="#c7ad72"/>
+    <text class="label" x="350" y="172" fill="#c7ad72">MANNHEIM GAP</text>
+    <text class="label" x="350" y="198" fill="#d9a99b">AELDARI HELD</text>
+    <!-- Korthax Line: Imperial held -->
+    <g stroke="#a5ae83" fill="none"><rect x="347" y="367" width="16" height="16" transform="rotate(45 355 375)"/><path d="M366 386L400 420H505"/></g>
+    <circle cx="355" cy="375" r="3.5" fill="#a5ae83"/>
+    <text class="label" x="505" y="412" text-anchor="end" fill="#a5ae83">KORTHAX LINE</text>
+    <text class="label" x="505" y="440" text-anchor="end" fill="#c3c9a8">IMPERIAL HELD</text>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">Campaign archive / Warhammer 40,000 / <span class="nowrap">11th edition</span></div>
+    <h1>DOMINATUS</h1>
+    <h2>THE WAR FOR VARDOS</h2>
+    <p>Four armies. Three phases. One war for Vardos. Consult the operational ledger for engagements, faction deployments and battlefield distinctions.</p>
+    <div class="metrics">
+      <div class="metric"><strong>04</strong><small>FACTIONS</small></div>
+      <div class="metric"><strong>03</strong><small>CAMPAIGN PHASES</small></div>
+      <div class="metric"><strong id="count">06/18</strong><small>RECORDED BATTLES</small></div>
+      <div class="metric"><strong>2,500</strong><small>ARMY POOL · PTS</small></div>
+    </div>
+    <div class="bar"><i id="fill" style="width:33.3%"></i></div>
+    <p class="small" id="progress">6 of 18 engagements recorded</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="operations">
+    <div class="head"><div><div class="kicker">01 / Operations ledger</div><h2>Campaign phases</h2></div><span class="small">Select a phase to inspect its engagements.</span></div>
+    <div class="phases" id="phases"></div>
+    <div class="detail">
+      <div class="head"><div><div class="kicker" id="phase-label"></div><h2 id="phase-title"></h2></div><span class="small" id="phase-count"></span></div>
+      <p class="small" id="phase-desc"></p>
+      <div id="phase-closure"></div>
+      <div class="toolbar" id="filters" aria-label="Filter engagements"></div>
+      <div class="battles" id="battles" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="standings">
+    <div class="head"><div><div class="kicker">02 / Strategic assessment</div><h2>Standings</h2></div><span class="small">Phase I complete · campaign totals</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th>FACTION</th><th>PLAYED</th><th>WINS</th><th>LOSSES</th><th>DRAWS</th><th>VP</th><th>Δ VP</th><th>PH I AGENDAS</th></tr></thead>
+      <tbody id="stats"></tbody>
+    </table></div>
+    <p class="small table-note">Ranked by wins, then win rate. Tied factions share a rank, marked with =. Agendas are the recorded Phase I totals, separate from VP. Theatre control is decided by campaign Battle Honours, not VP alone.</p>
+  </section>
+
+  <section id="forces">
+    <div class="head"><div><div class="kicker">03 / Order of battle</div><h2>Belligerents</h2></div><span class="small">Phase I · recovered roster records</span></div>
+    <div class="armies" id="armies"></div>
+  </section>
+
+  <section id="honours">
+    <div class="head"><div><div class="kicker">04 / Roll of distinction</div><h2>Battle honours &amp; skills</h2></div><span class="small">Recorded distinctions</span></div>
+    <div class="armies" id="honour-list"></div>
+  </section>
+
+  <section id="protocol">
+    <div class="head"><div><div class="kicker">05 / Campaign protocol</div><h2>Rules of engagement</h2></div></div>
+    <div class="rules">
+      <div class="rule"><strong>2,000 + 500</strong><p>Fixed 2,500-point army pool. Rebuild within the main force and reserves.</p></div>
+      <div class="rule"><strong>6 per phase</strong><p>Round robin: each faction faces every other faction once, for six engagements per phase.</p></div>
+      <div class="rule"><strong>9 per faction</strong><p>Three games per faction in each phase: nine per faction and eighteen engagements across the campaign.</p></div>
+    </div>
+    <p class="small">Phase I results are complete. Full individual agenda reports, original narrative briefings and some army roster details remain unavailable in this archive. Later phases remain open.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">DOMINATUS // VARDOS CAMPAIGN ARCHIVE · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP</div></footer>
+
 <script>
-const factions={astra:{name:'Astra Militarum',army:'143rd Vardos Defence Army',color:'#a5ae83',symbol:'✥',detachment:'Designation Force + Steel Hammer',details:'2,000-point main force. 10 Cadian Shock Troops, 20 Death Korps of Krieg, Cadian Recon, 2 Kasrkin units, Leman Russ Battle Tank and Leman Russ Exterminator (recorded core, not a complete roster).',reserve:'500-point reserve: Commissar Helena Veyr (reserve Warlord), 20 Death Korps of Krieg, 6 Bullgryns, Leman Russ Vanquisher.',note:'Old Vengeance, a Baneblade, planned for Phase II.',honours:['Born Survivor','High Strategy']},orks:{name:'Orks',army:'THE WAR',color:'#8ca95d',symbol:'◆',detachment:'Not recorded',details:'1,995-point force recorded.',honours:['Fire and Fury','Natural Leader']},scars:{name:'White Scars',army:'Hunters of Vardos',color:'#d5d2bc',symbol:'ϟ',detachment:'Spearpoint + Librarius → Assault Brethren',details:'Further roster details not recorded.',honours:['Kingslayer'],skills:['Tactical Redeployment']},aeldari:{name:'Aeldari',army:'Bananin y Bananon',color:'#bf9386',symbol:'◇',detachment:'Path of the Outcast + Spirit Conclave → Armoured Warhost + Spirit Conclave',details:'Recorded roster update (13 Oct): Take and Hold; Autarch with Fire Dragons, 2 Farseer Skyrunners, 2 Spiritseers, 2 Wraithblades units, 2 Wraithguard units, Falcon, 2 Wraithknights and Wraithlord.',honours:['Fire and Fury','Kingslayer','Grim Veterans']}};
-const phases=[{id:1,roman:'I',name:'The Mannheim Gap',desc:'Phase complete. All six engagements recorded. Aeldari control the Mannheim Gap; the Astra Militarum holds the Korthax Line.'},{id:2,roman:'II',name:'Theatre unconfirmed',desc:'Second round robin. Outcomes and theatre details await confirmation.'},{id:3,roman:'III',name:'Theatre unconfirmed',desc:'Final round robin. The campaign archive awaits the theatre, missions and battle reports.'}];
-const pairs=[['orks','scars'],['orks','aeldari'],['scars','astra'],['aeldari','astra'],['aeldari','scars'],['astra','orks']];
-const recorded=[
-{phase:1,a:'orks',b:'scars',title:'The Hunt Begins',score:[100,90],note:'Orks victory. Both armies achieved their agendas.'},
-{phase:1,a:'orks',b:'aeldari',title:'Ghosts in the Ash',score:[41,90],note:'Aeldari victory.'},
-{phase:1,a:'scars',b:'astra',title:'Conflicting Orders',score:[100,50],note:'White Scars victory.'},
-{phase:1,a:'aeldari',b:'astra',title:'Xenos Incursion',score:[100,60],note:'Aeldari victory.'},
-{phase:1,a:'aeldari',b:'scars',title:'Crossing Paths',score:[92,72],note:'Aeldari victory.',brief:'White Scars: Reconnaissance / Vanguard Recon. Agenda: 35+ VP or scan three enemy units and three objectives. Aeldari: Take and Hold / Clandestine Infiltration. Agenda: 35+ VP or exfiltrate one Battleline unit or two non-Battleline units.'},
-{phase:1,a:'astra',b:'orks',title:'The Korthax Line',score:[100,80],note:'Astra Militarum victory. Korthax held.'}
+/* =====================================================================
+   CAMPAIGN DATA: edit this block to update the archive.
+
+   To record a result, add an entry to `recorded`:
+     {phase:2, a:'orks', b:'scars', title:'Mission name', score:[85,70], note:'Optional note', brief:'Optional briefing'}
+   Faction keys: astra, orks, scars, aeldari. a/b can be in either order.
+   To close a phase, add a `closure` to that phase (see Phase I).
+   ===================================================================== */
+const factions={
+  astra:{name:'Astra Militarum',army:'143rd Vardos Defence Army',color:'#a5ae83',symbol:'✥',
+    detachment:'Designation Force + Steel Hammer',
+    details:'2,000-point main force. 10 Cadian Shock Troops, 20 Death Korps of Krieg, Cadian Recon, 2 Kasrkin units, Leman Russ Battle Tank and Leman Russ Exterminator (recorded core, not a complete roster).',
+    reserve:'500-point reserve: Commissar Helena Veyr (reserve Warlord), 20 Death Korps of Krieg, 6 Bullgryns, Leman Russ Vanquisher.',
+    note:'Old Vengeance, a Baneblade, planned for Phase II.',
+    honours:['Born Survivor','High Strategy']},
+  orks:{name:'Orks',army:'THE WAR',color:'#8ca95d',symbol:'◆',
+    detachment:'Not recorded',
+    details:'1,995-point force recorded.',
+    honours:['Fire and Fury','Natural Leader']},
+  scars:{name:'White Scars',army:'Hunters of Vardos',color:'#d5d2bc',symbol:'ϟ',
+    detachment:'Spearpoint + Librarius → Assault Brethren',
+    details:'Further roster details not recorded.',
+    honours:['Kingslayer'],skills:['Tactical Redeployment']},
+  aeldari:{name:'Aeldari',army:'Bananin y Bananon',color:'#bf9386',symbol:'◇',
+    detachment:'Path of the Outcast + Spirit Conclave → Armoured Warhost + Spirit Conclave',
+    details:'Recorded roster update (13 Oct): Take and Hold; Autarch with Fire Dragons, 2 Farseer Skyrunners, 2 Spiritseers, 2 Wraithblades units, 2 Wraithguard units, Falcon, 2 Wraithknights and Wraithlord.',
+    honours:['Fire and Fury','Kingslayer','Grim Veterans']}
+};
+
+const phases=[
+  {id:1,roman:'I',name:'The Mannheim Gap',desc:'First round robin. All six engagements recorded.',
+    closure:{
+      heading:'+++ Final theatre assessment / Phase I complete +++',
+      title:'The Mannheim Gap falls under Aeldari control',
+      text:'The Ork invasion opened the fighting. The White Scars pursued the Warboss, while the Aeldari sought the Veiled Gate. After six engagements, the Aeldari secured the Mannheim Gap through their campaign Battle Honours. Imperial forces held Korthax in the final battle.',
+      outcomes:[
+        {label:'Theatre control',value:'Aeldari',note:'3 victories · 3 agendas achieved'},
+        {label:'Imperial defensive line',value:'Korthax held',note:'143rd Vardos Defence Army · 100–80'}
+      ]}},
+  {id:2,roman:'II',name:'Theatre unconfirmed',desc:'Second round robin. Theatre, missions and results await confirmation.'},
+  {id:3,roman:'III',name:'Theatre unconfirmed',desc:'Final round robin. Theatre, missions and battle reports await confirmation.'}
 ];
+
+// Round-robin order for every phase.
+const pairs=[['orks','scars'],['orks','aeldari'],['scars','astra'],['aeldari','astra'],['aeldari','scars'],['astra','orks']];
+
+const recorded=[
+  {phase:1,a:'orks',b:'scars',title:'The Hunt Begins',score:[100,90],note:'Orks victory. Both armies achieved their agendas.'},
+  {phase:1,a:'orks',b:'aeldari',title:'Ghosts in the Ash',score:[41,90],note:'Aeldari victory.'},
+  {phase:1,a:'scars',b:'astra',title:'Conflicting Orders',score:[100,50],note:'White Scars victory.'},
+  {phase:1,a:'aeldari',b:'astra',title:'Xenos Incursion',score:[100,60],note:'Aeldari victory.'},
+  {phase:1,a:'aeldari',b:'scars',title:'Crossing Paths',score:[92,72],note:'Aeldari victory.',brief:'White Scars: Reconnaissance / Vanguard Recon. Agenda: 35+ VP or scan three enemy units and three objectives. Aeldari: Take and Hold / Clandestine Infiltration. Agenda: 35+ VP or exfiltrate one Battleline unit or two non-Battleline units.'},
+  {phase:1,a:'astra',b:'orks',title:'The Korthax Line',score:[100,80],note:'Astra Militarum victory. Korthax held.'}
+];
+
 const phaseOneAgendas={aeldari:3,orks:3,scars:2,astra:1};
-const battles=phases.flatMap(p=>pairs.map(([a,b],i)=>({phase:p.id,a,b,slot:i+1,...recorded.find(r=>r.phase===p.id&&r.a===a&&r.b===b)})));
-const winner=b=>b.score?(b.score[0]===b.score[1]?'draw':b.score[0]>b.score[1]?b.a:b.b):b.winner;const done=b=>Boolean(winner(b));const count=battles.filter(done).length;const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let phase=1,filter='all';
-function render(){const p=phases.find(p=>p.id===phase);$('phases').innerHTML=phases.map(x=>'<button class="phase '+(phase===x.id?'active':'')+'" data-phase="'+x.id+'" aria-pressed="'+(phase===x.id)+'"><div class="roman">'+x.roman+'</div><h3>'+esc(x.name)+'</h3><div class="small">PHASE '+x.roman+' / '+battles.filter(b=>b.phase===x.id&&done(b)).length+'/6 RECORDED</div></button>').join('');$('phase-label').textContent='Phase '+p.roman+' / Engagements';$('phase-title').textContent=p.name;$('phase-desc').textContent=p.desc;$('phase-closure').hidden=phase!==1;$('phase-count').textContent=battles.filter(b=>b.phase===phase&&done(b)).length+' / 6 recorded';$('filters').innerHTML=[['all','All'],['recorded','Recorded'],['pending','Unrecorded'],...Object.entries(factions).map(([k,v])=>[k,v.name])].map(([k,v])=>'<button class="filter '+(filter===k?'active':'')+'" data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+esc(v)+'</button>').join('');
-$('battles').innerHTML=battles.filter(b=>b.phase===phase&&(filter==='all'||filter==='recorded'&&done(b)||filter==='pending'&&!done(b)||b.a===filter||b.b===filter)).map(b=>{const w=winner(b),side=(k,i)=>'<div class="side '+(w===k?'win':'')+'"><span style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span><strong>'+(b.score?b.score[i]:w===k?'WIN':w&&w!=='draw'?'LOSS':'—')+'</strong></div>';return '<article class="battle"><div class="meta"><span>PH '+p.roman+' / ENG '+String(b.slot).padStart(2,'0')+'</span><span class="tag '+(done(b)?'':'pending')+'">'+(done(b)?'Recorded':'Result unrecorded')+'</span></div><h3>'+esc(b.title||'Mission title unconfirmed')+'</h3><div class="versus">'+side(b.a,0)+'<span class="small">VS</span>'+side(b.b,1)+'</div><div class="note">'+esc(b.note||(w==='draw'?'Draw':w?factions[w].name+' victory':'Awaiting campaign report'))+'</div>'+(b.brief?'<details><summary>Mission &amp; agenda briefing</summary><p>'+esc(b.brief)+'</p></details>':'')+'</article>'}).join('')||'<div class="empty">No engagements match this filter.</div>';}
-$('phases').onclick=e=>{const b=e.target.closest('[data-phase]');if(b){phase=+b.dataset.phase;filter='all';render();$('phases').querySelector('.active').focus()}};$('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;render();$('filters').querySelector('.active').focus()}};
-const stats=Object.entries(factions).map(([k,f])=>{let w=0,l=0,d=0,vp=0,against=0;for(const b of battles.filter(b=>done(b)&&(b.a===k||b.b===k))){const x=winner(b);if(x===k)w++;else if(x==='draw')d++;else l++;if(b.score){const i=b.a===k?0:1;vp+=b.score[i];against+=b.score[1-i]}}return {f,w,l,d,n:w+l+d,vp,diff:vp-against,agendas:phaseOneAgendas[k]}}).sort((a,b)=>b.w-a.w||b.w/(b.n||1)-a.w/(a.n||1));let rank=0;$('stats').innerHTML=stats.map((s,i)=>{if(!i||s.w!==stats[i-1].w||s.w/(s.n||1)!==stats[i-1].w/(stats[i-1].n||1))rank=i+1;return '<tr><td class="rank">'+rank+'</td><td><span class="dot" style="background:'+s.f.color+'"></span>'+esc(s.f.name)+'</td>'+[s.n,s.w,s.l,s.d,s.vp,(s.diff>0?'+':'')+s.diff,s.agendas].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');
-$('armies').innerHTML=Object.values(factions).map(f=>'<article class="army" style="--accent:'+f.color+'"><div class="kicker" style="color:'+f.color+'">'+f.symbol+' '+esc(f.name)+'</div><h3>'+esc(f.army)+'</h3><dl><dt>Detachments</dt><dd>'+esc(f.detachment)+'</dd><dt>Deployment</dt><dd>'+esc(f.details)+'</dd>'+(f.reserve?'<dt>Reserve</dt><dd>'+esc(f.reserve)+'</dd>':'')+(f.note?'<dt>Phase II</dt><dd>'+esc(f.note)+'</dd>':'')+'</dl></article>').join('');$('honour-list').innerHTML=Object.values(factions).map(f=>'<article class="army" style="--accent:'+f.color+'"><h3>'+esc(f.name)+'</h3>'+f.honours.map(h=>'<span class="honour">'+esc(h)+'</span>').join('')+(f.skills?'<p class="kicker">Battle skills</p>'+f.skills.map(h=>'<span class="honour">'+esc(h)+'</span>').join(''):'')+'</article>').join('');$('count').textContent=String(count).padStart(2,'0')+'/'+battles.length;$('fill').style.width=count/battles.length*100+'%';$('progress').textContent=count+' of '+battles.length+' engagements recorded';render();
-</script></body></html>
+
+/* =====================================================================
+   RENDERING: no need to edit below this line.
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Match a recorded result to its round-robin slot, whichever order a/b were entered in.
+function findResult(phase,a,b){
+  const r=recorded.find(r=>r.phase===phase&&((r.a===a&&r.b===b)||(r.a===b&&r.b===a)));
+  if(!r)return {};
+  return r.a===a?r:{...r,a,b,score:r.score?[r.score[1],r.score[0]]:undefined};
+}
+const battles=phases.flatMap(p=>pairs.map(([a,b],i)=>({phase:p.id,slot:i+1,...findResult(p.id,a,b),a,b})));
+const winner=b=>b.score?(b.score[0]===b.score[1]?'draw':b.score[0]>b.score[1]?b.a:b.b):b.winner;
+const done=b=>Boolean(winner(b));
+const count=battles.filter(done).length;
+const perPhase=pairs.length;
+const recordedIn=id=>battles.filter(b=>b.phase===id&&done(b)).length;
+const two=n=>String(n).padStart(2,'0');
+let phase=1,filter='all';
+
+function factionLabel(k){return '<span style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span>'}
+
+function closureHTML(c){
+  return '<div class="closure"><div class="kicker">'+esc(c.heading)+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.text)+'</p>'+
+    (c.outcomes?'<div class="outcome">'+c.outcomes.map(o=>'<div><span class="kicker">'+esc(o.label)+'</span><strong>'+esc(o.value)+'</strong><small>'+esc(o.note)+'</small></div>').join('')+'</div>':'')+'</div>';
+}
+
+function battleHTML(b,p){
+  const meta='<div class="meta"><span>PH '+p.roman+' / ENG '+two(b.slot)+'</span>';
+  if(!done(b)){
+    return '<article class="battle pending">'+meta+'<span class="tag pending">Awaiting report</span></div>'+
+      '<div class="matchup">'+factionLabel(b.a)+'<span class="vs">VS</span>'+factionLabel(b.b)+'</div>'+
+      (b.title?'<p class="small">'+esc(b.title)+'</p>':'')+'</article>';
+  }
+  const w=winner(b);
+  const side=(k,i)=>'<div class="side '+(w===k?'win':'')+'">'+factionLabel(k)+'<strong>'+(b.score?b.score[i]:w===k?'WIN':w==='draw'?'DRAW':'LOSS')+'</strong></div>';
+  const accent=w&&w!=='draw'?' style="--win:'+factions[w].color+'"':'';
+  return '<article class="battle"'+accent+'>'+meta+'<span class="tag">Recorded</span></div>'+
+    '<h3>'+esc(b.title||'Mission title unconfirmed')+'</h3>'+
+    '<div class="versus">'+side(b.a,0)+'<span class="vs">VS</span>'+side(b.b,1)+'</div>'+
+    '<div class="note">'+esc(b.note||(w==='draw'?'Draw.':factions[w].name+' victory.'))+'</div>'+
+    (b.brief?'<details><summary>Mission &amp; agenda briefing</summary><p>'+esc(b.brief)+'</p></details>':'')+'</article>';
+}
+
+function render(){
+  const p=phases.find(x=>x.id===phase);
+  $('phases').innerHTML=phases.map(x=>{
+    const n=recordedIn(x.id),complete=n===perPhase;
+    return '<button class="phase'+(phase===x.id?' active':'')+(n?'':' sealed')+'" data-phase="'+x.id+'" aria-pressed="'+(phase===x.id)+'">'+
+      '<span class="roman">'+x.roman+'</span><span class="phase-name">'+esc(x.name)+'</span>'+
+      '<span class="small">'+(complete?'Complete · '+n+'/'+perPhase:n+'/'+perPhase+' recorded')+'</span></button>';
+  }).join('');
+  $('phase-label').textContent='Phase '+p.roman+' / Engagements';
+  $('phase-title').textContent=p.name;
+  $('phase-desc').textContent=p.desc;
+  $('phase-count').textContent=recordedIn(p.id)+' / '+perPhase+' recorded';
+  $('phase-closure').innerHTML=p.closure?closureHTML(p.closure):'';
+  $('filters').innerHTML=[['all','All'],['recorded','Recorded'],['pending','Awaiting report'],...Object.entries(factions).map(([k,v])=>[k,v.name])]
+    .map(([k,v])=>'<button class="filter'+(filter===k?' active':'')+'" data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+esc(v)+'</button>').join('');
+  const list=battles.filter(b=>b.phase===phase&&(filter==='all'||(filter==='recorded'&&done(b))||(filter==='pending'&&!done(b))||b.a===filter||b.b===filter));
+  const emptyMsg=filter==='recorded'?'No results recorded in Phase '+p.roman+' yet.':filter==='pending'?'Every Phase '+p.roman+' engagement has a recorded result.':'No engagements match this filter.';
+  $('battles').innerHTML=list.map(b=>battleHTML(b,p)).join('')||'<div class="empty">'+emptyMsg+'</div>';
+}
+
+$('phases').onclick=e=>{const b=e.target.closest('[data-phase]');if(b){phase=+b.dataset.phase;filter='all';render();$('phases').querySelector('.active').focus()}};
+$('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;render();$('filters').querySelector('.active').focus()}};
+
+// Standings
+const rate=s=>s.w/(s.n||1);
+const stats=Object.entries(factions).map(([k,f])=>{
+  let w=0,l=0,d=0,vp=0,against=0;
+  for(const b of battles.filter(b=>done(b)&&(b.a===k||b.b===k))){
+    const x=winner(b);if(x===k)w++;else if(x==='draw')d++;else l++;
+    if(b.score){const i=b.a===k?0:1;vp+=b.score[i];against+=b.score[1-i]}
+  }
+  return {f,w,l,d,n:w+l+d,vp,diff:vp-against,agendas:phaseOneAgendas[k]??'—'};
+}).sort((a,b)=>b.w-a.w||rate(b)-rate(a));
+const ranks=[];
+stats.forEach((s,i)=>{ranks[i]=i&&s.w===stats[i-1].w&&rate(s)===rate(stats[i-1])?ranks[i-1]:i+1});
+$('stats').innerHTML=stats.map((s,i)=>{
+  const tied=ranks.filter(r=>r===ranks[i]).length>1;
+  return '<tr><td class="rank">'+(tied?'=':'')+ranks[i]+'</td><td><span class="dot" style="background:'+s.f.color+'"></span>'+esc(s.f.name)+'</td>'+
+    [s.n,s.w,s.l,s.d,s.vp,(s.diff>0?'+':'')+s.diff,s.agendas].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+}).join('');
+
+// Forces
+$('armies').innerHTML=Object.values(factions).map(f=>'<article class="army" style="--accent:'+f.color+'">'+
+  '<div class="kicker" style="color:'+f.color+'">'+f.symbol+' '+esc(f.name)+'</div><h3>'+esc(f.army)+'</h3><dl>'+
+  '<dt>Detachments</dt><dd>'+esc(f.detachment)+'</dd><dt>Deployment</dt><dd>'+esc(f.details)+'</dd>'+
+  (f.reserve?'<dt>Reserve</dt><dd>'+esc(f.reserve)+'</dd>':'')+(f.note?'<dt>Phase II</dt><dd>'+esc(f.note)+'</dd>':'')+'</dl></article>').join('');
+
+// Honours
+const tags=list=>list.map(h=>'<span class="honour">'+esc(h)+'</span>').join('');
+$('honour-list').innerHTML=Object.values(factions).map(f=>'<article class="army" style="--accent:'+f.color+'"><h3>'+esc(f.name)+'</h3>'+
+  '<div class="honours-group"><div class="kicker">Battle honours</div>'+tags(f.honours)+'</div>'+
+  (f.skills?'<div class="honours-group"><div class="kicker">Battle skills</div>'+tags(f.skills)+'</div>':'')+'</article>').join('');
+
+// Hero counters
+$('count').textContent=two(count)+'/'+battles.length;
+$('fill').style.width=count/battles.length*100+'%';
+$('progress').textContent=count+' of '+battles.length+' engagements recorded';
+
+render();
+</script>
+</body>
+</html>
