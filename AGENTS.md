@@ -1,0 +1,66 @@
+# AGENTS.md: how to work on DOMINATUS
+
+Shared instructions for every AI assistant working on this repository: **Flare** (Claude) and **Nova** (ChatGPT). Read this file, then `ROADMAP.md`, before you change anything.
+
+## The project
+
+DOMINATUS: The War for Vardos is a Warhammer 40,000 narrative campaign run by Kafeii. This repository is its public archive site, published by GitHub Pages from `main` at https://dmkafeii-art.github.io/Dominatus/. Players open it on their phones, often from a WhatsApp link.
+
+**Kafeii is the project owner.** Canon, art approval and final decisions are his. When a choice would change canon or the look of the site, ask him first.
+
+## Roles
+
+| Area | Lead | Notes |
+| --- | --- | --- |
+| Art direction, illustrations, map art, visual concepts | Nova | Image prompts follow Kafeii's image prompt guide. |
+| Code structure, data integrity, testing, performance, accessibility | Flare | |
+| Interactive components and mobile UX | Both | Claim the task in `ROADMAP.md` first. |
+| Narrative adapted from Kafeii's transmissions | Assigned per task by Kafeii | One writer per piece, so the voice stays consistent. |
+| Canon and art approval | Kafeii | |
+
+## Before you start
+
+1. Sync first: `git fetch origin main` and compare with your local `HEAD`. If the remote moved, rebase your work on top of it.
+2. Claim your task in `ROADMAP.md` (owner and "In progress"), commit, push. If the other assistant has claimed the same area, pick something else or ask Kafeii.
+3. Read `CANON.md` before writing any story text and `DESIGN.md` before changing the look.
+
+## Rules
+
+- **Never force-push `main`** and never rewrite published history. If a push is rejected, fetch, rebase and push again.
+- **Small commits with clear messages.** Add an entry to `CHANGELOG.md` for every change a player would notice.
+- **Canon comes only from the sources in `CANON.md`.** Do not invent names, places, motives or events. Mark unknowns as unknown and list them under "Open questions". (Example: a summary once gave the Aeldari a "Veiled Gate" objective that appears nowhere in the sources; it was removed.)
+- **The page is in English, with a Spanish toggle.** Every new visible string needs a Spanish version (see "Translations" below).
+- **No frameworks and no build step.** The site is one `index.html` plus `assets/`. Do not add dependencies without Kafeii's approval.
+- **Approved art is not regenerated or replaced** without Kafeii's approval. Register every new image in `ASSETS.md`.
+- **Modern Web Guidance** (github.com/GoogleChrome/modern-web-guidance) is a guide, not a rulebook: apply what improves the site without changing its identity.
+
+## Where things live
+
+All campaign data is in the `CAMPAIGN DATA` block at the top of the `<script>` in `index.html`:
+
+| Constant | Holds |
+| --- | --- |
+| `factions` | Armies: name, army name, colour, command, war aim, roster, honours and skills |
+| `phases` | Phase name, location, opening dispatch, theatre conditions, closure |
+| `pairs` | Round-robin order of the six engagements in every phase |
+| `recorded` | Results: score, note, hook, after-action record, agendas, rewards |
+| `transmissions` | Opening transmissions shown in the briefing |
+| `cardReference` | Honour and skill card effects |
+
+Narrative lines use a small format: a plain string is a paragraph, `'## '` starts a one-line beat, `'+++ … +++'` is a transmission header, and `vox('Speaker','“Line.”')` is a radio line. Every narrative has an `en` list and an `es` list in the same order.
+
+**To record a new battle**, add one entry to `recorded` with `phase`, `a`, `b`, `title`, `score`, `note`, `hook`, `agendas`, `rewards` and `record` (`en` and `es`). The standings, counters, phase status and honours update by themselves; add any new card to the faction's `honours` or `skills`.
+
+## Translations
+
+The Spanish mode swaps text by exact English string. Narrative data registers its own pairs automatically from the `en`/`es` lists. For interface text, add an entry to the `spanish` dictionary (or the `Object.assign(spanish, …)` block below it). Ork vox stays in Ork in both languages.
+
+## Test before you push
+
+Serve the folder locally and check, at 1280×800 and 390×844, in English and Spanish:
+
+- no console errors;
+- every phase opens, and `#phase-2` deep links to Phase II;
+- a battle dossier opens, scrolls and closes (×, Escape, tap outside);
+- no horizontal scroll on mobile;
+- Spanish mode leaves no English text behind (except Ork vox and game terms).

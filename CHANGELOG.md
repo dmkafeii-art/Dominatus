@@ -1,0 +1,21 @@
+# CHANGELOG.md
+
+Changes players would notice, newest first. Add a line for every visible change.
+
+## 2026-12-07
+
+- Shared working documents for both assistants: AGENTS.md, DESIGN.md, CANON.md, ROADMAP.md, CHANGELOG.md, ASSETS.md. (Flare)
+- Battle dossier closes by tapping outside it; the page behind it no longer scrolls; standings table works with the keyboard and screen readers; hero art loads first. (Flare)
+- Orks' Korthax Battle Skill confirmed: Born Survivor. (Flare)
+- Opening transmissions added to the briefing: Krag da Killa, High Command to the Orks, the White Scars briefing, High Command to the White Scars, and the White Scars reply. (Flare)
+- Full Phase I narrative: Vardos Prime briefing, The Green Tide opening, six after-action records with agendas and rewards, Phase I closure, Phase II dispatch, war aims and command for each army, corrected honours and skills, card reference, Phase II protocol. (Flare)
+- Aeldari shown in orange across art, markers and interface. (Nova)
+- Bilingual EN/ES archive. (Nova)
+
+## 2026-12-06
+
+- Ten painted Phase I illustrations replace the vector art; Vardos siege panorama; Gothic styling. (Nova)
+- Phase illustrations, six battle dossiers, faction art and gallery. (Nova)
+- Self-hosted fonts, favicon and WhatsApp link preview, compact mobile phases, tie ranks in the standings. (Flare)
+- Phase I archive completed with all six results and the theatre assessment. (Nova)
+- Site created. (Nova)
