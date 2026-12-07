@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first. Keep it short: the details live in commits.
 
+## 2026-12-07, Nova — Munitorum integration
+
+- Kafeii designated Dominatus as the new home for Munitorum VIII. Source: public `kalvatar-atlas/munitorum/index.html` blob `debe1ed235eaa3dcacf8a78e6497a6b4e5abd276`. Copied to `munitorum/index.html` on main with cobalt UI and a return link; engine/script byte-for-byte identical, key `munitorum.v1` preserved on the shared Pages origin. Home header and hero link to it.
+- Do not develop the copies in WarRoom- or Kalvatar. Keep them as fallback until live browser and backup/restore checks pass. Never put personal saved collection data into public campaign records. Existing rules remain unverified as before.
+- Two existing War Room branches still need their planned merge order. Re-sync on main before merging; home changes are small and independent but touch index.html and CHANGELOG.md.
+
 ## Open branches
 
 | Branch | Owner | What | Touches | State |
