@@ -20,7 +20,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | Task | Lead | Status | Notes |
 | --- | --- | --- | --- |
-| Move the current Munitorum VIII app under Dominatus | Nova | **In progress** | Copy the public Atlas version unchanged in its engine and storage key; add cobalt styling and reciprocal navigation. Keep old URLs as fallback until verified. |
+| Move the current Munitorum VIII app under Dominatus | Nova | **Done in main; live checks pending** | Munitorum VIII now at `munitorum/`; engine and storage key identical, cobalt styling and reciprocal navigation. Legacy URLs retained as fallback. |
 | Connect personal collection and campaign records | Flare + Nova | Proposed | Keep local collection distinct from public campaign facts; no automatic roster assumptions. |
 
 ## Data and quality (Flare)
