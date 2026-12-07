@@ -8,6 +8,10 @@ Update this file when you stop working. Newest first. Keep it short: the details
 - Do not develop the copies in WarRoom- or Kalvatar. Keep them as fallback until live browser and backup/restore checks pass. Never put personal saved collection data into public campaign records. Existing rules remain unverified as before.
 - Two existing War Room branches still need their planned merge order. Re-sync on main before merging; home changes are small and independent but touch index.html and CHANGELOG.md.
 
+## 2026-12-07, Nova — faction colour
+
+- Astra Militarum cobalt UI accent `#528fff` and Korthax markers now committed directly to `main` at Kafeii's request. Regimental base colour `#0047ab`; pale blue label `#b6d3ff`. Preserve these values when merging the earlier War Room branches; their older colour edits may conflict. Other faction colours unchanged.
+
 ## Open branches
 
 | Branch | Owner | What | Touches | State |
