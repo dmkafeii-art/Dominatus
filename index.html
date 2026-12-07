@@ -17,6 +17,7 @@
 <meta property="og:image:alt" content="DOMINATUS: The War for Vardos campaign archive">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/art/vardos-siege.svg" as="image" fetchpriority="high">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/libre-caslon-display-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -289,6 +290,12 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
 .transmission[open] .t-preview{display:none}
 .transmission .dispatch{padding:18px 18px 6px;border-top:1px solid var(--line-soft)}
 @media(max-width:700px){.t-source{grid-row:auto}.transmission summary{grid-template-columns:1fr;padding:12px 44px 12px 14px}.t-preview{grid-column:auto}.transmission .dispatch{padding:14px 14px 4px}}
+
+/* ---------- Modern Web Guidance: dialog scroll containment, table row headers ---------- */
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
+tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-align:left;font-weight:400}
+.tablewrap:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -389,8 +396,8 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
   </section>
 
   <section id="standings">
-    <div class="head"><div><div class="kicker">03 / Strategic assessment</div><h2>Standings</h2></div><span class="small">Phase I complete · campaign totals</span></div>
-    <div class="tablewrap"><table>
+    <div class="head"><div><div class="kicker">03 / Strategic assessment</div><h2 id="standings-title">Standings</h2></div><span class="small">Phase I complete · campaign totals</span></div>
+    <div class="tablewrap" role="region" aria-labelledby="standings-title" tabindex="0"><table>
       <thead><tr><th>#</th><th>FACTION</th><th>PLAYED</th><th>WINS</th><th>LOSSES</th><th>DRAWS</th><th>VP</th><th>Δ VP</th><th>PH I AGENDAS</th></tr></thead>
       <tbody id="stats"></tbody>
     </table></div>
@@ -423,7 +430,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
   </section>
   <section id="gallery"><div class="head"><div><div class="kicker">07 / Pictorial archive</div><h2>War chronicle</h2></div><span class="small">Cinematic campaign illustrations</span></div><div class="gallery-grid" id="gallery-grid"></div></section>
 </main>
-<dialog id="battle-dialog"><div class="dialog-top"><span class="kicker">DOMINATUS / ARCHIVE DOSSIER</span><button id="close-dossier" aria-label="Close dossier">×</button></div><div id="dialog-content"></div></dialog>
+<dialog id="battle-dialog" closedby="any" aria-labelledby="dossier-title"><div class="dialog-top"><span class="kicker">DOMINATUS / ARCHIVE DOSSIER</span><button id="close-dossier" aria-label="Close dossier">×</button></div><div id="dialog-content"></div></dialog>
 <footer><div class="wrap">DOMINATUS // VARDOS CAMPAIGN ARCHIVE · THE DICE WRITE HISTORY · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP</div></footer>
 
 <script>
@@ -1121,7 +1128,7 @@ const ranks=[];
 stats.forEach((s,i)=>{ranks[i]=i&&s.w===stats[i-1].w&&rate(s)===rate(stats[i-1])?ranks[i-1]:i+1});
 $('stats').innerHTML=stats.map((s,i)=>{
   const tied=ranks.filter(r=>r===ranks[i]).length>1;
-  return '<tr><td class="rank">'+(tied?'=':'')+ranks[i]+'</td><td><span class="dot" style="background:'+s.f.color+'"></span>'+esc(s.f.name)+'</td>'+
+  return '<tr><td class="rank">'+(tied?'=':'')+ranks[i]+'</td><th scope="row"><span class="dot" style="background:'+s.f.color+'"></span>'+esc(s.f.name)+'</th>'+
     [s.n,s.w,s.l,s.d,s.vp,(s.diff>0?'+':'')+s.diff,s.agendas].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
 }).join('');
 
@@ -1150,11 +1157,12 @@ $('progress').textContent=count+' of '+battles.length+' engagements recorded';
 
 
 $('gallery-grid').innerHTML=[{key:'phase',title:'The Mannheim Gap',art:phaseArt()},...battles.filter(b=>b.phase===1).map(b=>({key:b.phase+'-'+b.slot,title:b.title,art:battleArt(b)}))].map(x=>'<button class="gallery-tile" data-gallery="'+x.key+'">'+x.art+'<span>'+esc(x.title)+'</span></button>').join('');
-function showDossier(key){let b=battles.find(b=>b.phase+'-'+b.slot===key);if(!b)return;let w=winner(b);$('dialog-content').innerHTML=battleArt(b)+'<div class="dossier-content"><div class="kicker">Phase '+phases[b.phase-1].roman+' / Engagement '+two(b.slot)+'</div><h2>'+esc(b.title||'Mission title unconfirmed')+'</h2><div class="dossier-score"><div>'+factionLabel(b.a)+'<strong>'+(b.score?b.score[0]:'—')+'</strong></div><span>VS</span><div>'+factionLabel(b.b)+'<strong>'+(b.score?b.score[1]:'—')+'</strong></div></div><h3>'+(w==='draw'?'Draw':w?esc(factions[w].name)+' victory':'Result unrecorded')+'</h3><p>'+esc(b.note||'Awaiting report.')+'</p>'+(b.hook?'<p class="hook">'+esc(b.hook[0])+'</p>':'')+(b.agendas?'<h3>Agendas &amp; rewards</h3>'+resultHTML(b):'')+reportHTML(b)+'<p class="small">Concept illustration, not a verified depiction of specific units or terrain.</p></div>';$('battle-dialog').showModal()}
+function showDossier(key){let b=battles.find(b=>b.phase+'-'+b.slot===key);if(!b)return;let w=winner(b);$('dialog-content').innerHTML=battleArt(b)+'<div class="dossier-content"><div class="kicker">Phase '+phases[b.phase-1].roman+' / Engagement '+two(b.slot)+'</div><h2 id="dossier-title">'+esc(b.title||'Mission title unconfirmed')+'</h2><div class="dossier-score"><div>'+factionLabel(b.a)+'<strong>'+(b.score?b.score[0]:'—')+'</strong></div><span>VS</span><div>'+factionLabel(b.b)+'<strong>'+(b.score?b.score[1]:'—')+'</strong></div></div><h3>'+(w==='draw'?'Draw':w?esc(factions[w].name)+' victory':'Result unrecorded')+'</h3><p>'+esc(b.note||'Awaiting report.')+'</p>'+(b.hook?'<p class="hook">'+esc(b.hook[0])+'</p>':'')+(b.agendas?'<h3>Agendas &amp; rewards</h3>'+resultHTML(b):'')+reportHTML(b)+'<p class="small">Concept illustration, not a verified depiction of specific units or terrain.</p></div>';$('battle-dialog').showModal()}
 $('battles').onclick=e=>{let b=e.target.closest('[data-dossier]');if(b)showDossier(b.dataset.dossier)};
-$('gallery-grid').onclick=e=>{let b=e.target.closest('[data-gallery]');if(!b)return;if(b.dataset.gallery==='phase'){$('dialog-content').innerHTML=phaseArt()+'<div class="dossier-content"><h2>The Mannheim Gap</h2><p>Concept illustration of Phase I.</p></div>';$('battle-dialog').showModal()}else showDossier(b.dataset.gallery)};
+$('gallery-grid').onclick=e=>{let b=e.target.closest('[data-gallery]');if(!b)return;if(b.dataset.gallery==='phase'){$('dialog-content').innerHTML=phaseArt()+'<div class="dossier-content"><h2 id="dossier-title">The Mannheim Gap</h2><p>Concept illustration of Phase I.</p></div>';$('battle-dialog').showModal()}else showDossier(b.dataset.gallery)};
 $('close-dossier').onclick=()=>$('battle-dialog').close();
-$('battle-dialog').onclick=e=>{if(e.target===$('battle-dialog'))$('battle-dialog').close()};
+// Light dismiss: closedby="any" where supported; click-outside fallback elsewhere (Safari).
+if(!('closedBy' in HTMLDialogElement.prototype)){$('battle-dialog').addEventListener('click',e=>{const d=$('battle-dialog');if(e.target!==d)return;const r=d.getBoundingClientRect();if(r.top<=e.clientY&&e.clientY<=r.bottom&&r.left<=e.clientX&&e.clientX<=r.right)return;d.close()})}
 
 let language='en';try{const q=new URLSearchParams(location.search).get('lang');language=q==='es'||q==='en'?q:localStorage.getItem('dominatus-language')==='es'?'es':'en'}catch(e){}
 const originalText=new WeakMap(),originalAttrs=new WeakMap();
