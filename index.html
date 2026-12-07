@@ -272,6 +272,22 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
   .result>div>:first-child{grid-column:1/-1}
   .rules{grid-template-columns:1fr}
 }
+
+/* ---------- Opening transmissions ---------- */
+.transmissions-block{margin-top:40px;border-top:1px solid var(--line);padding-top:22px}
+.transmissions-block h3{font-size:26px;margin:4px 0}
+.transmissions{display:grid;gap:8px;margin-top:14px}
+.transmission{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel)}
+.transmission summary{cursor:pointer;list-style:none;position:relative;display:grid;grid-template-columns:220px 1fr;gap:4px 18px;padding:14px 48px 14px 18px;align-items:baseline}
+.transmission summary::-webkit-details-marker{display:none}
+.transmission summary:after{content:"+";position:absolute;right:18px;top:10px;font:400 24px var(--mono);color:var(--gold)}
+.transmission[open] summary:after{content:"−"}
+.t-source{grid-row:1 / span 2;font:600 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.transmission summary strong{font:400 20px/1.3 var(--serif)}
+.t-preview{grid-column:2;font:400 15px/1.5 var(--serif);color:var(--muted)}
+.transmission[open] .t-preview{display:none}
+.transmission .dispatch{padding:18px 18px 6px;border-top:1px solid var(--line-soft)}
+@media(max-width:700px){.t-source{grid-row:auto}.transmission summary{grid-template-columns:1fr;padding:12px 44px 12px 14px}.t-preview{grid-column:auto}.transmission .dispatch{padding:14px 14px 4px}}
 </style>
 </head>
 <body>
@@ -349,6 +365,12 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
         <p class="beat">The Tithe must continue.</p>
       </aside>
     </div>
+    <div class="transmissions-block">
+      <div class="kicker">Opening transmissions</div>
+      <h3>Before the first battle</h3>
+      <p class="small">Recovered vox traffic from the first day of the war. Select a transmission to read it.</p>
+      <div class="transmissions" id="transmissions"></div>
+    </div>
   </section>
 
   <section id="operations">
@@ -414,7 +436,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
    ===================================================================== */
 const factions={
   astra:{name:'Astra Militarum',army:'143rd Vardos Defence Army',color:'#a5ae83',symbol:'✥',
-    command:['Major Garran Draev (armoured command) · Commissar Helena Veyr (reserve Warlord)','Mayor Garran Draev (mando blindado) · Comisaria Helena Veyr (señora de la guerra de la reserva)'],
+    command:['High Commander Kafeii Bloise (Vardos Planetary Command) · Major Garran Draev (armoured command) · Commissar Helena Veyr (reserve Warlord)','Alto Comandante Kafeii Bloise (Mando Planetario de Vardos) · Mayor Garran Draev (mando blindado) · Comisaria Helena Veyr (señora de la guerra de la reserva)'],
     aim:['Defend Vardos. Destroy the invasion. Preserve the world.','Defender Vardos. Destruir la invasión. Preservar el mundo.'],
     disposition:'Purge the Foe',
     detachment:'Designation Force + Steel Hammer',
@@ -432,7 +454,7 @@ const factions={
     pending:['Korthax Battle Skill not yet recorded','Habilidad de batalla de Korthax aún sin registrar']},
   scars:{name:'White Scars',army:'Hunters of Vardos',color:'#d5d2bc',symbol:'ϟ',
     command:['Baatar Khan','Baatar Khan'],
-    aim:['Find the Warboss. Destroy his army. End the hunt.','Encontrar al Warboss. Destruir su ejército. Terminar la cacería.'],
+    aim:['Find the Warboss. Break his lieutenants. Destroy his means of escape. End the hunt.','Encontrar al Warboss. Quebrar a sus lugartenientes. Destruir sus vías de escape. Terminar la cacería.'],
     disposition:'Reconnaissance / Disruption',
     detachment:'Spearpoint + Librarius → Assault Brethren',
     details:'Further roster details not recorded.',
@@ -460,7 +482,7 @@ const phases=[
       'An Ork fleet, larger with every new count, broke through the outer defences and began its descent. Roks burned through the atmosphere. Landers fell on the ash wastes like meteors. Trukks, Battlewagons and mobs beyond counting spread out from the impact zones.',
       'Where the greenskins took a manufactorum, it did not stop working. It started building for them.',
       vox('Intercepted Ork vox','“DA BIGGEST WAAAGH! STARTS ’ERE.”'),
-      'Close behind came the White Scars. Planetary High Command had not summoned them. They had followed Krag da Killa’s Waaagh! across several systems, and for the sons of Chogoris, Vardos was not a world to defend. It was the end of a hunt.',
+      'Close behind came the White Scars. Planetary High Command had not summoned them. They had followed Krag da Killa’s Waaagh! across three systems, and for the sons of Chogoris, Vardos was not a world to defend. It was the end of a hunt.',
       'Then, at 0317 local, Recon Patrol Kappa-3 entered Restricted Zone Epsilon-Seven, a hundred and eighty kilometres behind the Ork advance. Vox contact was lost seven minutes later. Their last transmission asked for nothing.',
       vox('Recon Patrol Kappa-3','“They were waiting.”'),
       'At 0451, every auspex station watching the zone registered a single return from beneath the ground.',
@@ -473,7 +495,7 @@ const phases=[
       'Una flota orka, más grande con cada nuevo recuento, atravesó las defensas exteriores y comenzó su descenso. Los Roks ardieron al cruzar la atmósfera. Las naves de desembarco cayeron sobre los páramos de ceniza como meteoritos. Trukks, Battlewagons y hordas incontables se extendieron desde las zonas de impacto.',
       'Cuando los pielesverdes tomaban un manufactorum, este no dejaba de funcionar. Empezaba a construir para ellos.',
       vox('Vox orko interceptado','“DA BIGGEST WAAAGH! STARTS ’ERE.”'),
-      'Tras ellos llegaron las Cicatrices Blancas. El Alto Mando Planetario no las había convocado. Habían seguido la Waaagh! de Krag da Killa a través de varios sistemas, y para los hijos de Chogoris, Vardos no era un mundo que defender. Era el final de una cacería.',
+      'Tras ellos llegaron las Cicatrices Blancas. El Alto Mando Planetario no las había convocado. Habían seguido la Waaagh! de Krag da Killa a través de tres sistemas, y para los hijos de Chogoris, Vardos no era un mundo que defender. Era el final de una cacería.',
       'Entonces, a las 0317 hora local, la Patrulla de Reconocimiento Kappa-3 entró en la Zona Restringida Épsilon-Siete, a ciento ochenta kilómetros por detrás del avance orko. El contacto vox se perdió siete minutos después. Su última transmisión no pedía nada.',
       vox('Patrulla de Reconocimiento Kappa-3','“Nos estaban esperando.”'),
       'A las 0451, todas las estaciones auspex que vigilaban la zona registraron un único retorno bajo tierra.',
@@ -632,6 +654,7 @@ const recorded=[
       vox('White Scars','“Negative.”'),
       vox('Vardos High Command','“That was not a request.”'),
       'Imperial armour moved to secure ground the White Scars had no intention of holding. For a few violent hours, the war turned inward.',
+      'On the day they arrived, the White Scars had warned Vardos what would happen if the wind changed direction. Now it had.',
       'It was not close.',
       'The Hunters rode on after the Orks. The Guard stayed behind to recover its dead from a battle fought against its own side.',
       '## No report filed on Vardos records who fired first.'
@@ -642,6 +665,7 @@ const recorded=[
       vox('Cicatrices Blancas','“Negativo.”'),
       vox('Alto Mando de Vardos','“No era una petición.”'),
       'El blindaje imperial avanzó para asegurar un terreno que las Cicatrices Blancas no tenían intención de mantener. Durante unas pocas horas violentas, la guerra se volvió hacia dentro.',
+      'El día de su llegada, las Cicatrices Blancas habían advertido a Vardos lo que pasaría si el viento cambiaba de dirección. Ahora había cambiado.',
       'No fue reñido.',
       'Los Cazadores siguieron tras los orkos. La Guardia se quedó atrás para recoger a sus muertos de una batalla librada contra su propio bando.',
       '## Ningún informe archivado en Vardos registra quién disparó primero.'
@@ -757,6 +781,136 @@ const recorded=[
 ];
 
 const phaseOneAgendas={aeldari:3,orks:3,scars:2,astra:1};
+/* Opening transmissions, first day of the war. source/title/preview are [English, Spanish]. */
+const transmissions=[
+  {faction:'orks',source:['Intercepted Ork vox','Vox orko interceptado'],title:['Krag da Killa to his Waaagh!','Krag da Killa a su Waaagh!'],preview:['“WE TAKE DA GUNZ. DEN WE USE DA GUNZ TA TAKE MORE GUNZ.”','“WE TAKE DA GUNZ. DEN WE USE DA GUNZ TA TAKE MORE GUNZ.”'],
+    lines:{en:[
+      '+++ Intercepted Orkoid vox traffic / Source: Warboss command network +++',
+      'OI! LISTEN UP, YA GITZ!',
+      'WE FOUND IT. VARDOS. BIG FACTORIES. BIG GUNZ. TANKZ EVERYWHERE. HUMIES MAKIN’ SHOOTAS DAY AN’ NIGHT, AN’ DEY’RE STUPID ENOUGH TA KEEP ’EM ALL IN ONE PLACE.',
+      'SO HERE’S DA PLAN. WE TAKE DA FACTORIES. WE TAKE DA TANKZ. WE TAKE DA GUNZ. DEN WE USE DA GUNZ TA TAKE MORE GUNZ.',
+      '## SIMPLE.',
+      'DA HUMIES THINK DEY CAN HOLD US BACK BEHIND WALLS. GOOD. WALLS MAKE A NICE SOUND WHEN DEY COME DOWN.',
+      'AN’ DEM WHITE BIKE BOYZ? DEY’VE BEEN FOLLOWIN’ US FER THREE SYSTEMS. LET ’EM COME. I’M TIRED OF ’EM RUNNIN’ AWAY SO FAST.',
+      'VARDOS AIN’T JUST ANUVVA PLANET. VARDOS IS WHERE DIS WAAAGH! GETS BIG. REAL BIG. BY DA TIME WE’RE DONE, WE’LL HAVE ENOUGH DAKKA TA SHAKE DA WHOLE SECTOR.',
+      'SO GET DA TRUKKS MOVIN’. WAKE UP DA BOYZ. FIRE UP DA ENGINES. AN’ IF YA SEE ANYFIN’ DAT LOOKS EXPENSIVE…',
+      '## STEAL IT.',
+      'DA BIGGEST WAAAGH! STARTS ’ERE. WAAAAAAAAAGH!'
+    ],es:[
+      '+++ Tráfico vox orko interceptado / Origen: red de mando del Warboss +++',
+      'OI! LISTEN UP, YA GITZ!',
+      'WE FOUND IT. VARDOS. BIG FACTORIES. BIG GUNZ. TANKZ EVERYWHERE. HUMIES MAKIN’ SHOOTAS DAY AN’ NIGHT, AN’ DEY’RE STUPID ENOUGH TA KEEP ’EM ALL IN ONE PLACE.',
+      'SO HERE’S DA PLAN. WE TAKE DA FACTORIES. WE TAKE DA TANKZ. WE TAKE DA GUNZ. DEN WE USE DA GUNZ TA TAKE MORE GUNZ.',
+      '## SIMPLE.',
+      'DA HUMIES THINK DEY CAN HOLD US BACK BEHIND WALLS. GOOD. WALLS MAKE A NICE SOUND WHEN DEY COME DOWN.',
+      'AN’ DEM WHITE BIKE BOYZ? DEY’VE BEEN FOLLOWIN’ US FER THREE SYSTEMS. LET ’EM COME. I’M TIRED OF ’EM RUNNIN’ AWAY SO FAST.',
+      'VARDOS AIN’T JUST ANUVVA PLANET. VARDOS IS WHERE DIS WAAAGH! GETS BIG. REAL BIG. BY DA TIME WE’RE DONE, WE’LL HAVE ENOUGH DAKKA TA SHAKE DA WHOLE SECTOR.',
+      'SO GET DA TRUKKS MOVIN’. WAKE UP DA BOYZ. FIRE UP DA ENGINES. AN’ IF YA SEE ANYFIN’ DAT LOOKS EXPENSIVE…',
+      '## STEAL IT.',
+      'DA BIGGEST WAAAGH! STARTS ’ERE. WAAAAAAAAAGH!'
+    ]}},
+  {faction:'astra',source:['Vardos Planetary Command','Mando Planetario de Vardos'],title:['High Command to the greenskin horde','El Alto Mando a la horda pielverde'],preview:['“Come and take the guns.”','“Vengan a tomar los cañones.”'],
+    lines:{en:[
+      '+++ Vardos Planetary Command / Open channel, all frequencies +++',
+      'To the greenskin horde presently infesting the Vardos System:',
+      'You have crossed the void believing you found a world waiting to be taken. You see our manufactorums. You see our armour. You see our guns. And in your ignorance, you believe they will become yours.',
+      '## They will not.',
+      'There will be no negotiation. There will be no tribute. There will be no surrender.',
+      'Every kilometre you advance will be measured in Ork dead. Every fortification you assault will become a killing ground. Every machine you bring against us will be broken, burned and left upon the ash as proof that you were here.',
+      'Your vessels will be hunted. Your war machines will be reduced to scrap. Your mobs will be annihilated. Your Warboss will die on Vardos.',
+      'And when the last of you is dragged from the ruins, the Departmento Munitorum will record your invasion under a single designation: xenos incursion, exterminated.',
+      'You came to Vardos seeking war. The Imperium accepts. There is nowhere left for you to run.',
+      'By order of Vardos High Command, extermination protocols are now in effect.',
+      '+++ High Commander Kafeii Bloise / Astra Militarum / Vardos Planetary Command +++',
+      '## Come and take the guns.'
+    ],es:[
+      '+++ Mando Planetario de Vardos / Canal abierto, todas las frecuencias +++',
+      'A la horda pielverde que infesta actualmente el Sistema Vardos:',
+      'Han cruzado el vacío creyendo que encontraron un mundo esperando a ser tomado. Ven nuestros manufactorums. Ven nuestro blindaje. Ven nuestros cañones. Y en su ignorancia, creen que serán suyos.',
+      '## No lo serán.',
+      'No habrá negociación. No habrá tributo. No habrá rendición.',
+      'Cada kilómetro que avancen se medirá en orkos muertos. Cada fortificación que asalten se convertirá en un campo de exterminio. Cada máquina que traigan contra nosotros será rota, quemada y abandonada sobre la ceniza como prueba de que estuvieron aquí.',
+      'Sus naves serán cazadas. Sus máquinas de guerra quedarán reducidas a chatarra. Sus hordas serán aniquiladas. Su Warboss morirá en Vardos.',
+      'Y cuando saquen al último de ustedes de entre las ruinas, el Departmento Munitorum registrará su invasión con una sola designación: incursión xenos, exterminada.',
+      'Vinieron a Vardos buscando guerra. El Imperium acepta. Ya no queda ningún lugar al que puedan huir.',
+      'Por orden del Alto Mando de Vardos, los protocolos de exterminio están en vigor.',
+      '+++ Alto Comandante Kafeii Bloise / Astra Militarum / Mando Planetario de Vardos +++',
+      '## Vengan a tomar los cañones.'
+    ]}},
+  {faction:'scars',source:['Astartes briefing / eyes only','Informe Astartes / solo para el mando'],title:['White Scars command to its hunters','El mando de las Cicatrices Blancas a sus cazadores'],preview:['“This time, the prey does not escape.”','“Esta vez, la presa no escapa.”'],
+    lines:{en:[
+      '+++ Astartes operational briefing / Eyes only: White Scars command +++',
+      'The hunt has lasted too long. Across three systems, the greenskin horde has escaped destruction, leaving burned worlds and broken armies in its wake.',
+      'Now the trail ends on Vardos.',
+      'Imperial High Command believes this war is about manufactorums, supply lines and territory. They are wrong. The Waaagh! is held together by a single will.',
+      'Find the Warboss. Break his lieutenants. Destroy his means of escape. End the hunt.',
+      'The Astra Militarum will defend every road, factory and city as though each were sacred. Respect their resolve. But do not allow their caution to become your chain.',
+      'If a bridge must fall to halt the greenskins, destroy it. If a manufactorum must burn, let it burn. If Imperial officers protest, remind them of one truth.',
+      '## Worlds can be rebuilt. A Waaagh! allowed to survive cannot.',
+      'You are the sons of Chogoris. Speed is your armour. The hunt is your purpose. And this time, the prey does not escape.',
+      '+++ Ride fast. Strike hard. Leave nothing for the enemy. +++',
+      vox('White Scars','“For the Emperor and for the Khan!”')
+    ],es:[
+      '+++ Informe operativo Astartes / Solo para el mando de las Cicatrices Blancas +++',
+      'La cacería ha durado demasiado. A lo largo de tres sistemas, la horda pielverde ha escapado de la destrucción, dejando mundos quemados y ejércitos rotos a su paso.',
+      'Ahora el rastro termina en Vardos.',
+      'El Alto Mando Imperial cree que esta guerra trata de manufactorums, líneas de suministro y territorio. Se equivoca. La Waaagh! se mantiene unida por una sola voluntad.',
+      'Encuentren al Warboss. Quiebren a sus lugartenientes. Destruyan sus vías de escape. Terminen la cacería.',
+      'El Astra Militarum defenderá cada camino, cada fábrica y cada ciudad como si fueran sagrados. Respeten su determinación. Pero no permitan que su cautela se convierta en su cadena.',
+      'Si un puente debe caer para detener a los pielesverdes, destrúyanlo. Si un manufactorum debe arder, que arda. Si los oficiales imperiales protestan, recuérdenles una verdad.',
+      '## Los mundos pueden reconstruirse. Una Waaagh! a la que se deja sobrevivir, no.',
+      'Son los hijos de Chogoris. La velocidad es su armadura. La cacería es su propósito. Y esta vez, la presa no escapa.',
+      '+++ Cabalguen rápido. Golpeen fuerte. No le dejen nada al enemigo. +++',
+      vox('Cicatrices Blancas','“¡Por el Emperador y por el Khan!”')
+    ]}},
+  {faction:'astra',source:['Vardos Planetary Command','Mando Planetario de Vardos'],title:['High Command to the sons of Chogoris','El Alto Mando a los hijos de Chogoris'],preview:['“Do not mistake that invitation for a transfer of command.”','“No confundan esa invitación con una transferencia de mando.”'],
+    lines:{en:[
+      '+++ Vardos Planetary Command / To the sons of Chogoris in the Vardos theatre +++',
+      'Your arrival has been acknowledged. On behalf of Vardos Planetary Command and the regiments of the Astra Militarum holding this world, you have our gratitude. Your reputation precedes you. Your blades are welcome. Your speed will be needed.',
+      'But understand this clearly.',
+      '## Vardos is not an open hunting ground.',
+      'This planet remains under Imperial authority, and the prosecution of its defence rests with Vardos High Command. Every bridge, manufactorum, supply artery and population centre on this world serves a strategic purpose. They are not yours to abandon. They are not yours to destroy. They are not yours to sacrifice without authorisation.',
+      'Your pursuit of the greenskin warlord is recognised. Your intelligence will be received. Your strikes against the enemy will be supported wherever possible. In return, High Command expects total operational cooperation.',
+      'When orders are issued, they will be followed. When a position is designated Imperative, it will be held. When Imperial lives and strategic assets are placed under our protection, no independent action will put them at unnecessary risk.',
+      'We are fighting the same enemy. See that it remains so.',
+      'The Astra Militarum will hold Vardos. You are invited to help us do it.',
+      '## Do not mistake that invitation for a transfer of command.',
+      '+++ High Commander Kafeii Bloise / Astra Militarum / Vardos Planetary Command +++'
+    ],es:[
+      '+++ Mando Planetario de Vardos / A los hijos de Chogoris en el teatro de Vardos +++',
+      'Su llegada ha sido registrada. En nombre del Mando Planetario de Vardos y de los regimientos del Astra Militarum que defienden este mundo, cuentan con nuestra gratitud. Su reputación los precede. Sus espadas son bienvenidas. Su velocidad será necesaria.',
+      'Pero entiendan esto con claridad.',
+      '## Vardos no es un coto de caza abierto.',
+      'Este planeta sigue bajo autoridad imperial, y la conducción de su defensa corresponde al Alto Mando de Vardos. Cada puente, manufactorum, arteria de suministro y centro de población de este mundo cumple un propósito estratégico. No les corresponde abandonarlos. No les corresponde destruirlos. No les corresponde sacrificarlos sin autorización.',
+      'Su persecución del caudillo pielverde es reconocida. Su inteligencia será recibida. Sus ataques contra el enemigo recibirán apoyo siempre que sea posible. A cambio, el Alto Mando espera cooperación operativa total.',
+      'Cuando se emitan órdenes, se cumplirán. Cuando una posición sea designada Imperativa, se mantendrá. Cuando vidas imperiales y activos estratégicos queden bajo nuestra protección, ninguna acción independiente los pondrá en riesgo innecesario.',
+      'Combatimos al mismo enemigo. Asegúrense de que siga siendo así.',
+      'El Astra Militarum mantendrá Vardos. Están invitados a ayudarnos a hacerlo.',
+      '## No confundan esa invitación con una transferencia de mando.',
+      '+++ Alto Comandante Kafeii Bloise / Astra Militarum / Mando Planetario de Vardos +++'
+    ]}},
+  {faction:'scars',source:['Astartes channel / White Scars','Canal Astartes / Cicatrices Blancas'],title:['The White Scars answer Vardos','Las Cicatrices Blancas responden a Vardos'],preview:['“The wind does not obey walls.”','“El viento no obedece muros.”'],
+    lines:{en:[
+      '+++ Astartes channel: White Scars / Origin: warship, restricted registry +++',
+      'To Vardos Planetary Command: your transmission has been received and duly recorded. The authority of Vardos remains acknowledged. Orders issued by Planetary Command shall be processed and conveyed to the appropriate battle-brothers. The aid of the sons of Chogoris shall be given.',
+      'But remember this, High Commander Kafeii Bloise.',
+      '## The wind does not obey walls. The wind knows no borders. The wind follows its own course.',
+      'So long as the wind of fate blows in the same direction as our brothers of the Imperial Guard, our lances shall ride beside yours. Where your lines hold, we shall strike. Where your enemies advance, we shall outrun them. Where the path to victory remains open, our engines shall roar upon it.',
+      'But should the wind change direction, it shall not be out of disobedience. It shall be because the sons of Chogoris have learned to listen to the wind.',
+      'The hunt shall continue. The war shall be fought. And while our objectives remain one, Vardos shall have our blades.',
+      '+++ The wind guides us / The Khan leads us / The Emperor protects +++'
+    ],es:[
+      '+++ Canal Astartes: Cicatrices Blancas / Origen: nave de guerra, registro restringido +++',
+      'Al Mando Planetario de Vardos: su transmisión ha sido recibida y debidamente registrada. La autoridad de Vardos sigue reconocida. Las órdenes emitidas por el Mando Planetario serán procesadas y transmitidas a los hermanos de batalla correspondientes. La ayuda de los hijos de Chogoris será otorgada.',
+      'Pero recuerde esto, Alto Comandante Kafeii Bloise.',
+      '## El viento no obedece muros. El viento no conoce fronteras. El viento sigue su propio curso.',
+      'Mientras el viento del destino sople en la misma dirección que el de nuestros hermanos de la Guardia Imperial, nuestras lanzas cabalgarán junto a las suyas. Donde sus líneas resistan, golpearemos. Donde sus enemigos avancen, los dejaremos atrás. Donde el camino a la victoria siga abierto, nuestros motores rugirán sobre él.',
+      'Pero si el viento cambia de dirección, no será por desobediencia. Será porque los hijos de Chogoris han aprendido a escuchar al viento.',
+      'La cacería continuará. La guerra será librada. Y mientras nuestros objetivos sean uno solo, Vardos tendrá nuestras espadas.',
+      '+++ El viento nos guía / El Khan nos lidera / El Emperador protege +++'
+    ]}}
+];
+
 
 // Campaign card reference: [name, type, English effect, Spanish effect]
 const cardReference=[
@@ -867,6 +1021,7 @@ Object.assign(spanish,{
 "DOMINATUS // VARDOS CAMPAIGN ARCHIVE · THE DICE WRITE HISTORY · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP":"DOMINATUS // ARCHIVO DE LA CAMPAÑA DE VARDOS · LOS DADOS ESCRIBEN LA HISTORIA · PROYECTO DE FANS NO OFICIAL · SIN AFILIACIÓN CON GAMES WORKSHOP",
 "Read the after-action record →":"Leer el registro de batalla →"
 });
+Object.assign(spanish,{"Opening transmissions":"Transmisiones iniciales","Before the first battle":"Antes de la primera batalla","Recovered vox traffic from the first day of the war. Select a transmission to read it.":"Tráfico vox recuperado del primer día de la guerra. Selecciona una transmisión para leerla."});
 (function registerNarrative(){
   const pair=(en,es)=>{if(en&&es&&en!==es)spanish[String(en).trim()]=es};
   const lines=o=>{if(!o)return;o.en.forEach((e,i)=>{const t=o.es[i];if(typeof e==='object'){pair(e.vox,t.vox);pair(e.text,t.text)}else pair(e.replace(/^## /,''),t.replace(/^## /,''))})};
@@ -878,6 +1033,7 @@ Object.assign(spanish,{
   }
   for(const r of recorded){if(r.hook)pair(r.hook[0],r.hook[1]);lines(r.record)}
   for(const f of Object.values(factions)){for(const k of ['command','aim','designation','pending'])if(f[k])pair(f[k][0],f[k][1])}
+  for(const t of transmissions){pair(t.source[0],t.source[1]);pair(t.title[0],t.title[1]);pair(t.preview[0],t.preview[1]);lines(t.lines)}
   for(const c of cardReference)pair(c[2],c[3]);
 })();
 function rich(lines){return lines.map(l=>{
@@ -983,6 +1139,9 @@ $('honour-list').innerHTML=Object.values(factions).map(f=>'<article class="army"
   '<div class="honours-group"><div class="kicker">Battle skills</div>'+(f.skills.length?tags(f.skills):'<span class="small">None yet</span>')+(f.pending?'<p class="small">'+esc(f.pending[0])+'</p>':'')+'</div></article>').join('');
 $('card-ref').innerHTML='<details class="card-ref"><summary>Card reference</summary><div class="cards">'+cardReference.map(c=>'<div class="card"><span class="kicker">'+(c[1]==='honour'?'Battle honour':'Battle skill')+'</span><strong>'+esc(c[0])+'</strong><p>'+esc(c[2])+'</p></div>').join('')+
   '</div><p class="small">One upgrade per unit. Up to three campaign upgrades per battle, revealed when battle formations are declared.</p></details>';
+
+// Opening transmissions
+$('transmissions').innerHTML=transmissions.map(t=>'<details class="transmission" style="--accent:'+factions[t.faction].color+'"><summary><span class="t-source" style="color:'+factions[t.faction].color+'">'+esc(t.source[0])+'</span><strong>'+esc(t.title[0])+'</strong><span class="t-preview">'+esc(t.preview[0])+'</span></summary><div class="dispatch">'+rich(t.lines.en)+'</div></details>').join('');
 
 // Hero counters
 $('count').textContent=two(count)+'/'+battles.length;
