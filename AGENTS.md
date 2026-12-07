@@ -49,10 +49,15 @@ All campaign data is in the `CAMPAIGN DATA` block at the top of the `<script>` i
 | `recorded` | Results: score, note, hook, after-action record, agendas, rewards |
 | `transmissions` | Opening transmissions shown in the briefing |
 | `cardReference` | Honour and skill card effects |
+| `records` | Named commanders, units and vehicles: name, role and optional status in both languages. Where each one appears is found automatically from the narrative. |
 
 Narrative lines use a small format: a plain string is a paragraph, `'## '` starts a one-line beat, `'+++ … +++'` is a transmission header, and `vox('Speaker','“Line.”')` is a radio line. Every narrative has an `en` list and an `es` list in the same order.
 
-**To record a new battle**, add one entry to `recorded` with `phase`, `a`, `b`, `title`, `score`, `note`, `hook`, `agendas`, `rewards` and `record` (`en` and `es`). The standings, counters, phase status and honours update by themselves; add any new card to the faction's `honours` or `skills`.
+**To record a new battle**, add one entry to `recorded` with `phase`, `a`, `b`, `title`, `score`, `note`, `hook`, `agendas`, `rewards` and `record` (`en` and `es`). Everything else is derived from it: standings, counters, phase status, agenda totals, and each faction's Battle Honours and Battle Skills (from `rewards`). A new card also needs a line in `cardReference`. A new named character, unit or vehicle goes in `records`, only once a source names it (see `CANON.md`).
+
+Then run `node tests/data-check.mjs`. It checks the data (pairings, duplicates, English/Spanish line counts, card names and types) and compares the Phase I record with `CANON.md`. The page runs the same checks on load and prints any problem as a console warning starting with `[DOMINATUS]`.
+
+**War Room data:** `window.DOMINATUS.campaignState()` returns the whole campaign state (progress, current phase, standings, agendas per phase, honours, latest battle, next engagements). Dashboards should read from it instead of recomputing.
 
 ## Translations
 
