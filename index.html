@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101311">
+<meta name="theme-color" content="#0e141d">
 <title>DOMINATUS | The War for Vardos</title>
 <meta name="description" content="Campaign archive for DOMINATUS: The War for Vardos, a four-army Warhammer 40,000 campaign. Results, standings, forces and battle honours.">
 <meta property="og:type" content="website">
@@ -296,6 +296,77 @@ dialog:modal{overscroll-behavior:contain}
 dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
 tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-align:left;font-weight:400}
 .tablewrap:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- Nova / War Room: cobalt, gunmetal and brass ---------- */
+:root{
+  --bg:#0e141d;--panel:#171f2b;--panel-deep:#101722;
+  --line:#354253;--line-soft:#293646;--muted:#adb9c8;--ink:#eee9de;
+  --gold:#d0b77d;--gold-pale:#ead8ac;--sealed:#9a9b9d;
+  --cobalt:#0047ab;--cobalt-light:#82b3ff;
+}
+body{background:radial-gradient(ellipse at 90% 0,#1b2d47 0,transparent 38rem),var(--bg)}
+.top{background:#0e141df5;border-bottom-color:#526079}
+.top .brand{color:var(--gold-pale)}
+nav a{display:inline-flex;align-items:center;min-height:40px}
+nav a:hover,nav a:focus-visible{color:var(--gold-pale)}
+.lang-switch{border-color:var(--line)}
+.siege-hero{min-height:clamp(520px,68vh,720px);background:#101927}
+.siege-panorama{filter:saturate(.88) contrast(1.06)}
+.siege-hero:after{background:linear-gradient(90deg,#0a101bec 0%,#0b1220bd 50%,#0b12202b 100%),linear-gradient(0deg,var(--bg) 0%,transparent 54%)}
+.siege-hero .planet{opacity:.64;filter:drop-shadow(0 0 35px #3569b144)}
+.siege-hero h1{font-size:clamp(48px,10vw,128px);letter-spacing:.015em}
+.siege-hero h2{color:var(--gold-pale)}
+.siege-hero p{color:#c8d0db}
+.siege-hero .metrics{
+  max-width:820px;gap:1px;border:1px solid #586982;background:#586982;
+  margin:26px 0 0;box-shadow:0 12px 30px #05080e55;backdrop-filter:none
+}
+.metric{min-width:0;border:0;background:linear-gradient(145deg,#172435f5,#101722fa);padding:clamp(12px,2vw,22px)}
+.metric strong{font-family:var(--mono);font-size:clamp(24px,3.4vw,34px);letter-spacing:-.06em;color:var(--gold-pale)}
+.metric small{display:block;font:500 10px/1.5 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.metric:nth-child(3){box-shadow:inset 0 3px var(--cobalt-light)}
+.metric:nth-child(3) strong{color:var(--cobalt-light)}
+.bar{height:5px;max-width:820px;background:#34445a}
+.bar i{background:linear-gradient(90deg,var(--cobalt),var(--cobalt-light))}
+.latest{background:#111c2de8;border:1px solid #526079;border-left:3px solid var(--cobalt-light);max-width:560px}
+.archive-cta{min-height:46px;transition:filter .18s ease,transform .18s ease}
+.archive-cta:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.head{border-bottom-color:#536079}
+.phase{background:linear-gradient(145deg,#202c3c,#141c28);border-color:var(--line)}
+.phase.active{background:linear-gradient(145deg,#28384c,#152033);border-color:var(--gold);box-shadow:inset 0 3px var(--gold)}
+.phase.sealed{background:#111722}
+.phase:hover,.filter:hover{border-color:#8297b2}
+.detail,.condition,.result,.card-ref .card{background:var(--panel-deep)}
+.sealed-visual{background:repeating-linear-gradient(135deg,#253246 0,#253246 1px,#131d2b 1px,#131d2b 14px);color:var(--muted)}
+.battle.illustrated,.illustrated-force,.gallery-tile{background:var(--panel);border-color:var(--line)}
+.battle.illustrated{box-shadow:inset 0 2px var(--win,transparent)}
+.battle-inner .versus,.dossier-score,.outcome>div{background:#101824}
+.battle-inner h3,.army h3{overflow-wrap:anywhere}
+.battle-art,.campaign-art,.force-art{background:#111a26}
+.dossier-link{min-height:44px;align-items:center}
+.filter{min-height:44px}
+.filter.active{background:#26384f;color:var(--gold-pale)}
+.closure{background:linear-gradient(120deg,#29303b,#131b28)}
+.decree{border-color:var(--line);box-shadow:inset 0 2px var(--gold)}
+.vox{background:linear-gradient(90deg,#23344a,transparent 75%)}
+.report-text blockquote{background:#1a2637}
+dialog{background:var(--panel-deep)}
+dialog::backdrop{background:#070b13e3}
+.dialog-top button{min-width:44px;min-height:44px}
+.honour{background:#141e2b;border-color:#536079}
+.transmission{background:var(--panel)}
+@media(max-width:700px){
+  .siege-hero{min-height:0;padding:46px 0 32px}
+  .siege-hero:after{background:linear-gradient(90deg,#0b1220e0,#0b122062),linear-gradient(0deg,var(--bg),transparent 70%)}
+  .siege-hero .planet{opacity:.27}
+  .siege-hero h1{font-size:clamp(40px,10.5vw,76px);letter-spacing:0}
+  .metric small{font-size:10px}
+  .top nav a{min-height:38px}
+  .phase{min-height:112px}
+  .dossier-link{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.archive-cta:hover,.battle-art:hover .painted-art,.gallery-tile:hover .painted-art{transform:none}}
+
 </style>
 </head>
 <body>
@@ -319,10 +390,10 @@ tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-align:left;fon
     <text class="label" x="350" y="172" fill="#ef963e">MANNHEIM GAP</text>
     <text class="label" x="350" y="198" fill="#f2a451">AELDARI HELD</text>
     <!-- Korthax Line: Imperial held -->
-    <g stroke="#a5ae83" fill="none"><rect x="347" y="367" width="16" height="16" transform="rotate(45 355 375)"/><path d="M366 386L400 420H505"/></g>
-    <circle cx="355" cy="375" r="3.5" fill="#a5ae83"/>
-    <text class="label" x="505" y="412" text-anchor="end" fill="#a5ae83">KORTHAX LINE</text>
-    <text class="label" x="505" y="440" text-anchor="end" fill="#c3c9a8">IMPERIAL HELD</text>
+    <g stroke="#82b3ff" fill="none"><rect x="347" y="367" width="16" height="16" transform="rotate(45 355 375)"/><path d="M366 386L400 420H505"/></g>
+    <circle cx="355" cy="375" r="3.5" fill="#82b3ff"/>
+    <text class="label" x="505" y="412" text-anchor="end" fill="#82b3ff">KORTHAX LINE</text>
+    <text class="label" x="505" y="440" text-anchor="end" fill="#b6d3ff">IMPERIAL HELD</text>
   </svg>
   <div class="wrap">
     <div class="kicker">Campaign archive / Warhammer 40,000 / <span class="nowrap">11th edition</span></div>
@@ -443,7 +514,7 @@ tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-align:left;fon
    To close a phase, add a `closure` to that phase (see Phase I).
    ===================================================================== */
 const factions={
-  astra:{name:'Astra Militarum',army:'143rd Vardos Defence Army',color:'#a5ae83',symbol:'✥',
+  astra:{name:'Astra Militarum',army:'143rd Vardos Defence Army',color:'#82b3ff',symbol:'✥',
     command:['High Commander Kafeii Bloise (Vardos Planetary Command) · Major Garran Draev (armoured command) · Commissar Helena Veyr (reserve Warlord)','Alto Comandante Kafeii Bloise (Mando Planetario de Vardos) · Mayor Garran Draev (mando blindado) · Comisaria Helena Veyr (señora de la guerra de la reserva)'],
     aim:['Defend Vardos. Destroy the invasion. Preserve the world.','Defender Vardos. Destruir la invasión. Preservar el mundo.'],
     disposition:'Purge the Foe',
