@@ -302,6 +302,20 @@ tbody th{font:inherit;color:var(--ink);letter-spacing:normal;text-align:left;fon
 .munitorum-cta{display:inline-flex;align-items:center;gap:12px;min-height:46px;margin:10px 0 0 8px;padding:10px 16px;border:1px solid #668fca;background:#142947;color:#d9e9ff;font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
 .munitorum-cta:hover{background:#233e62}
 @media(max-width:700px){.munitorum-cta{margin-left:0}}
+
+/* Nova: explicit Imperial faction treatment. Other factions retain their palette. */
+:root{--astra-cobalt:#0047ab;--astra-accent:#528fff;--astra-pale:#b6d3ff}
+.army[data-faction="astra"],.transmission[data-faction="astra"]{--accent:var(--astra-accent)!important;border-color:#334f79}
+.army[data-faction="astra"]{border-top:4px solid var(--astra-accent);background:linear-gradient(155deg,#182c48 0%,#131d2c 56%,#111923 100%)}
+.army[data-faction="astra"] h3,.army[data-faction="astra"] .force-inner>.kicker{color:var(--astra-pale)}
+.army[data-faction="astra"] .honours-group .kicker{color:var(--astra-accent)}
+.army[data-faction="astra"] .honour{background:#172f51;border-color:#456da8;color:#d4e6ff}
+.army[data-faction="astra"] .honour:before{color:var(--astra-accent)}
+.transmission[data-faction="astra"]{border-left:3px solid var(--astra-accent)}
+.transmission[data-faction="astra"] .t-source,.faction-label[data-faction="astra"]{color:var(--astra-accent)!important}
+/* Restore the faction stripe even when the illustrated battle panel has its own border. */
+.battle.illustrated{box-shadow:inset 0 3px var(--win,transparent)}
+
 </style>
 </head>
 <body>
@@ -971,13 +985,13 @@ let artId=0;
 function random(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function figure(k,x,y,s,dir=1){
 let c=factions[k].color,head='',body='',gear='';
-if(k==='astra'){head='<path d="M-12 -61Q-15 -79 1 -80Q17 -79 15 -61L11 -57H-10Z" fill="#a9b393"/><path d="M-14 -62H16" stroke="#30392c" stroke-width="4"/>';body='<path d="M-17 -55L-24 -42 -16 -24H16L23 -42 13 -55Z" fill="'+c+'"/>';gear='<path d="M-15 -43L17 -32 43 -42 46 -35 15 -24 -13 -35" fill="#4c5542"/><path d="M19 -44H51V-38H31V-32H22Z" fill="#989780"/>'}
+if(k==='astra'){head='<path d="M-12 -61Q-15 -79 1 -80Q17 -79 15 -61L11 -57H-10Z" fill="#3569b2"/><path d="M-14 -62H16" stroke="#30392c" stroke-width="4"/>';body='<path d="M-17 -55L-24 -42 -16 -24H16L23 -42 13 -55Z" fill="'+c+'"/>';gear='<path d="M-15 -43L17 -32 43 -42 46 -35 15 -24 -13 -35" fill="#4c5542"/><path d="M19 -44H51V-38H31V-32H22Z" fill="#989780"/>'}
 if(k==='orks'){head='<path d="M-17 -59L-23 -72 -11 -88 11 -84 22 -70 18 -54 -11 -54Z" fill="#8c9b61"/><path d="M-11 -60L-7 -70 -3 -60M9 -60L12 -71 15 -61" fill="#d8d0ad"/>';body='<path d="M-32 -56L-38 -38 -25 -19 26 -19 40 -40 24 -58Z" fill="#69694b"/>';gear='<path d="M-29 -47L-42 -28 -28 -16 -18 -31M26 -48L46 -37 52 -25 37 -15 29 -32" fill="#88975e"/><path d="M39 -28L72 -66 80 -59 48 -22Z" fill="#6c6253"/><path d="M62 -72L84 -78 94 -59 74 -53Z" fill="#9c8b70"/>'}
 if(k==='scars'){head='<path d="M-12 -67L-9 -84H8L15 -72 10 -58H-9Z" fill="#ddd7c5"/><path d="M-9 -70H12" stroke="#a14435" stroke-width="4"/>';body='<path d="M-24 -58L-35 -49 -27 -32 -12 -28H15L31 -39 27 -56 12 -64H-13Z" fill="#d9d3c3"/><path d="M-29 -49L-17 -55 -4 -44 -17 -34 -27 -38Z" fill="#e8e1cf" stroke="#9c382e" stroke-width="4"/>';gear='<path d="M17 -50L39 -40 60 -42 61 -33 34 -28 12 -38" fill="#bdbbaa"/><path d="M35 -45H66V-37H47V-32H38Z" fill="#353b34"/>'}
 if(k==='aeldari'){head='<path d="M-8 -58L-9 -77 0 -97 10 -77 11 -58 4 -51H-5Z" fill="#e1d3c8"/><path d="M-6 -69L7 -70" stroke="#694463" stroke-width="3"/>';body='<path d="M-13 -55L-20 -43 -12 -26H10L19 -44 11 -55Z" fill="#aba3bf"/><path d="M-15 -53L-30 -21 -24 0 -10 -28" fill="#504965"/>';gear='<path d="M-11 -45L15 -35 39 -44 44 -37 18 -27 -8 -35" fill="#c9c1cc"/><path d="M27 -45Q48 -54 63 -44L46 -34 29 -38Z" fill="#ddd1c5"/>'}
 return '<g transform="translate('+x+' '+y+') scale('+(s*dir)+' '+s+')" stroke="#242b25" stroke-width="1.7" stroke-linejoin="round"><path d="M-16 -31L-23 -4 -18 0 -7 -2 0 -25 9 -2 20 0 24 -5 16 -31Z" fill="'+(k==='scars'?'#b4b2a6':'#3e483b')+'"/>'+body+head+gear+'</g>'}
 function vehicle(k,x,y,s,dir=1){let v='';
-if(k==='astra')v='<rect x="-84" y="-32" width="168" height="42" rx="12" fill="#333a31" stroke="#737a62" stroke-width="4"/>'+Array.from({length:8},(_,i)=>'<circle cx="'+(-60+17*i)+'" cy="-10" r="10" fill="#222923" stroke="#858a72" stroke-width="2"/>').join('')+'<path d="M-89 -31L-66 -66H52L83 -31 67 -20H-70Z" fill="#7b896d"/><path d="M-45 -66L-28 -92H25L44 -66Z" fill="#8e9a7c"/><path d="M25 -85H116V-73H25Z" fill="#76836a"/><path d="M-14 -58L0 -46 14 -58" stroke="#ded0a8" stroke-width="3" fill="none"/>';
+if(k==='astra')v='<rect x="-84" y="-32" width="168" height="42" rx="12" fill="#333a31" stroke="#737a62" stroke-width="4"/>'+Array.from({length:8},(_,i)=>'<circle cx="'+(-60+17*i)+'" cy="-10" r="10" fill="#222923" stroke="#858a72" stroke-width="2"/>').join('')+'<path d="M-89 -31L-66 -66H52L83 -31 67 -20H-70Z" fill="#0047ab"/><path d="M-45 -66L-28 -92H25L44 -66Z" fill="#3569b2"/><path d="M25 -85H116V-73H25Z" fill="#24548d"/><path d="M-14 -58L0 -46 14 -58" stroke="#ded0a8" stroke-width="3" fill="none"/>';
 if(k==='orks')v='<path d="M-83 -30L-66 -67 54 -59 84 -28 72 -8H-77Z" fill="#77664b"/><circle cx="-51" cy="-7" r="24" fill="#292e25" stroke="#85876e" stroke-width="6"/><circle cx="51" cy="-7" r="25" fill="#292e25" stroke="#85876e" stroke-width="6"/><path d="M-62 -64L-44 -97 -4 -93 14 -61 33 -74 55 -64 44 -43H-63Z" fill="#778153"/><path d="M-12 -91L71 -109 73 -99 -8 -78Z" fill="#605748"/><path d="M55 -53L100 -64 85 -28 67 -34Z" fill="#b29b73"/>';
 if(k==='scars')v='<circle cx="-46" cy="-3" r="22" fill="#222822" stroke="#a7a38f" stroke-width="6"/><circle cx="52" cy="-3" r="23" fill="#222822" stroke="#a7a38f" stroke-width="6"/><path d="M-72 -25L-42 -48 16 -51 69 -30V-13H27L8 -27 -35 -23Z" fill="#d6ceba"/><path d="M-54 -32L-25 -44H-4L-20 -31Z" fill="#a2372b"/><path d="M34 -42L52 -64H67L73 -37" fill="#e0d8c5"/>'+figure('scars',-6,-31,.65);
 if(k==='aeldari')v='<path d="M-108 -32Q-45 -82 0 -47Q44 -84 111 -44Q70 -7 16 -17L0 -8 -19 -18Q-70 -8 -108 -32Z" fill="#b8afbe"/><path d="M-92 -34Q-42 -48 -17 -24M92 -42Q42 -45 17 -24" fill="none" stroke="#60557c" stroke-width="8"/><path d="M-30 -45Q-5 -88 27 -53L25 -36 -20 -32Z" fill="#d2c7c6"/><path d="M-14 -53Q0 -67 15 -53L13 -41 -11 -40Z" fill="#4a7376"/><path d="M23 -52L76 -64 78 -57 23 -44Z" fill="#e3dac8"/>';
@@ -1070,7 +1084,7 @@ function conditionsHTML(p){
   if(!p.conditions)return '';
   return '<div class="conditions-block"><div class="kicker">Theatre conditions</div><p class="small">'+esc(p.conditionsIntro[0])+'</p><div class="conditions">'+
     p.conditions.map(c=>'<div class="condition"><strong>'+esc(c.en[0])+'</strong><p>'+esc(c.en[1])+'</p></div>').join('')+'</div></div>'}
-function factionLabel(k){return '<span style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span>'}
+function factionLabel(k){return '<span class="faction-label" data-faction="'+k+'" style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span>'}
 
 function closureHTML(c){
   return '<div class="closure"><div class="kicker">'+esc(c.heading)+'</div><h3>'+esc(c.title[0])+'</h3><div class="dispatch">'+rich(c.text.en)+'</div>'+
@@ -1139,7 +1153,7 @@ $('stats').innerHTML=stats.map((s,i)=>{
 }).join('');
 
 // Forces
-$('armies').innerHTML=Object.entries(factions).map(([k,f])=>'<article class="army illustrated-force" style="--accent:'+f.color+'"><div class="force-art">'+forceArt(k)+'</div><div class="force-inner">'+
+$('armies').innerHTML=Object.entries(factions).map(([k,f])=>'<article class="army illustrated-force" data-faction="'+k+'" style="--accent:'+f.color+'"><div class="force-art">'+forceArt(k)+'</div><div class="force-inner">'+
   '<div class="kicker" style="color:'+f.color+'">'+f.symbol+' '+esc(f.name)+'</div><h3>'+esc(f.army)+'</h3><p class="aim">'+esc(f.aim[0])+'</p><dl>'+
   '<dt>Command</dt><dd>'+esc(f.command[0])+'</dd>'+(f.designation?'<dt>Imperial file</dt><dd>'+esc(f.designation[0])+'</dd>':'')+'<dt>Disposition</dt><dd>'+esc(f.disposition)+'</dd>'+
   '<dt>Detachments</dt><dd>'+esc(f.detachment)+'</dd><dt>Deployment</dt><dd>'+esc(f.details)+'</dd>'+
@@ -1147,14 +1161,14 @@ $('armies').innerHTML=Object.entries(factions).map(([k,f])=>'<article class="arm
 
 // Honours
 const tags=list=>list.map(h=>'<span class="honour">'+esc(h)+'</span>').join('');
-$('honour-list').innerHTML=Object.values(factions).map(f=>'<article class="army" style="--accent:'+f.color+'"><h3>'+esc(f.name)+'</h3>'+
+$('honour-list').innerHTML=Object.entries(factions).map(([k,f])=>'<article class="army honour-army" data-faction="'+k+'" style="--accent:'+f.color+'"><h3>'+esc(f.name)+'</h3>'+
   '<div class="honours-group"><div class="kicker">Battle honours</div>'+(f.honours.length?tags(f.honours):'<span class="small">None yet</span>')+'</div>'+
   '<div class="honours-group"><div class="kicker">Battle skills</div>'+(f.skills.length?tags(f.skills):'<span class="small">None yet</span>')+(f.pending?'<p class="small">'+esc(f.pending[0])+'</p>':'')+'</div></article>').join('');
 $('card-ref').innerHTML='<details class="card-ref"><summary>Card reference</summary><div class="cards">'+cardReference.map(c=>'<div class="card"><span class="kicker">'+(c[1]==='honour'?'Battle honour':'Battle skill')+'</span><strong>'+esc(c[0])+'</strong><p>'+esc(c[2])+'</p></div>').join('')+
   '</div><p class="small">One upgrade per unit. Up to three campaign upgrades per battle, revealed when battle formations are declared.</p></details>';
 
 // Opening transmissions
-$('transmissions').innerHTML=transmissions.map(t=>'<details class="transmission" style="--accent:'+factions[t.faction].color+'"><summary><span class="t-source" style="color:'+factions[t.faction].color+'">'+esc(t.source[0])+'</span><strong>'+esc(t.title[0])+'</strong><span class="t-preview">'+esc(t.preview[0])+'</span></summary><div class="dispatch">'+rich(t.lines.en)+'</div></details>').join('');
+$('transmissions').innerHTML=transmissions.map(t=>'<details class="transmission" data-faction="'+t.faction+'" style="--accent:'+factions[t.faction].color+'"><summary><span class="t-source" style="color:'+factions[t.faction].color+'">'+esc(t.source[0])+'</span><strong>'+esc(t.title[0])+'</strong><span class="t-preview">'+esc(t.preview[0])+'</span></summary><div class="dispatch">'+rich(t.lines.en)+'</div></details>').join('');
 
 // Hero counters
 $('count').textContent=two(count)+'/'+battles.length;
