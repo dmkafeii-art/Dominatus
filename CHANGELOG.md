@@ -12,6 +12,8 @@ Changes players would notice, newest first. Add a line for every visible change.
 
 - Munitorum VIII integrated as a dedicated Vardos module at `/Dominatus/munitorum/`, with home and return links, cobalt styling and unchanged local storage and engine. (Nova)
 
+- War Room visual pass: gunmetal and cobalt surfaces, blue Imperial faction markers, brass typography, console-style counters and progress bar, clearer touch targets and reduced-motion support. Existing campaign data, translations and approved art preserved. (Nova)
+
 - Shared working documents for both assistants: AGENTS.md, DESIGN.md, CANON.md, ROADMAP.md, CHANGELOG.md, ASSETS.md. (Flare)
 - Battle dossier closes by tapping outside it; the page behind it no longer scrolls; standings table works with the keyboard and screen readers; hero art loads first. (Flare)
 - Orks' Korthax Battle Skill confirmed: Born Survivor. (Flare)
