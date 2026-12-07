@@ -2,23 +2,25 @@
 
 ## Identity
 
-An Imperial war archive consulted in the middle of the war: part operations room, part classified intelligence file. Dark field-green surfaces, brass-gold labels, a high-contrast archival serif, and transmissions written as `+++` headers and vox lines.
+An Imperial war archive consulted in the middle of the war: part operations room, part classified intelligence file. Dark gunmetal-blue surfaces, cobalt Imperial accents, brass-gold labels, a high-contrast archival serif, and transmissions written as `+++` headers and vox lines.
 
 Keep it disciplined. One memorable moment per page is better than effects everywhere. Readability always beats atmosphere.
 
 ## Colour tokens (`:root`)
 
+The final War Room override is authoritative; older CSS blocks retain their historical defaults.
+
 | Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#101311` | Page background |
-| `--panel` | `#181d19` | Cards and panels |
-| `--panel-deep` | `#131813` | Phase detail, deeper surfaces |
-| `--line` / `--line-soft` | `#363b32` / `#2c332b` | Borders and dividers |
-| `--ink` | `#e9e6d9` | Main text |
-| `--muted` | `#a1a79a` | Secondary text |
-| `--gold` | `#c7ad72` | Labels, scores of winners, accents |
-| `--gold-pale` | `#e3d3a8` | Narrative beats, outcome values |
-| `--sealed` | `#7f7a66` | Unplayed (sealed) phases |
+| `--bg` | `#0e141d` | Page background |
+| `--panel` | `#171f2b` | Cards and panels |
+| `--panel-deep` | `#101722` | Phase detail, deeper surfaces |
+| `--line` / `--line-soft` | `#354253` / `#293646` | Borders and dividers |
+| `--ink` | `#eee9de` | Main text |
+| `--muted` | `#adb9c8` | Secondary text |
+| `--gold` | `#d0b77d` | Labels, scores of winners, accents |
+| `--gold-pale` | `#ead8ac` | Narrative beats, outcome values |
+| `--sealed` | `#9a9b9d` | Unplayed (sealed) phases |
 
 ## Faction colours
 
@@ -26,7 +28,7 @@ Used for faction names, card accents, map markers and winner lines. Never swap t
 
 | Faction | Colour |
 | --- | --- |
-| Astra Militarum | `#a5ae83` |
+| Astra Militarum | `#82b3ff` (readable UI marker; regimental cobalt `#0047ab`) |
 | Orks | `#8ca95d` |
 | White Scars | `#d5d2bc` |
 | Aeldari | `#ef963e` |
