@@ -2,6 +2,24 @@
 
 Update this file when you stop working. Newest first. Keep it short: the details live in commits.
 
+## 2026-12-07, Nova — Munitorum integration
+
+- Kafeii designated Dominatus as the new home for Munitorum VIII. Source: public `kalvatar-atlas/munitorum/index.html` blob `debe1ed235eaa3dcacf8a78e6497a6b4e5abd276`. Copied to `munitorum/index.html` on main with cobalt UI and a return link; engine/script byte-for-byte identical, key `munitorum.v1` preserved on the shared Pages origin. Home header and hero link to it.
+- Do not develop the copies in WarRoom- or Kalvatar. Keep them as fallback until live browser and backup/restore checks pass. Never put personal saved collection data into public campaign records. Existing rules remain unverified as before.
+- Two existing War Room branches still need their planned merge order. Re-sync on main before merging; home changes are small and independent but touch index.html and CHANGELOG.md.
+
+## 2026-12-07, Nova — faction colour
+
+- Astra Militarum cobalt UI accent `#528fff` and Korthax markers now committed directly to `main` at Kafeii's request. Regimental base colour `#0047ab`; pale blue label `#b6d3ff`. Preserve these values when merging the earlier War Room branches; their older colour edits may conflict. Other faction colours unchanged.
+
+## 2026-12-07, Nova — visible cobalt and mobile header
+
+- Main now has explicit `data-faction` styling for Astra honours, force cards, transmissions and faction labels, plus the mobile navigation grid. Preserve these changes when merging the earlier War Room branches. Static source checks passed; live browser and Pages workflow verification unavailable (no workflow runs/status returned).
+
+## 2026-12-07, Nova — collectible distinctions
+
+- Main has interactive native details cards in the Honours section, using `cardReference` effects and existing bilingual registration. All 12 earned awards matched their references in static checks. Keep `tags(list,type)` and the faction styling when merging Flare's derived awards; browser checks still pending.
+
 ## Open branches
 
 | Branch | Owner | What | Touches | State |
