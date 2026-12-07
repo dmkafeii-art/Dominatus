@@ -16,6 +16,13 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 6 | **One share page per battle** so WhatsApp links show that battle's painting | Flare | Proposed | Static pages generated from the data block. |
 | 7 | **Shorter page**: each painting appears once (cards or gallery, not both) | Flare | Proposed | After 1 and 2. |
 
+## Munitorum integration (Kafeii approved)
+
+| Task | Lead | Status | Notes |
+| --- | --- | --- | --- |
+| Move the current Munitorum VIII app under Dominatus | Nova | **In progress** | Copy the public Atlas version unchanged in its engine and storage key; add cobalt styling and reciprocal navigation. Keep old URLs as fallback until verified. |
+| Connect personal collection and campaign records | Flare + Nova | Proposed | Keep local collection distinct from public campaign facts; no automatic roster assumptions. |
+
 ## Data and quality (Flare)
 
 | Task | Lead | Status | Notes |
