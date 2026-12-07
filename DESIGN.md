@@ -26,7 +26,7 @@ Used for faction names, card accents, map markers and winner lines. Never swap t
 
 | Faction | Colour |
 | --- | --- |
-| Astra Militarum | `#a5ae83` |
+| Astra Militarum | `#528fff` (cobalt UI accent; regimental base `#0047ab`) |
 | Orks | `#8ca95d` |
 | White Scars | `#d5d2bc` |
 | Aeldari | `#ef963e` |
