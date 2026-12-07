@@ -450,30 +450,26 @@ const factions={
     detachment:'Designation Force + Steel Hammer',
     details:'2,000-point main force. 10 Cadian Shock Troops, 20 Death Korps of Krieg, Cadian Recon, 2 Kasrkin units, Leman Russ Battle Tank and Leman Russ Exterminator (recorded core, not a complete roster).',
     reserve:'500-point reserve: Commissar Helena Veyr (reserve Warlord), 20 Death Korps of Krieg, 6 Bullgryns, Leman Russ Vanquisher.',
-    note:'Old Vengeance, a Baneblade, planned for Phase II.',
-    honours:['Grim Veterans'],skills:['Born Survivor','High Strategy']},
+    note:'Old Vengeance, a Baneblade, planned for Phase II.'},
   orks:{name:'Orks',army:'THE WAR',color:'#8ca95d',symbol:'◆',
     command:['Warboss Krag da Killa','Warboss Krag da Killa'],
     aim:['Take the factories. Take the guns. Take the world.','Tomar las fábricas. Tomar las armas. Tomar el mundo.'],
     disposition:'Take and Hold',
     detachment:'Not recorded',
-    details:'1,995-point force recorded.',
-    honours:['Fire and Fury'],skills:['Natural Leader','Born Survivor']},
+    details:'1,995-point force recorded.'},
   scars:{name:'White Scars',army:'Hunters of Vardos',color:'#d5d2bc',symbol:'ϟ',
     command:['Baatar Khan','Baatar Khan'],
     aim:['Find the Warboss. Break his lieutenants. Destroy his means of escape. End the hunt.','Encontrar al Warboss. Quebrar a sus lugartenientes. Destruir sus vías de escape. Terminar la cacería.'],
     disposition:'Reconnaissance / Disruption',
     detachment:'Spearpoint + Librarius → Assault Brethren',
-    details:'Further roster details not recorded.',
-    honours:['Kingslayer'],skills:['Tactical Redeployment','Natural Leader']},
+    details:'Further roster details not recorded.'},
   aeldari:{name:'Aeldari',army:'Bananin y Bananon',color:'#ef963e',symbol:'◇',
     command:['Not identified by Imperial intelligence','No identificado por la inteligencia imperial'],
     designation:['The Veiled Host (provisional)','La Hueste Velada (provisional)'],
     aim:['Objective unknown. Hostile intent presumed.','Objetivo desconocido. Intención hostil presunta.'],
     disposition:'Take and Hold',
     detachment:'Path of the Outcast + Spirit Conclave → Armoured Warhost + Spirit Conclave',
-    details:'Recorded roster update (13 Oct): Take and Hold; Autarch with Fire Dragons, 2 Farseer Skyrunners, 2 Spiritseers, 2 Wraithblades units, 2 Wraithguard units, Falcon, 2 Wraithknights and Wraithlord.',
-    honours:['Fire and Fury','Kingslayer','Grim Veterans'],skills:[]}
+    details:'Recorded roster update (13 Oct): Take and Hold; Autarch with Fire Dragons, 2 Farseer Skyrunners, 2 Spiritseers, 2 Wraithblades units, 2 Wraithguard units, Falcon, 2 Wraithknights and Wraithlord.'}
 };
 
 /* Narrative lines: a plain string is a paragraph, '## ' starts a one-line beat,
@@ -787,7 +783,6 @@ const recorded=[
     ]}}
 ];
 
-const phaseOneAgendas={aeldari:3,orks:3,scars:2,astra:1};
 /* Opening transmissions, first day of the war. source/title/preview are [English, Spanish]. */
 const transmissions=[
   {faction:'orks',source:['Intercepted Ork vox','Vox orko interceptado'],title:['Krag da Killa to his Waaagh!','Krag da Killa a su Waaagh!'],preview:['“WE TAKE DA GUNZ. DEN WE USE DA GUNZ TA TAKE MORE GUNZ.”','“WE TAKE DA GUNZ. DEN WE USE DA GUNZ TA TAKE MORE GUNZ.”'],
@@ -929,6 +924,59 @@ const cardReference=[
   ['High Strategy','skill','One CHARACTER. Start the battle with +1 CP, or +2 CP if it is your Warlord.','Un CHARACTER. Empiezas la batalla con +1 CP, o +2 CP si es tu Warlord.'],
   ['Natural Leader','skill','One CHARACTER. Friendly units within 9" that are not Below Half-strength pass Battle-shock tests automatically. If it is your Warlord, they also gain +1 Leadership.','Un CHARACTER. Las unidades amigas a 9" o menos que no estén Below Half-strength pasan automáticamente los tests de Battle-shock. Si es tu Warlord, además ganan +1 de Liderazgo.']
 ];
+
+/* =====================================================================
+   DERIVED DATA AND CHECKS: computed from `recorded`, so nothing is typed twice.
+   Battle Honours, Battle Skills and agenda totals all come from each battle's
+   `rewards` and `agendas`. Run validateData() (or `node tests/data-check.mjs`)
+   after adding a battle.
+   ===================================================================== */
+// Agendas achieved per faction in one phase.
+function agendasAchieved(phaseId){
+  const out=Object.fromEntries(Object.keys(factions).map(k=>[k,0]));
+  for(const r of recorded)if(r.phase===phaseId)for(const [k,a] of Object.entries(r.agendas||{}))if(a&&a[1])out[k]++;
+  return out;
+}
+const phaseOneAgendas=agendasAchieved(1);
+
+// Honours and skills earned, in battle order. A faction can still list extra cards by hand.
+for(const f of Object.keys(factions)){
+  const earned={honour:[],skill:[]};
+  for(const r of recorded){const rw=(r.rewards||{})[f];if(rw&&rw[0])earned[rw[1]==='honour'?'honour':'skill'].push(rw[0])}
+  factions[f].honours=[...new Set([...earned.honour,...(factions[f].honours||[])])];
+  factions[f].skills=[...new Set([...earned.skill,...(factions[f].skills||[])])];
+}
+
+// Returns a list of problems in the campaign data (empty when everything is consistent).
+function validateData(){
+  const problems=[],cards=new Map(cardReference.map(c=>[c[0],c[1]])),seen=new Set();
+  const sameShape=(o,where)=>{
+    if(!o)return;
+    if(!Array.isArray(o.en)||!Array.isArray(o.es)||o.en.length!==o.es.length){problems.push(where+': English and Spanish have a different number of lines');return}
+    o.en.forEach((e,i)=>{if((typeof e==='object')!==(typeof o.es[i]==='object'))problems.push(where+', line '+(i+1)+': one language has a vox line and the other a paragraph')});
+  };
+  for(const r of recorded){
+    const where='Phase '+r.phase+' / '+(r.title||r.a+' vs '+r.b);
+    if(!phases.some(p=>p.id===r.phase))problems.push(where+': unknown phase');
+    for(const k of [r.a,r.b])if(!factions[k])problems.push(where+': unknown faction "'+k+'"');
+    if(!pairs.some(([a,b])=>(a===r.a&&b===r.b)||(a===r.b&&b===r.a)))problems.push(where+': this pairing is not in the round robin');
+    const key=r.phase+':'+[r.a,r.b].sort().join('-');
+    if(seen.has(key))problems.push(where+': recorded twice');
+    seen.add(key);
+    if(r.score&&!(Array.isArray(r.score)&&r.score.length===2&&r.score.every(Number.isFinite)))problems.push(where+': score must be two numbers');
+    if(r.hook&&r.hook.length!==2)problems.push(where+': hook needs an English and a Spanish line');
+    sameShape(r.record,where+' record');
+    for(const [k,rw] of Object.entries(r.rewards||{})){
+      if(k!==r.a&&k!==r.b)problems.push(where+': reward for "'+k+'", who did not fight this battle');
+      if(rw[0]&&!cards.has(rw[0]))problems.push(where+': card "'+rw[0]+'" is missing from cardReference');
+      else if(rw[0]&&cards.get(rw[0])!==rw[1])problems.push(where+': "'+rw[0]+'" is a '+cards.get(rw[0])+', not a '+rw[1]);
+    }
+    for(const k of Object.keys(r.agendas||{}))if(k!==r.a&&k!==r.b)problems.push(where+': agenda for "'+k+'", who did not fight this battle');
+  }
+  for(const p of phases){sameShape(p.opening,'Phase '+p.roman+' opening');if(p.closure)sameShape(p.closure.text,'Phase '+p.roman+' closure')}
+  for(const t of transmissions)sameShape(t.lines,'Transmission "'+t.title[0]+'"');
+  return problems;
+}
 
 /* =====================================================================
    RENDERING: no need to edit below this line.
@@ -1131,6 +1179,24 @@ $('stats').innerHTML=stats.map((s,i)=>{
   return '<tr><td class="rank">'+(tied?'=':'')+ranks[i]+'</td><th scope="row"><span class="dot" style="background:'+s.f.color+'"></span>'+esc(s.f.name)+'</th>'+
     [s.n,s.w,s.l,s.d,s.vp,(s.diff>0?'+':'')+s.diff,s.agendas].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
 }).join('');
+
+// War Room data: the whole campaign state in one object, for the dashboard and for tests.
+function campaignState(){
+  const phaseState=phases.map(p=>{const n=recordedIn(p.id);return {id:p.id,roman:p.roman,name:p.name,location:p.location,recorded:n,total:perPhase,complete:n===perPhase,hasDispatch:!!p.opening}});
+  const current=phaseState.find(p=>!p.complete)||phaseState[phaseState.length-1];
+  const latest=recorded.length?recorded[recorded.length-1]:null;
+  return {
+    recorded:count,total:battles.length,progress:count/battles.length,
+    currentPhase:current.id,phases:phaseState,
+    standings:stats.map((s,i)=>({rank:ranks[i],tied:ranks.filter(r=>r===ranks[i]).length>1,faction:Object.keys(factions).find(k=>factions[k]===s.f),played:s.n,wins:s.w,losses:s.l,draws:s.d,vp:s.vp,vpDiff:s.diff,phaseOneAgendas:s.agendas})),
+    agendas:Object.fromEntries(phases.map(p=>[p.id,agendasAchieved(p.id)])),
+    honours:Object.fromEntries(Object.entries(factions).map(([k,f])=>[k,{honours:f.honours,skills:f.skills}])),
+    latestBattle:latest&&{phase:latest.phase,title:latest.title,a:latest.a,b:latest.b,score:latest.score,winner:winner(latest)},
+    nextEngagements:battles.filter(b=>b.phase===current.id&&!done(b)).map(b=>({phase:b.phase,slot:b.slot,a:b.a,b:b.b}))
+  };
+}
+window.DOMINATUS={factions,phases,recorded,battles,cardReference,campaignState,validateData};
+{const problems=validateData();if(problems.length)console.warn('[DOMINATUS] data check:',problems)}
 
 // Forces
 $('armies').innerHTML=Object.entries(factions).map(([k,f])=>'<article class="army illustrated-force" style="--accent:'+f.color+'"><div class="force-art">'+forceArt(k)+'</div><div class="force-inner">'+
