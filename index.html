@@ -208,7 +208,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
 .battle.illustrated:hover,.gallery-tile:hover{border-color:#d0b77c}
 .closure{background:linear-gradient(120deg,#352b21,#151b16);border-color:#8b754e}
 @media(max-width:700px){.siege-hero{min-height:535px}.siege-panorama{background-position:65% center}.siege-hero .planet{opacity:.24;right:-120px}.siege-hero:after{background:linear-gradient(90deg,#080e0cd9,#0c100e60),linear-gradient(0deg,#0c100e,transparent 65%)}}
-</style>
+.painted-art{width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:1000/420}.force-art .scars-crop{height:100%;object-fit:cover;object-position:left center;transform:scale(1.32);transform-origin:left center}.force-art{overflow:hidden}.battle-art:hover .painted-art,.gallery-tile:hover .painted-art{transform:scale(1.025)}.painted-art{transition:transform .25s}.gallery-tile:first-child .painted-art{max-height:400px;object-fit:cover}.phase-illustration .painted-art{max-height:410px;object-fit:cover}</style>
 </head>
 <body>
 <a class="skip" href="#operations">Skip to the operations ledger</a>
@@ -294,7 +294,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
     </div>
     <p class="small">Phase I results are complete. Full individual agenda reports, original narrative briefings and some army roster details remain unavailable in this archive. Later phases remain open.</p>
   </section>
-  <section id="gallery"><div class="head"><div><div class="kicker">06 / Pictorial archive</div><h2>War chronicle</h2></div><span class="small">Original vector concept art</span></div><div class="gallery-grid" id="gallery-grid"></div></section>
+  <section id="gallery"><div class="head"><div><div class="kicker">06 / Pictorial archive</div><h2>War chronicle</h2></div><span class="small">Cinematic campaign illustrations</span></div><div class="gallery-grid" id="gallery-grid"></div></section>
 </main>
 <dialog id="battle-dialog"><div class="dialog-top"><span class="kicker">DOMINATUS / ARCHIVE DOSSIER</span><button id="close-dossier" aria-label="Close dossier">×</button></div><div id="dialog-content"></div></dialog>
 <footer><div class="wrap">DOMINATUS // VARDOS CAMPAIGN ARCHIVE · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP</div></footer>
@@ -416,9 +416,10 @@ for(let i=0;i<48;i++)sparks+='<circle cx="'+rnd()*1000+'" cy="'+(60+rnd()*310)+'
 return '<svg class="campaign-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-label="'+esc(title)+'"><defs><linearGradient id="'+id+'sky" x2="0" y2="1"><stop stop-color="#111917"/><stop offset=".67" stop-color="'+sky+'"/><stop offset="1" stop-color="'+haze+'"/></linearGradient><linearGradient id="'+id+'ground" x2="0" y2="1"><stop stop-color="#41473a"/><stop offset="1" stop-color="#111714"/></linearGradient><radialGradient id="'+id+'sun"><stop stop-color="'+haze+'" stop-opacity=".9"/><stop offset="1" stop-color="'+haze+'" stop-opacity="0"/></radialGradient><radialGradient id="'+id+'v"><stop offset=".48" stop-color="#070b09" stop-opacity="0"/><stop offset="1" stop-color="#070b09" stop-opacity=".8"/></radialGradient><filter id="'+id+'blur"><feGaussianBlur stdDeviation="12"/></filter><filter id="'+id+'grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="1000" height="420" fill="url(#'+id+'sky)"/><ellipse cx="'+(340+rnd()*320)+'" cy="151" rx="290" ry="170" fill="url(#'+id+'sun)"/><path d="M0 268L120 220 210 238 310 187 414 230 520 199 610 242 730 185 840 233 950 210 1000 225V330H0Z" fill="#28332b" opacity=".5"/>'+city+dust+'<path d="M0 306Q140 270 310 300T610 291T1000 298V420H0Z" fill="url(#'+id+'ground)"/>'+rocks+units+sparks+'<rect width="1000" height="420" filter="url(#'+id+'grain)" opacity=".08" style="mix-blend-mode:soft-light"/><rect width="1000" height="420" fill="url(#'+id+'v)"/><path d="M15 43V15H43M957 15H985V43M15 377V405H43M957 405H985V377" stroke="#d0b77c" stroke-opacity=".6" fill="none"/></svg>'
 }
 const phaseSpec=['#55483c','#ba9160','factory','astra','aeldari'];
-function phaseArt(){return illustration(phaseSpec,98,'The Mannheim Gap — concept art')}
-function battleArt(b){return b.phase===1?illustration(sceneSpecs[b.slot-1],b.slot,b.title+' — concept art'):''}
-function forceArt(k){return illustration(['#37433b',factions[k].color,k==='aeldari'?'gate':'factory',k,k],50+Object.keys(factions).indexOf(k),factions[k].name+' — concept art','faction')}
+function paintedArt(path,title,extra=''){return '<img class="campaign-art painted-art '+extra+'" src="assets/art/'+path+'.webp" alt="'+esc(title)+'" width="1280" height="549" loading="lazy" decoding="async">'}
+function phaseArt(){return paintedArt('phase-1','The Mannheim Gap — campaign illustration')}
+function battleArt(b){return b.phase===1?paintedArt('battle-'+b.slot,b.title+' — campaign illustration'):''}
+function forceArt(k){return k==='scars'?paintedArt('battle-5','White Scars — detail of Crossing Paths','scars-crop'):paintedArt('force-'+k,factions[k].name+' — force illustration')}
 
 function factionLabel(k){return '<span style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span>'}
 
