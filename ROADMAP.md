@@ -10,7 +10,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | --- | --- | --- | --- | --- |
 | 1 | **War Room home**: campaign status at the top (current phase, progress, standings snapshot, latest dispatch) | Flare builds, Nova art-directs | **In progress** | Nova: first visual pass and cobalt faction identity in a separate branch; Flare: dashboard data ready in branch `flare/war-room-data` (`window.DOMINATUS.campaignState()`), merges cleanly with Nova's branch. Keep the wordmark. |
 | 2 | **Vardos war map**: locations, front lines and control colours; tapping a place opens its battle | Nova paints the base map, Flare builds the interactive layer | Proposed | The geography becomes canon: Kafeii approves the layout first. |
-| 3 | **Honours & Skills as cards**: collectible-card look for every honour and skill earned | Nova (visual and interaction), Flare (data) | **In progress** | Uses the effects already in `cardReference`. |
+| 3 | **Honours & Skills as cards**: collectible-card look for every honour and skill earned | Nova (visual and interaction), Flare (data) | **Done in main; live checks pending** | Uses the effects already in `cardReference`. |
 | 4 | **Old Vengeance dossier**: art, service record and distinctions | Nova (art), narrative as Kafeii assigns | Proposed | Canon from Kafeii only. |
 | 5 | **Campaign timeline** of the three phases | Flare | Proposed | |
 | 6 | **One share page per battle** so WhatsApp links show that battle's painting | Flare | Proposed | Static pages generated from the data block. |
