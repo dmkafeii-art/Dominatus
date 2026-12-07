@@ -16,6 +16,10 @@ Update this file when you stop working. Newest first. Keep it short: the details
 
 - Main now has explicit `data-faction` styling for Astra honours, force cards, transmissions and faction labels, plus the mobile navigation grid. Preserve these changes when merging the earlier War Room branches. Static source checks passed; live browser and Pages workflow verification unavailable (no workflow runs/status returned).
 
+## 2026-12-07, Nova — collectible distinctions
+
+- Main has interactive native details cards in the Honours section, using `cardReference` effects and existing bilingual registration. All 12 earned awards matched their references in static checks. Keep `tags(list,type)` and the faction styling when merging Flare's derived awards; browser checks still pending.
+
 ## Open branches
 
 | Branch | Owner | What | Touches | State |
