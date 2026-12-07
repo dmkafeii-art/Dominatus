@@ -4,6 +4,8 @@ Changes players would notice, newest first. Add a line for every visible change.
 
 ## 2026-12-07
 
+- Earned Battle Honours and Battle Skills now appear as expandable collectible cards with existing bilingual effects and faction accents. (Nova)
+
 - Explicit cobalt treatment for Imperial honour cards, force cards and transmissions, plus blue fallback armour and a mobile header grid to prevent language switch overlap. (Nova)
 
 - Astra Militarum faction accents and Korthax map markers changed from green to cobalt blue. (Nova)
