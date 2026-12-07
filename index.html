@@ -245,6 +245,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
 .result .ok{color:#b9c6a3}
 .result .fail{color:#c99a8a}
 .result small{color:var(--muted);font-size:11px}
+.result .provisional{display:block;color:#d6b26b}
 .report-text.dispatch{line-height:inherit}
 .report-text.dispatch p{font-size:16px}
 .closure .dispatch p{font-size:16px;color:#d2c9b6}
@@ -450,8 +451,8 @@ const factions={
     disposition:'Take and Hold',
     detachment:'Not recorded',
     details:'1,995-point force recorded.',
-    honours:['Fire and Fury'],skills:['Natural Leader'],
-    pending:['Korthax Battle Skill not yet recorded','Habilidad de batalla de Korthax aún sin registrar']},
+    honours:['Fire and Fury'],skills:['Natural Leader','Born Survivor'],
+    pending:['Born Survivor: first card drawn at Korthax. Final choice pending confirmation.','Superviviente Nato: primera carta robada en Korthax. Elección final pendiente de confirmar.']},
   scars:{name:'White Scars',army:'Hunters of Vardos',color:'#d5d2bc',symbol:'ϟ',
     command:['Baatar Khan','Baatar Khan'],
     aim:['Find the Warboss. Break his lieutenants. Destroy his means of escape. End the hunt.','Encontrar al Warboss. Quebrar a sus lugartenientes. Destruir sus vías de escape. Terminar la cacería.'],
@@ -736,7 +737,7 @@ const recorded=[
     ]}},
   {phase:1,a:'astra',b:'orks',title:'The Korthax Line',score:[100,80],note:'Astra Militarum victory. Korthax held.',
     hook:['The Waaagh! reaches the line that guards the industrial heart of Vardos. There is no authorisation to withdraw.','La Waaagh! alcanza la línea que protege el corazón industrial de Vardos. No existe autorización para retirarse.'],
-    agendas:{astra:['Planetfall',true,49],orks:['Repel the Foe',true,49]},rewards:{astra:['Grim Veterans','honour'],orks:[null,'skill']},
+    agendas:{astra:['Planetfall',true,49],orks:['Repel the Foe',true,49]},rewards:{astra:['Grim Veterans','honour'],orks:['Born Survivor','skill',true]},
     record:{en:[
       'Korthax did not receive word that the war was coming. It heard it.',
       'First the distant guns. Then the broken transmissions. Then soldiers began arriving from the west. Some without weapons. Some without officers. Many unsure whether the units behind them still existed.',
@@ -1021,7 +1022,7 @@ Object.assign(spanish,{
 "DOMINATUS // VARDOS CAMPAIGN ARCHIVE · THE DICE WRITE HISTORY · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP":"DOMINATUS // ARCHIVO DE LA CAMPAÑA DE VARDOS · LOS DADOS ESCRIBEN LA HISTORIA · PROYECTO DE FANS NO OFICIAL · SIN AFILIACIÓN CON GAMES WORKSHOP",
 "Read the after-action record →":"Leer el registro de batalla →"
 });
-Object.assign(spanish,{"Opening transmissions":"Transmisiones iniciales","Before the first battle":"Antes de la primera batalla","Recovered vox traffic from the first day of the war. Select a transmission to read it.":"Tráfico vox recuperado del primer día de la guerra. Selecciona una transmisión para leerla."});
+Object.assign(spanish,{"Opening transmissions":"Transmisiones iniciales","Pending confirmation":"Pendiente de confirmar","Before the first battle":"Antes de la primera batalla","Recovered vox traffic from the first day of the war. Select a transmission to read it.":"Tráfico vox recuperado del primer día de la guerra. Selecciona una transmisión para leerla."});
 (function registerNarrative(){
   const pair=(en,es)=>{if(en&&es&&en!==es)spanish[String(en).trim()]=es};
   const lines=o=>{if(!o)return;o.en.forEach((e,i)=>{const t=o.es[i];if(typeof e==='object'){pair(e.vox,t.vox);pair(e.text,t.text)}else pair(e.replace(/^## /,''),t.replace(/^## /,''))})};
@@ -1046,7 +1047,7 @@ function resultHTML(b){
   const rows=[b.a,b.b].map(k=>{const ag=(b.agendas||{})[k],rw=(b.rewards||{})[k];
     return '<div><span style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span><span>'+
       (ag?(ag[0]?'<span>'+esc(ag[0])+'</span> ':'')+'<b class="'+(ag[1]?'ok':'fail')+'">'+(ag[1]?'Achieved':'Failed')+'</b>'+(ag[2]?' <small>'+ag[2]+' VP</small>':''):'<span>Not recorded</span>')+
-      '</span><span>'+(rw?'<span>'+esc(rw[0]||'Not recorded')+'</span> <small>'+(rw[1]==='honour'?'Battle honour':'Battle skill')+'</small>':'<span>Not recorded</span>')+'</span></div>'}).join('');
+      '</span><span>'+(rw?'<span>'+esc(rw[0]||'Not recorded')+'</span> <small>'+(rw[1]==='honour'?'Battle honour':'Battle skill')+'</small>'+(rw[2]?' <small class="provisional">Pending confirmation</small>':''):'<span>Not recorded</span>')+'</span></div>'}).join('');
   return '<div class="result"><div class="rh"><span>Faction</span><span>Agenda</span><span>Reward</span></div>'+rows+'</div>'}
 function openingHTML(p){
   if(!p.opening)return '';
