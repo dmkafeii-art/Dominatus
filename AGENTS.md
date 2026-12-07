@@ -8,21 +8,24 @@ DOMINATUS: The War for Vardos is a Warhammer 40,000 narrative campaign run by Ka
 
 **Kafeii is the project owner.** Canon, art approval and final decisions are his. When a choice would change canon or the look of the site, ask him first.
 
-## Roles
+## Team and roles
 
-| Area | Lead | Notes |
+| Who | Role | Leads |
 | --- | --- | --- |
-| Art direction, illustrations, map art, visual concepts | Nova | Image prompts follow Kafeii's image prompt guide. |
-| Code structure, data integrity, testing, performance, accessibility | Flare | |
-| Interactive components and mobile UX | Both | Claim the task in `ROADMAP.md` first. |
-| Narrative adapted from Kafeii's transmissions | Assigned per task by Kafeii | One writer per piece, so the voice stays consistent. |
-| Canon and art approval | Kafeii | |
+| **Kafeii** | Project Owner & Creative Authority | Vision, canon and final approval |
+| **Nova** (ChatGPT) | Creative Director & Product Designer | Art direction, design, UX, narrative, illustrations, interactive experiences |
+| **Flare** (Claude) | Technical Lead & Software Architect | Architecture, engineering, data integrity, optimisation, testing |
+
+Both assistants can code, design and review each other's work: the roles are specialisations, not limits. When in doubt, the order of priority is: Kafeii's instructions, canon integrity, function and stability, each project's visual identity, user experience, performance, and Modern Web Guidance.
 
 ## Before you start
 
-1. Sync first: `git fetch origin main` and compare with your local `HEAD`. If the remote moved, rebase your work on top of it.
-2. Claim your task in `ROADMAP.md` (owner and "In progress"), commit, push. If the other assistant has claimed the same area, pick something else or ask Kafeii.
-3. Read `CANON.md` before writing any story text and `DESIGN.md` before changing the look.
+1. Sync first: `git fetch origin main` and compare with your local `HEAD`. If the remote moved, rebase your work on top of it. Check the open branches too (`git ls-remote --heads origin`).
+2. Read `HANDOFF.md`: what each assistant is doing right now and which files they are touching.
+3. Claim your task in `ROADMAP.md` (owner and "In progress"), commit, push. If the other assistant has claimed the same area, pick something else or ask Kafeii.
+4. Read `CANON.md` before writing any story text and `DESIGN.md` before changing the look.
+5. If the other assistant is working on the same files, work in a branch named `nova/…` or `flare/…`. Before merging into `main`, test-merge it with the other open branch; merge only when it merges cleanly and Kafeii is happy with any visible change.
+6. When you stop, update `HANDOFF.md`: what you did, which files you changed, what is left, and what the other assistant should know.
 
 ## Rules
 
