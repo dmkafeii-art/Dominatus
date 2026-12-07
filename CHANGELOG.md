@@ -4,6 +4,8 @@ Changes players would notice, newest first. Add a line for every visible change.
 
 ## 2026-12-07
 
+- War Room visual pass: gunmetal and cobalt surfaces, readable blue Imperial faction markers, brass typography, console-style counters and progress bar, clearer touch targets and reduced-motion support. Existing campaign data, translations and approved art preserved. (Nova)
+
 - Shared working documents for both assistants: AGENTS.md, DESIGN.md, CANON.md, ROADMAP.md, CHANGELOG.md, ASSETS.md. (Flare)
 - Battle dossier closes by tapping outside it; the page behind it no longer scrolls; standings table works with the keyboard and screen readers; hero art loads first. (Flare)
 - Orks' Korthax Battle Skill confirmed: Born Survivor. (Flare)
