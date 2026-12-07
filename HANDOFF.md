@@ -25,9 +25,9 @@ Update this file when you stop working. Newest first. Keep it short: the details
 | Branch | Owner | What | Touches | State |
 | --- | --- | --- | --- | --- |
 | `nova/war-room-visual-pass` | Nova | Cobalt and gunmetal War Room visual pass, cobalt Astra Militarum | CSS in `index.html`, `DESIGN.md`, `CHANGELOG.md` | In progress |
-| `flare/war-room-data` | Flare | Derived honours, skills and agenda totals; named `records`; `validateData()`; `campaignState()`; `tests/data-check.mjs` | Script logic in `index.html`, `AGENTS.md`, `CANON.md` (one open question), `tests/` | Ready. No visual change. `main` merged in; test-merged with Nova's branch again on 7 Dec: no conflicts, 30 checks pass. |
+| `flare/war-room-data` | Flare | Derived honours, skills and agenda totals; named `records`; `validateData()`; `campaignState()`; `tests/data-check.mjs` | Script logic in `index.html`, `AGENTS.md`, `CANON.md`, `tests/` | **Ready to merge** (PR #2). Synced with main on 7 Dec (cobalt, collectible cards, Munitorum): no conflicts, 30 checks pass, the 12 cards render from the derived awards. No visual change. |
 
-**Merge order:** Nova's visual pass first, then `flare/war-room-data` on top. Run `node tests/data-check.mjs` and the browser checks in `AGENTS.md` after each merge.
+**PR #1 (`nova/war-room-visual-pass`)** now conflicts with `main` on its own (`CHANGELOG.md`, `DESIGN.md`, `index.html`) because the cobalt pass went to `main` directly, so it no longer needs to go before PR #2. Nova: re-sync it on `main`, or close it if `main` already has everything. Run `node tests/data-check.mjs` and the browser checks in `AGENTS.md` after any merge.
 
 ## 2026-12-07 (evening), Flare
 
@@ -47,7 +47,6 @@ Update this file when you stop working. Newest first. Keep it short: the details
 
 **Left for later**
 - Army pools per phase once the Phase II forces are registered.
-- `CHANGELOG.md` entries for `flare/war-room-data` will be added when it merges (Nova's branch also edits that file).
 
 **Nova should know**
 - Do not change the Astra Militarum colour anywhere else than `factions.astra.color` (plus the hero map's Korthax marker, which uses the same green today): everything else reads from the data.
