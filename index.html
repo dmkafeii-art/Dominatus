@@ -187,6 +187,9 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
   th,td{padding:12px 10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phase{transition:none}}
+
+/* Grimdark campaign visual edition */
+:root{--bg:#0c100e;--panel:#151b17;--line:#394136;--gold:#cfb77d;--ink:#ede3d0}body{background:#0c100e}.hero{min-height:565px;display:flex;align-items:center;background:radial-gradient(ellipse at 76% 28%,#41493b 0%,#1b251d 35%,#0c100e 75%)}.hero .wrap{width:100%}.hero h1{font-weight:500;font-size:clamp(52px,10.5vw,124px);letter-spacing:-.06em;color:#f0e6d2}.hero h2{font-family:Georgia,serif;letter-spacing:.13em;color:#cfbd91}.hero .planet{opacity:.8;filter:drop-shadow(0 0 36px #8c98723b)}.archive-cta{display:inline-flex;align-items:center;gap:35px;background:#cdb47b;color:#101711;padding:12px 17px;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.09em;margin-top:10px}.archive-cta span{font-size:17px}.phase{background:linear-gradient(140deg,#30382b,#161c17);min-height:130px;transition:border-color .2s}.phase.active{border-color:var(--gold);background:linear-gradient(140deg,#423d29,#1d251b)}.visual-detail{overflow:hidden}.phase-illustration{margin:-20px -20px 20px;border-bottom:1px solid var(--line)}.campaign-art{display:block;width:100%;height:auto;aspect-ratio:1000/420;background:#151d17}.sealed-visual{min-height:190px;display:grid;place-content:center;text-align:center;background:repeating-linear-gradient(135deg,#20271e 0,#20271e 1px,#151b16 1px,#151b16 14px);color:#a4ac99}.sealed-visual>span{font-size:38px;color:var(--gold)}.field-heading{margin:28px 0 10px}.field-heading h3{font-size:26px}.battle.illustrated{padding:0;overflow:hidden;background:#171d18}.battle-art{display:block;width:100%;border:0;padding:0;position:relative;background:#151c16;text-align:left;overflow:hidden;color:#ddc99b}.battle-art>span{position:absolute;bottom:8px;left:10px;background:#101510dc;padding:4px 7px;font:9px monospace;letter-spacing:.1em}.battle-art .campaign-art,.gallery-tile .campaign-art{transition:transform .25s}.battle-art:hover .campaign-art,.gallery-tile:hover .campaign-art{transform:scale(1.04)}.battle-inner{padding:18px}.battle-inner h3{font-size:25px}.battle-inner .versus{padding:12px;background:#101611}.dossier-link{width:100%;border:0;border-top:1px solid var(--line);margin-top:13px;padding:13px 0 0;display:flex;justify-content:space-between;background:transparent;color:var(--gold);font:700 11px monospace;text-transform:uppercase;letter-spacing:.06em}.illustrated-force{padding:0;overflow:hidden}.force-art{border-bottom:1px solid var(--line)}.force-inner{padding:20px}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gallery-tile{display:block;border:1px solid var(--line);background:#171d18;color:var(--ink);padding:0;text-align:left;overflow:hidden}.gallery-tile>span{display:block;padding:13px;font:18px Georgia,serif}.gallery-tile:first-child{grid-column:1/-1}.gallery-tile:first-child svg{max-height:400px;object-fit:cover}dialog{width:min(780px,94vw);max-height:90vh;padding:0;background:#111713;color:var(--ink);border:1px solid #81734f;overflow:auto}dialog::backdrop{background:#070b09df;backdrop-filter:blur(4px)}.dialog-top{display:flex;justify-content:space-between;align-items:center;padding:9px 18px;border-bottom:1px solid var(--line)}.dialog-top button{border:1px solid var(--line);background:none;color:var(--gold);font-size:25px;line-height:1;padding:6px 10px}.dossier-content{padding:24px}.dossier-content h2{font-size:34px}.dossier-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:12px;padding:18px;background:#0b110e;border:1px solid var(--line);margin:18px 0}.dossier-score strong{display:block;font:46px Georgia,serif}.honour:before{content:"✦ ";color:var(--gold)}@media(max-width:700px){.hero{min-height:525px}.hero h1{font-size:clamp(44px,11vw,80px)}.phase-illustration{margin:-12px -12px 15px}.battle-inner,.force-inner{padding:14px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-tile>span{font-size:15px}.dossier-content{padding:17px}.dossier-content h2{font-size:27px}.dossier-score{padding:10px}.dossier-score strong{font-size:36px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -226,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
       <div class="metric"><strong>2,500</strong><small>ARMY POOL · PTS</small></div>
     </div>
     <div class="bar"><i id="fill" style="width:33.3%"></i></div>
-    <p class="small" id="progress">6 of 18 engagements recorded</p>
+    <p class="small" id="progress">6 of 18 engagements recorded</p><a class="archive-cta" href="#operations">Enter the campaign archive <span>→</span></a>
   </div>
 </div>
 
@@ -234,10 +237,11 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
   <section id="operations">
     <div class="head"><div><div class="kicker">01 / Operations ledger</div><h2>Campaign phases</h2></div><span class="small">Select a phase to inspect its engagements.</span></div>
     <div class="phases" id="phases"></div>
-    <div class="detail">
+    <div class="detail visual-detail">
+      <div id="phase-illustration" class="phase-illustration"></div>
       <div class="head"><div><div class="kicker" id="phase-label"></div><h2 id="phase-title"></h2></div><span class="small" id="phase-count"></span></div>
       <p class="small" id="phase-desc"></p>
-      <div id="phase-closure"></div>
+      <div id="phase-closure"></div><div class="field-heading"><div class="kicker">Field reports</div><h3>Battle dossiers</h3><p class="small">Select a battle to inspect its report and illustration.</p></div>
       <div class="toolbar" id="filters" aria-label="Filter engagements"></div>
       <div class="battles" id="battles" aria-live="polite"></div>
     </div>
@@ -271,8 +275,9 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
     </div>
     <p class="small">Phase I results are complete. Full individual agenda reports, original narrative briefings and some army roster details remain unavailable in this archive. Later phases remain open.</p>
   </section>
+  <section id="gallery"><div class="head"><div><div class="kicker">06 / Pictorial archive</div><h2>War chronicle</h2></div><span class="small">Original vector concept art</span></div><div class="gallery-grid" id="gallery-grid"></div></section>
 </main>
-
+<dialog id="battle-dialog"><div class="dialog-top"><span class="kicker">DOMINATUS / ARCHIVE DOSSIER</span><button id="close-dossier" aria-label="Close dossier">×</button></div><div id="dialog-content"></div></dialog>
 <footer><div class="wrap">DOMINATUS // VARDOS CAMPAIGN ARCHIVE · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP</div></footer>
 
 <script>
@@ -354,6 +359,48 @@ const recordedIn=id=>battles.filter(b=>b.phase===id&&done(b)).length;
 const two=n=>String(n).padStart(2,'0');
 let phase=1,filter='all';
 
+
+/* Original vector concept art: not a literal battle report. */
+const sceneSpecs=[
+['#73533b','#c58b54','ruins','orks','scars'],
+['#3b5559','#9baea0','ash','orks','aeldari'],
+['#655c48','#c2aa7e','factory','scars','astra'],
+['#443c57','#b48aab','ruins','aeldari','astra'],
+['#24494e','#8bd0c6','gate','aeldari','scars'],
+['#70412b','#e0a15e','trench','astra','orks']
+];
+let artId=0;
+function random(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+function figure(k,x,y,s,dir=1){
+let c=factions[k].color,head='',body='',gear='';
+if(k==='astra'){head='<path d="M-12 -61Q-15 -79 1 -80Q17 -79 15 -61L11 -57H-10Z" fill="#a9b393"/><path d="M-14 -62H16" stroke="#30392c" stroke-width="4"/>';body='<path d="M-17 -55L-24 -42 -16 -24H16L23 -42 13 -55Z" fill="'+c+'"/>';gear='<path d="M-15 -43L17 -32 43 -42 46 -35 15 -24 -13 -35" fill="#4c5542"/><path d="M19 -44H51V-38H31V-32H22Z" fill="#989780"/>'}
+if(k==='orks'){head='<path d="M-17 -59L-23 -72 -11 -88 11 -84 22 -70 18 -54 -11 -54Z" fill="#8c9b61"/><path d="M-11 -60L-7 -70 -3 -60M9 -60L12 -71 15 -61" fill="#d8d0ad"/>';body='<path d="M-32 -56L-38 -38 -25 -19 26 -19 40 -40 24 -58Z" fill="#69694b"/>';gear='<path d="M-29 -47L-42 -28 -28 -16 -18 -31M26 -48L46 -37 52 -25 37 -15 29 -32" fill="#88975e"/><path d="M39 -28L72 -66 80 -59 48 -22Z" fill="#6c6253"/><path d="M62 -72L84 -78 94 -59 74 -53Z" fill="#9c8b70"/>'}
+if(k==='scars'){head='<path d="M-12 -67L-9 -84H8L15 -72 10 -58H-9Z" fill="#ddd7c5"/><path d="M-9 -70H12" stroke="#a14435" stroke-width="4"/>';body='<path d="M-24 -58L-35 -49 -27 -32 -12 -28H15L31 -39 27 -56 12 -64H-13Z" fill="#d9d3c3"/><path d="M-29 -49L-17 -55 -4 -44 -17 -34 -27 -38Z" fill="#e8e1cf" stroke="#9c382e" stroke-width="4"/>';gear='<path d="M17 -50L39 -40 60 -42 61 -33 34 -28 12 -38" fill="#bdbbaa"/><path d="M35 -45H66V-37H47V-32H38Z" fill="#353b34"/>'}
+if(k==='aeldari'){head='<path d="M-8 -58L-9 -77 0 -97 10 -77 11 -58 4 -51H-5Z" fill="#e1d3c8"/><path d="M-6 -69L7 -70" stroke="#694463" stroke-width="3"/>';body='<path d="M-13 -55L-20 -43 -12 -26H10L19 -44 11 -55Z" fill="#aba3bf"/><path d="M-15 -53L-30 -21 -24 0 -10 -28" fill="#504965"/>';gear='<path d="M-11 -45L15 -35 39 -44 44 -37 18 -27 -8 -35" fill="#c9c1cc"/><path d="M27 -45Q48 -54 63 -44L46 -34 29 -38Z" fill="#ddd1c5"/>'}
+return '<g transform="translate('+x+' '+y+') scale('+(s*dir)+' '+s+')" stroke="#242b25" stroke-width="1.7" stroke-linejoin="round"><path d="M-16 -31L-23 -4 -18 0 -7 -2 0 -25 9 -2 20 0 24 -5 16 -31Z" fill="'+(k==='scars'?'#b4b2a6':'#3e483b')+'"/>'+body+head+gear+'</g>'}
+function vehicle(k,x,y,s,dir=1){let v='';
+if(k==='astra')v='<rect x="-84" y="-32" width="168" height="42" rx="12" fill="#333a31" stroke="#737a62" stroke-width="4"/>'+Array.from({length:8},(_,i)=>'<circle cx="'+(-60+17*i)+'" cy="-10" r="10" fill="#222923" stroke="#858a72" stroke-width="2"/>').join('')+'<path d="M-89 -31L-66 -66H52L83 -31 67 -20H-70Z" fill="#7b896d"/><path d="M-45 -66L-28 -92H25L44 -66Z" fill="#8e9a7c"/><path d="M25 -85H116V-73H25Z" fill="#76836a"/><path d="M-14 -58L0 -46 14 -58" stroke="#ded0a8" stroke-width="3" fill="none"/>';
+if(k==='orks')v='<path d="M-83 -30L-66 -67 54 -59 84 -28 72 -8H-77Z" fill="#77664b"/><circle cx="-51" cy="-7" r="24" fill="#292e25" stroke="#85876e" stroke-width="6"/><circle cx="51" cy="-7" r="25" fill="#292e25" stroke="#85876e" stroke-width="6"/><path d="M-62 -64L-44 -97 -4 -93 14 -61 33 -74 55 -64 44 -43H-63Z" fill="#778153"/><path d="M-12 -91L71 -109 73 -99 -8 -78Z" fill="#605748"/><path d="M55 -53L100 -64 85 -28 67 -34Z" fill="#b29b73"/>';
+if(k==='scars')v='<circle cx="-46" cy="-3" r="22" fill="#222822" stroke="#a7a38f" stroke-width="6"/><circle cx="52" cy="-3" r="23" fill="#222822" stroke="#a7a38f" stroke-width="6"/><path d="M-72 -25L-42 -48 16 -51 69 -30V-13H27L8 -27 -35 -23Z" fill="#d6ceba"/><path d="M-54 -32L-25 -44H-4L-20 -31Z" fill="#a2372b"/><path d="M34 -42L52 -64H67L73 -37" fill="#e0d8c5"/>'+figure('scars',-6,-31,.65);
+if(k==='aeldari')v='<path d="M-108 -32Q-45 -82 0 -47Q44 -84 111 -44Q70 -7 16 -17L0 -8 -19 -18Q-70 -8 -108 -32Z" fill="#b8afbe"/><path d="M-92 -34Q-42 -48 -17 -24M92 -42Q42 -45 17 -24" fill="none" stroke="#60557c" stroke-width="8"/><path d="M-30 -45Q-5 -88 27 -53L25 -36 -20 -32Z" fill="#d2c7c6"/><path d="M-14 -53Q0 -67 15 -53L13 -41 -11 -40Z" fill="#4a7376"/><path d="M23 -52L76 -64 78 -57 23 -44Z" fill="#e3dac8"/>';
+return '<g transform="translate('+x+' '+y+') scale('+(s*dir)+' '+s+')" stroke="#292e27" stroke-width="2" stroke-linejoin="round">'+v+'</g>'}
+function illustration(spec,seed,title,mode='battle'){
+const [sky,haze,terrain,l,r]=spec,id='v'+(++artId),rnd=random(seed*912+7);let city='',dust='',rocks='',units='',sparks='';
+for(let i=0;i<26;i++){const x=rnd()*1040-20,w=20+rnd()*80,y=100+rnd()*158;city+='<path d="M'+x+' 296V'+y+'l'+w*.3+' -12 '+w*.4+' 10 '+w*.3+' -5 V296Z" fill="#252f2a" opacity="'+(.2+rnd()*.5)+'"/>';if(terrain==='factory'&&i%3===0)city+='<path d="M'+(x+w*.4)+' '+y+'v-38m-9 7h18" stroke="#313a31" stroke-width="5"/>'}
+for(let i=0;i<12;i++)dust+='<ellipse cx="'+(rnd()*1000)+'" cy="'+(160+rnd()*110)+'" rx="'+(50+rnd()*140)+'" ry="'+(20+rnd()*36)+'" fill="'+haze+'" opacity=".14" filter="url(#'+id+'blur)"/>';
+if(terrain==='gate')city+='<g transform="translate(500 207)" fill="none"><path d="M-103 72Q-90 -92 0 -129Q90 -92 103 72" stroke="#a6b8ae" stroke-width="17"/><path d="M-80 70Q-71 -75 0 -103Q71 -75 80 70" stroke="#85d6ca" stroke-width="5"/><ellipse cy="-15" rx="57" ry="83" fill="#80d4cb" opacity=".18"/></g>';
+if(terrain==='trench')city+='<path d="M0 285L180 255 350 281 500 244 650 275 830 248 1000 272V330H0Z" fill="#514a3b"/><path d="M0 306L180 277 350 304 500 266 650 299 830 270 1000 295" stroke="#9b896c" stroke-width="9" stroke-dasharray="18 4" fill="none"/>';
+for(let i=0;i<100;i++){let x=rnd()*1000,y=307+rnd()*113,s=2+rnd()*14;rocks+='<path d="M'+x+' '+y+'l'+s+' -'+s*.4+' '+s*.4+' '+s*.8+'Z" fill="'+(i%3?'#1d241f':'#968363')+'" opacity=".6"/>'}
+if(mode==='faction'){units=vehicle(l,690,320,1.75,-1)+figure(l,230,403,3.05)+figure(l,410,376,1.75)+figure(l,87,387,1.6)}
+else{units=vehicle(l,245,320,1.05)+vehicle(r,765,307,.9,-1);for(let i=0;i<6;i++){units+=figure(l,35+i*70,358+rnd()*40,.76+rnd()*.41);units+=figure(r,608+i*67,355+rnd()*40,.72+rnd()*.38,-1)}}
+for(let i=0;i<48;i++)sparks+='<circle cx="'+rnd()*1000+'" cy="'+(60+rnd()*310)+'" r="'+(.4+rnd()*1.7)+'" fill="'+haze+'" opacity="'+(.1+rnd()*.7)+'"/>';
+return '<svg class="campaign-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-label="'+esc(title)+'"><defs><linearGradient id="'+id+'sky" x2="0" y2="1"><stop stop-color="#111917"/><stop offset=".67" stop-color="'+sky+'"/><stop offset="1" stop-color="'+haze+'"/></linearGradient><linearGradient id="'+id+'ground" x2="0" y2="1"><stop stop-color="#41473a"/><stop offset="1" stop-color="#111714"/></linearGradient><radialGradient id="'+id+'sun"><stop stop-color="'+haze+'" stop-opacity=".9"/><stop offset="1" stop-color="'+haze+'" stop-opacity="0"/></radialGradient><radialGradient id="'+id+'v"><stop offset=".48" stop-color="#070b09" stop-opacity="0"/><stop offset="1" stop-color="#070b09" stop-opacity=".8"/></radialGradient><filter id="'+id+'blur"><feGaussianBlur stdDeviation="12"/></filter><filter id="'+id+'grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="1000" height="420" fill="url(#'+id+'sky)"/><ellipse cx="'+(340+rnd()*320)+'" cy="151" rx="290" ry="170" fill="url(#'+id+'sun)"/><path d="M0 268L120 220 210 238 310 187 414 230 520 199 610 242 730 185 840 233 950 210 1000 225V330H0Z" fill="#28332b" opacity=".5"/>'+city+dust+'<path d="M0 306Q140 270 310 300T610 291T1000 298V420H0Z" fill="url(#'+id+'ground)"/>'+rocks+units+sparks+'<rect width="1000" height="420" filter="url(#'+id+'grain)" opacity=".08" style="mix-blend-mode:soft-light"/><rect width="1000" height="420" fill="url(#'+id+'v)"/><path d="M15 43V15H43M957 15H985V43M15 377V405H43M957 405H985V377" stroke="#d0b77c" stroke-opacity=".6" fill="none"/></svg>'
+}
+const phaseSpec=['#55483c','#ba9160','factory','astra','aeldari'];
+function phaseArt(){return illustration(phaseSpec,98,'The Mannheim Gap — concept art')}
+function battleArt(b){return b.phase===1?illustration(sceneSpecs[b.slot-1],b.slot,b.title+' — concept art'):''}
+function forceArt(k){return illustration(['#37433b',factions[k].color,k==='aeldari'?'gate':'factory',k,k],50+Object.keys(factions).indexOf(k),factions[k].name+' — concept art','faction')}
+
 function factionLabel(k){return '<span style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span>'}
 
 function closureHTML(c){
@@ -371,11 +418,11 @@ function battleHTML(b,p){
   const w=winner(b);
   const side=(k,i)=>'<div class="side '+(w===k?'win':'')+'">'+factionLabel(k)+'<strong>'+(b.score?b.score[i]:w===k?'WIN':w==='draw'?'DRAW':'LOSS')+'</strong></div>';
   const accent=w&&w!=='draw'?' style="--win:'+factions[w].color+'"':'';
-  return '<article class="battle"'+accent+'>'+meta+'<span class="tag">Recorded</span></div>'+
+  return '<article class="battle illustrated"'+accent+'>'+(b.phase===1?'<button class="battle-art" data-dossier="'+b.phase+'-'+b.slot+'" aria-label="Open '+esc(b.title)+' dossier">'+battleArt(b)+'<span>FIELD ILLUSTRATION / '+two(b.slot)+'</span></button>':'')+'<div class="battle-inner">'+meta+'<span class="tag">Recorded</span></div>'+
     '<h3>'+esc(b.title||'Mission title unconfirmed')+'</h3>'+
     '<div class="versus">'+side(b.a,0)+'<span class="vs">VS</span>'+side(b.b,1)+'</div>'+
     '<div class="note">'+esc(b.note||(w==='draw'?'Draw.':factions[w].name+' victory.'))+'</div>'+
-    (b.brief?'<details><summary>Mission &amp; agenda briefing</summary><p>'+esc(b.brief)+'</p></details>':'')+'</article>';
+    (b.brief?'<details><summary>Mission &amp; agenda briefing</summary><p>'+esc(b.brief)+'</p></details>':'')+'<button class="dossier-link" data-dossier="'+b.phase+'-'+b.slot+'">Open battle dossier <span>→</span></button></div></article>';
 }
 
 function render(){
@@ -391,6 +438,7 @@ function render(){
   $('phase-desc').textContent=p.desc;
   $('phase-count').textContent=recordedIn(p.id)+' / '+perPhase+' recorded';
   $('phase-closure').innerHTML=p.closure?closureHTML(p.closure):'';
+  $('phase-illustration').innerHTML=p.id===1?phaseArt():'<div class="sealed-visual"><span>⌖</span><div class="kicker">SEALED ARCHIVE</div><h3>Phase '+p.roman+'</h3><p>Awaiting confirmed theatre and operations.</p></div>';
   $('filters').innerHTML=[['all','All'],['recorded','Recorded'],['pending','Awaiting report'],...Object.entries(factions).map(([k,v])=>[k,v.name])]
     .map(([k,v])=>'<button class="filter'+(filter===k?' active':'')+'" data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+esc(v)+'</button>').join('');
   const list=battles.filter(b=>b.phase===phase&&(filter==='all'||(filter==='recorded'&&done(b))||(filter==='pending'&&!done(b))||b.a===filter||b.b===filter));
@@ -420,10 +468,10 @@ $('stats').innerHTML=stats.map((s,i)=>{
 }).join('');
 
 // Forces
-$('armies').innerHTML=Object.values(factions).map(f=>'<article class="army" style="--accent:'+f.color+'">'+
+$('armies').innerHTML=Object.entries(factions).map(([k,f])=>'<article class="army illustrated-force" style="--accent:'+f.color+'"><div class="force-art">'+forceArt(k)+'</div><div class="force-inner">'+
   '<div class="kicker" style="color:'+f.color+'">'+f.symbol+' '+esc(f.name)+'</div><h3>'+esc(f.army)+'</h3><dl>'+
   '<dt>Detachments</dt><dd>'+esc(f.detachment)+'</dd><dt>Deployment</dt><dd>'+esc(f.details)+'</dd>'+
-  (f.reserve?'<dt>Reserve</dt><dd>'+esc(f.reserve)+'</dd>':'')+(f.note?'<dt>Phase II</dt><dd>'+esc(f.note)+'</dd>':'')+'</dl></article>').join('');
+  (f.reserve?'<dt>Reserve</dt><dd>'+esc(f.reserve)+'</dd>':'')+(f.note?'<dt>Phase II</dt><dd>'+esc(f.note)+'</dd>':'')+'</dl></div></article>').join('');
 
 // Honours
 const tags=list=>list.map(h=>'<span class="honour">'+esc(h)+'</span>').join('');
@@ -436,6 +484,13 @@ $('count').textContent=two(count)+'/'+battles.length;
 $('fill').style.width=count/battles.length*100+'%';
 $('progress').textContent=count+' of '+battles.length+' engagements recorded';
 
+
+$('gallery-grid').innerHTML=[{key:'phase',title:'The Mannheim Gap',art:phaseArt()},...battles.filter(b=>b.phase===1).map(b=>({key:b.phase+'-'+b.slot,title:b.title,art:battleArt(b)}))].map(x=>'<button class="gallery-tile" data-gallery="'+x.key+'">'+x.art+'<span>'+esc(x.title)+'</span></button>').join('');
+function showDossier(key){let b=battles.find(b=>b.phase+'-'+b.slot===key);if(!b)return;let w=winner(b);$('dialog-content').innerHTML=battleArt(b)+'<div class="dossier-content"><div class="kicker">Phase '+phases[b.phase-1].roman+' / Engagement '+two(b.slot)+'</div><h2>'+esc(b.title||'Mission title unconfirmed')+'</h2><div class="dossier-score"><div>'+factionLabel(b.a)+'<strong>'+(b.score?b.score[0]:'—')+'</strong></div><span>VS</span><div>'+factionLabel(b.b)+'<strong>'+(b.score?b.score[1]:'—')+'</strong></div></div><h3>'+(w==='draw'?'Draw':w?esc(factions[w].name)+' victory':'Result unrecorded')+'</h3><p>'+esc(b.note||'Awaiting report.')+'</p><h3>Mission &amp; agenda</h3><p>'+esc(b.brief||'Original individual briefing not yet archived.')+'</p><p class="small">Concept illustration, not a verified depiction of specific units or terrain.</p></div>';$('battle-dialog').showModal()}
+$('battles').onclick=e=>{let b=e.target.closest('[data-dossier]');if(b)showDossier(b.dataset.dossier)};
+$('gallery-grid').onclick=e=>{let b=e.target.closest('[data-gallery]');if(!b)return;if(b.dataset.gallery==='phase'){$('dialog-content').innerHTML=phaseArt()+'<div class="dossier-content"><h2>The Mannheim Gap</h2><p>Concept illustration of Phase I.</p></div>';$('battle-dialog').showModal()}else showDossier(b.dataset.gallery)};
+$('close-dossier').onclick=()=>$('battle-dialog').close();
+$('battle-dialog').onclick=e=>{if(e.target===$('battle-dialog'))$('battle-dialog').close()};
 render();
 </script>
 </body>
