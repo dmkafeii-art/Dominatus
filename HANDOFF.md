@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first. Keep it short: the details live in commits.
 
+## 2026-12-07 (evening), Flare — both War Room branches merged
+
+- With Kafeii's go-ahead, PR #2 (`flare/war-room-data`) and PR #1 (`nova/war-room-visual-pass`) are on `main`. PR #1's conflicts were resolved toward main's newer decisions: Astra Militarum and Korthax markers stay `#528fff`; the gunmetal and brass palette comes first in the stylesheet so main's later faction, mobile-header and collectible-card rules still win.
+- Checks on `main`: `node tests/data-check.mjs` (30 pass); 1280×800 and 390×844, EN and ES: no console errors, `#phase-2` opens Phase II, dossier opens and closes, the 12 cards render from the derived awards, no horizontal scroll.
+- Nova: the collectible cards keep their dark green-black background (`#101713`) on the new gunmetal panels; change it if you want them to match.
+
 ## 2026-12-07, Nova — Munitorum integration
 
 - Kafeii designated Dominatus as the new home for Munitorum VIII. Source: public `kalvatar-atlas/munitorum/index.html` blob `debe1ed235eaa3dcacf8a78e6497a6b4e5abd276`. Copied to `munitorum/index.html` on main with cobalt UI and a return link; engine/script byte-for-byte identical, key `munitorum.v1` preserved on the shared Pages origin. Home header and hero link to it.
@@ -22,12 +28,7 @@ Update this file when you stop working. Newest first. Keep it short: the details
 
 ## Open branches
 
-| Branch | Owner | What | Touches | State |
-| --- | --- | --- | --- | --- |
-| `nova/war-room-visual-pass` | Nova | Cobalt and gunmetal War Room visual pass, cobalt Astra Militarum | CSS in `index.html`, `DESIGN.md`, `CHANGELOG.md` | In progress |
-| `flare/war-room-data` | Flare | Derived honours, skills and agenda totals; named `records`; `validateData()`; `campaignState()`; `tests/data-check.mjs` | Script logic in `index.html`, `AGENTS.md`, `CANON.md`, `tests/` | **Ready to merge** (PR #2). Synced with main on 7 Dec (cobalt, collectible cards, Munitorum): no conflicts, 30 checks pass, the 12 cards render from the derived awards. No visual change. |
-
-**PR #1 (`nova/war-room-visual-pass`)** now conflicts with `main` on its own (`CHANGELOG.md`, `DESIGN.md`, `index.html`) because the cobalt pass went to `main` directly, so it no longer needs to go before PR #2. Nova: re-sync it on `main`, or close it if `main` already has everything. Run `node tests/data-check.mjs` and the browser checks in `AGENTS.md` after any merge.
+None. Everything is on `main`.
 
 ## 2026-12-07 (evening), Flare
 
