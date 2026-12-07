@@ -4,6 +4,8 @@ Changes players would notice, newest first. Add a line for every visible change.
 
 ## 2026-12-07
 
+- Astra Militarum faction accents and Korthax map markers changed from green to cobalt blue. (Nova)
+
 - Munitorum VIII integrated as a dedicated Vardos module at `/Dominatus/munitorum/`, with home and return links, cobalt styling and unchanged local storage and engine. (Nova)
 
 - Shared working documents for both assistants: AGENTS.md, DESIGN.md, CANON.md, ROADMAP.md, CHANGELOG.md, ASSETS.md. (Flare)
