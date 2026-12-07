@@ -8,7 +8,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | # | Task | Lead | Status | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | **War Room home**: campaign status at the top (current phase, progress, standings snapshot, latest dispatch) | Flare builds, Nova art-directs | Proposed | Replaces the current hero metrics, keeps the wordmark. |
+| 1 | **War Room home**: campaign status at the top (current phase, progress, standings snapshot, latest dispatch) | Flare builds, Nova art-directs | **In progress** | Nova: first visual pass and cobalt faction identity in a separate branch; Flare: dashboard data/logic after coordination. Keep the wordmark. |
 | 2 | **Vardos war map**: locations, front lines and control colours; tapping a place opens its battle | Nova paints the base map, Flare builds the interactive layer | Proposed | The geography becomes canon: Kafeii approves the layout first. |
 | 3 | **Honours & Skills as cards**: collectible-card look for every honour and skill earned | Nova designs the card frame, Flare builds it | Proposed | Uses the effects already in `cardReference`. |
 | 4 | **Old Vengeance dossier**: art, service record and distinctions | Nova (art), narrative as Kafeii assigns | Proposed | Canon from Kafeii only. |
