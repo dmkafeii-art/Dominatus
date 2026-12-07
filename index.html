@@ -208,13 +208,77 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
 .battle.illustrated:hover,.gallery-tile:hover{border-color:#d0b77c}
 .closure{background:linear-gradient(120deg,#352b21,#151b16);border-color:#8b754e}
 @media(max-width:700px){.siege-hero{min-height:535px}.siege-panorama{background-position:65% center}.siege-hero .planet{opacity:.24;right:-120px}.siege-hero:after{background:linear-gradient(90deg,#080e0cd9,#0c100e60),linear-gradient(0deg,#0c100e,transparent 65%)}}
-.painted-art{width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:1000/420}.force-art .scars-crop{height:100%;object-fit:cover;object-position:left center;transform:scale(1.32);transform-origin:left center}.force-art{overflow:hidden}.battle-art:hover .painted-art,.gallery-tile:hover .painted-art{transform:scale(1.025)}.painted-art{transition:transform .25s}.gallery-tile:first-child .painted-art{max-height:400px;object-fit:cover}.phase-illustration .painted-art{max-height:410px;object-fit:cover}.lang-switch{display:flex;gap:2px;border:1px solid var(--line);padding:2px;flex-shrink:0}.lang-switch button{background:transparent;border:0;padding:5px 9px;font:700 11px monospace;color:var(--muted)}.lang-switch button[aria-pressed=true]{background:var(--gold);color:#101511}.report-text{border-top:1px solid var(--line);padding-top:20px;margin-top:22px;line-height:1.8}.report-text h3{color:var(--gold);margin:8px 0 14px}.report-text blockquote{border-left:2px solid var(--gold);padding:10px 18px;margin:16px 0;font:italic 24px Georgia,serif;color:var(--ink);background:#171e18}.report-meta,.report-hint{font:11px monospace;color:var(--gold)}.report-text .small{line-height:1.55}.report-hint{margin-top:10px}@media(max-width:700px){.top .wrap{position:relative}.lang-switch{position:absolute;right:15px;top:9px}.top .brand{max-width:calc(100% - 80px);font-size:11px}.top nav{width:100%}} </style>
+.painted-art{width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:1000/420}.force-art .scars-crop{height:100%;object-fit:cover;object-position:left center;transform:scale(1.32);transform-origin:left center}.force-art{overflow:hidden}.battle-art:hover .painted-art,.gallery-tile:hover .painted-art{transform:scale(1.025)}.painted-art{transition:transform .25s}.gallery-tile:first-child .painted-art{max-height:400px;object-fit:cover}.phase-illustration .painted-art{max-height:410px;object-fit:cover}.lang-switch{display:flex;gap:2px;border:1px solid var(--line);padding:2px;flex-shrink:0}.lang-switch button{background:transparent;border:0;padding:5px 9px;font:700 11px monospace;color:var(--muted)}.lang-switch button[aria-pressed=true]{background:var(--gold);color:#101511}.report-text{border-top:1px solid var(--line);padding-top:20px;margin-top:22px;line-height:1.8}.report-text h3{color:var(--gold);margin:8px 0 14px}.report-text blockquote{border-left:2px solid var(--gold);padding:10px 18px;margin:16px 0;font:italic 24px Georgia,serif;color:var(--ink);background:#171e18}.report-meta,.report-hint{font:11px monospace;color:var(--gold)}.report-text .small{line-height:1.55}.report-hint{margin-top:10px}@media(max-width:700px){.top .wrap{position:relative}.lang-switch{position:absolute;right:15px;top:9px}.top .brand{max-width:calc(100% - 80px);font-size:11px}.top nav{width:100%}} 
+/* ---------- Narrative: briefing, dispatches, vox, records ---------- */
+.briefing{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:32px;align-items:start}
+.dispatch p{font:400 17px/1.75 var(--serif);color:#ddd5c3;margin:0 0 14px;max-width:66ch}
+.dispatch p.kicker{font:600 11px/1.5 var(--mono);color:var(--gold);margin:0 0 16px;letter-spacing:.15em}
+.dispatch p.beat{font:400 22px/1.4 var(--serif);color:var(--gold-pale);margin:22px 0}
+.vox{border-left:2px solid var(--gold);padding:6px 0 6px 16px;margin:18px 0;background:linear-gradient(90deg,#1a2119,transparent 70%);max-width:66ch}
+.vox .speaker{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dispatch .vox p{margin:4px 0 0;font-size:19px;color:var(--ink)}
+.decree{border:1px solid #62563d;background:var(--panel);padding:20px;position:sticky;top:96px}
+.decree dl{display:grid;grid-template-columns:100px 1fr;gap:8px;font-size:13px;margin:14px 0}
+.decree dt{color:var(--muted)}
+.decree dd{margin:0}
+.decree ul{margin:0;padding:14px 0 0 18px;border-top:1px solid var(--line);font-size:13px;color:#d9d1bf}
+.decree li{margin:4px 0}
+.decree .beat{font:400 22px/1.3 var(--serif);color:var(--gold);margin:16px 0 0}
+.latest{display:block;max-width:560px;margin:16px 0 8px;padding:12px 15px;border:1px solid #6c6249;background:#101512d6;color:var(--ink);font:400 18px/1.4 var(--serif);backdrop-filter:blur(6px)}
+.latest .kicker{display:block;margin-bottom:3px}
+.latest:hover{border-color:var(--gold)}
+.phase-opening{border-top:1px solid var(--line);margin-top:14px;padding-top:20px}
+.dispatch-more summary{cursor:pointer;color:var(--gold);font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:2px 0 16px}
+.dispatch-more[open] summary{margin-bottom:18px}
+.conditions-block{margin:22px 0 4px}
+.conditions-block>.small{margin:4px 0 10px}
+.conditions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.condition{border:1px dashed #62563d;padding:14px 16px;background:#121812}
+.condition strong{display:block;font:400 18px/1.3 var(--serif);color:var(--gold-pale)}
+.condition p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.hook{font:400 15px/1.55 var(--serif);color:#d6cdb9;margin:12px 0 0}
+.result{border:1px solid var(--line);margin:12px 0 18px;font-size:13px;background:#121812}
+.result>div{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:10px;padding:9px 12px;border-top:1px solid var(--line);align-items:baseline}
+.result>div:first-child{border-top:0}
+.result .rh{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.result b{font-weight:600}
+.result .ok{color:#b9c6a3}
+.result .fail{color:#c99a8a}
+.result small{color:var(--muted);font-size:11px}
+.report-text.dispatch{line-height:inherit}
+.report-text.dispatch p{font-size:16px}
+.closure .dispatch p{font-size:16px;color:#d2c9b6}
+.closure .dispatch p.beat{font-size:21px;color:var(--gold-pale)}
+.outcome{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#phase-closure .closure{margin-top:22px}
+.army .aim{font:400 18px/1.4 var(--serif);color:var(--gold-pale);margin:4px 0 14px}
+.card-ref{margin-top:14px;border:1px solid var(--line);background:var(--panel)}
+.card-ref summary{cursor:pointer;padding:14px 18px;color:var(--gold);font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.card-ref .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding:0 18px}
+.card-ref .card{border:1px solid var(--line);padding:13px 14px;background:#121812}
+.card-ref .card strong{display:block;font:400 18px/1.3 var(--serif);margin:3px 0}
+.card-ref .card p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.card-ref>.small{padding:4px 18px 16px}
+.rules{grid-template-columns:repeat(3,1fr)}
+.motto{font:400 22px/1.3 var(--serif);color:var(--gold);margin:10px 0 0}
+@media(max-width:700px){
+  .briefing{grid-template-columns:1fr;gap:20px}
+  .decree{position:static}
+  .dispatch p{font-size:16px}
+  .dispatch p.beat{font-size:20px}
+  .dispatch .vox p{font-size:17px}
+  .latest{font-size:16px}
+  .result>div{grid-template-columns:1fr 1fr}
+  .result>div>:first-child{grid-column:1/-1}
+  .rules{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#operations">Skip to the operations ledger</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">✥ DOMINATUS // VARDOS</a>
-  <div class="lang-switch" role="group" aria-label="Language"><button id="lang-en" type="button" aria-pressed="true" lang="en">EN</button><button id="lang-es" type="button" aria-pressed="false" lang="es">ES</button></div><nav aria-label="Sections"><a href="#operations">Operations</a><a href="#standings">Standings</a><a href="#forces">Forces</a><a href="#honours">Honours</a><a href="#protocol">Protocol</a><a href="#gallery">Gallery</a></nav>
+  <div class="lang-switch" role="group" aria-label="Language"><button id="lang-en" type="button" aria-pressed="true" lang="en">EN</button><button id="lang-es" type="button" aria-pressed="false" lang="es">ES</button></div><nav aria-label="Sections"><a href="#briefing">Briefing</a><a href="#operations">Operations</a><a href="#standings">Standings</a><a href="#forces">Forces</a><a href="#honours">Honours</a><a href="#protocol">Protocol</a><a href="#gallery">Gallery</a></nav>
 </div></header>
 
 <div class="hero siege-hero" id="top">
@@ -245,29 +309,64 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
       <div class="metric"><strong>04</strong><small>FACTIONS</small></div>
       <div class="metric"><strong>03</strong><small>CAMPAIGN PHASES</small></div>
       <div class="metric"><strong id="count">06/18</strong><small>RECORDED BATTLES</small></div>
-      <div class="metric"><strong>2,500</strong><small>ARMY POOL · PTS</small></div>
+      <div class="metric"><strong>2,000</strong><small>PTS PER BATTLE</small></div>
     </div>
     <div class="bar"><i id="fill" style="width:33.3%"></i></div>
-    <p class="small" id="progress">6 of 18 engagements recorded</p><a class="archive-cta" href="#operations">Enter the campaign archive <span>→</span></a>
+    <p class="small" id="progress">6 of 18 engagements recorded</p><a class="latest" href="#phase-2"><span class="kicker">Latest dispatch</span><span>The wall held. Now the guns answer.</span></a><a class="archive-cta" href="#operations">Enter the campaign archive <span>→</span></a>
   </div>
 </div>
 
 <main class="wrap">
+  <section id="briefing">
+    <div class="head"><div><div class="kicker">01 / Theatre briefing</div><h2>Vardos Prime</h2></div><span class="small">Departmento Munitorum strategic assessment</span></div>
+    <div class="briefing">
+      <div class="dispatch">
+        <p class="kicker">+++ Transmission I / The war begins +++</p>
+        <p>For nine thousand years, the manufactorums of Vardos Prime have fed the armies of the Imperium.</p>
+        <p class="beat">Shells. Promethium. Engines. Tanks.</p>
+        <p>Vardos is not sacred. No Primarch was born beneath its skies. No prophecy speaks its name, and no relic draws pilgrims across the void to kneel there.</p>
+        <p>Its people are born under the smokestacks, work under the thunder of the presses and die knowing their labour armed wars on worlds whose names they will never learn.</p>
+        <p>Vardos matters for a simpler reason. The Imperium needs it.</p>
+        <p>The war began with silence. One by one, the astropathic relays beyond the outer moons stopped answering. Hours later, the first greenskin hulks translated into the system. Then hundreds more.</p>
+        <p>No surrender was demanded. No terms were offered. Imperial vox stations recovered a single transmission, crude and distorted, repeated on every frequency.</p>
+        <div class="vox"><span class="speaker">Ork fleet / all frequencies</span><p>“WE’Z COMIN’ FER DA GUNZ.”</p></div>
+        <p class="beat">The Waaagh! has reached Vardos.</p>
+      </div>
+      <aside class="decree">
+        <div class="kicker">Departmento Munitorum decree</div>
+        <dl>
+          <dt>World</dt><dd>Vardos Prime</dd>
+          <dt>Class</dt><dd>Industrial / Militarum supply world</dd>
+          <dt>Status</dt><dd>Active war zone</dd>
+          <dt>Designation</dt><dd>Imperative</dd>
+        </dl>
+        <ul>
+          <li>Industrial capacity is to be preserved.</li>
+          <li>Enemy occupation is unacceptable.</li>
+          <li>Evacuation is not authorised.</li>
+          <li>Planetary abandonment is not authorised.</li>
+        </ul>
+        <p class="beat">The Tithe must continue.</p>
+      </aside>
+    </div>
+  </section>
+
   <section id="operations">
-    <div class="head"><div><div class="kicker">01 / Operations ledger</div><h2>Campaign phases</h2></div><span class="small">Select a phase to inspect its engagements.</span></div>
+    <div class="head"><div><div class="kicker">02 / Operations ledger</div><h2>Campaign phases</h2></div><span class="small">Select a phase to inspect its engagements.</span></div>
     <div class="phases" id="phases"></div>
     <div class="detail visual-detail">
       <div id="phase-illustration" class="phase-illustration"></div>
       <div class="head"><div><div class="kicker" id="phase-label"></div><h2 id="phase-title"></h2></div><span class="small" id="phase-count"></span></div>
       <p class="small" id="phase-desc"></p>
-      <div id="phase-closure"></div><div class="field-heading"><div class="kicker">Field reports</div><h3>Battle dossiers</h3><p class="small">Select a battle to inspect its report and illustration.</p></div>
+      <div id="phase-opening"></div><div id="phase-conditions"></div><div class="field-heading"><div class="kicker">Field reports</div><h3>Battle dossiers</h3><p class="small">Select a battle to inspect its report and illustration.</p></div>
       <div class="toolbar" id="filters" aria-label="Filter engagements"></div>
       <div class="battles" id="battles" aria-live="polite"></div>
+      <div id="phase-closure"></div>
     </div>
   </section>
 
   <section id="standings">
-    <div class="head"><div><div class="kicker">02 / Strategic assessment</div><h2>Standings</h2></div><span class="small">Phase I complete · campaign totals</span></div>
+    <div class="head"><div><div class="kicker">03 / Strategic assessment</div><h2>Standings</h2></div><span class="small">Phase I complete · campaign totals</span></div>
     <div class="tablewrap"><table>
       <thead><tr><th>#</th><th>FACTION</th><th>PLAYED</th><th>WINS</th><th>LOSSES</th><th>DRAWS</th><th>VP</th><th>Δ VP</th><th>PH I AGENDAS</th></tr></thead>
       <tbody id="stats"></tbody>
@@ -276,28 +375,33 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
   </section>
 
   <section id="forces">
-    <div class="head"><div><div class="kicker">03 / Order of battle</div><h2>Belligerents</h2></div><span class="small">Phase I · recovered roster records</span></div>
+    <div class="head"><div><div class="kicker">04 / Order of battle</div><h2>Belligerents</h2></div><span class="small">Phase I rosters · Phase II forces pending registration</span></div>
     <div class="armies" id="armies"></div>
   </section>
 
   <section id="honours">
-    <div class="head"><div><div class="kicker">04 / Roll of distinction</div><h2>Battle honours &amp; skills</h2></div><span class="small">Recorded distinctions</span></div>
+    <div class="head"><div><div class="kicker">05 / Roll of distinction</div><h2>Battle honours &amp; skills</h2></div><span class="small">Recorded distinctions</span></div>
     <div class="armies" id="honour-list"></div>
+    <div id="card-ref"></div>
   </section>
 
   <section id="protocol">
-    <div class="head"><div><div class="kicker">05 / Campaign protocol</div><h2>Rules of engagement</h2></div></div>
+    <div class="head"><div><div class="kicker">06 / Campaign protocol</div><h2>Rules of engagement</h2></div></div>
     <div class="rules">
-      <div class="rule"><strong>2,000 + 500</strong><p>Fixed 2,500-point army pool. Rebuild within the main force and reserves.</p></div>
+      <div class="rule"><strong>2,000 + 500</strong><p>Phase I: a fixed pool of 2,000 points plus a 500-point strategic reserve, locked once the war began.</p></div>
+      <div class="rule"><strong>New 2,000</strong><p>Phase II: every faction registers a new 2,000-point force. Everything earned in Phase I carries over.</p></div>
       <div class="rule"><strong>6 per phase</strong><p>Round robin: each faction faces every other faction once, for six engagements per phase.</p></div>
       <div class="rule"><strong>9 per faction</strong><p>Three games per faction in each phase: nine per faction and eighteen engagements across the campaign.</p></div>
+      <div class="rule"><strong>Agendas</strong><p>An accepted Agenda replaces the primary mission. Secondaries are played as normal. Lists are locked before the mission and Agendas are revealed: no counter-picking.</p></div>
+      <div class="rule"><strong>Win / lose</strong><p>The winner draws a Battle Honour and the loser a Battle Skill; on a draw, both draw a skill. An achieved Agenda lets you draw two and keep one, and counts toward Ascendancy.</p></div>
     </div>
-    <p class="small">Phase I results are complete. Full individual agenda reports, original narrative briefings and some army roster details remain unavailable in this archive. Later phases remain open.</p>
+    <p class="small">Every battle is canon. No result will be changed because another would have made a better story.</p>
+    <p class="motto">The dice write history.</p>
   </section>
-  <section id="gallery"><div class="head"><div><div class="kicker">06 / Pictorial archive</div><h2>War chronicle</h2></div><span class="small">Cinematic campaign illustrations</span></div><div class="gallery-grid" id="gallery-grid"></div></section>
+  <section id="gallery"><div class="head"><div><div class="kicker">07 / Pictorial archive</div><h2>War chronicle</h2></div><span class="small">Cinematic campaign illustrations</span></div><div class="gallery-grid" id="gallery-grid"></div></section>
 </main>
 <dialog id="battle-dialog"><div class="dialog-top"><span class="kicker">DOMINATUS / ARCHIVE DOSSIER</span><button id="close-dossier" aria-label="Close dossier">×</button></div><div id="dialog-content"></div></dialog>
-<footer><div class="wrap">DOMINATUS // VARDOS CAMPAIGN ARCHIVE · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP</div></footer>
+<footer><div class="wrap">DOMINATUS // VARDOS CAMPAIGN ARCHIVE · THE DICE WRITE HISTORY · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP</div></footer>
 
 <script>
 /* =====================================================================
@@ -310,52 +414,360 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:5
    ===================================================================== */
 const factions={
   astra:{name:'Astra Militarum',army:'143rd Vardos Defence Army',color:'#a5ae83',symbol:'✥',
+    command:['Major Garran Draev (armoured command) · Commissar Helena Veyr (reserve Warlord)','Mayor Garran Draev (mando blindado) · Comisaria Helena Veyr (señora de la guerra de la reserva)'],
+    aim:['Defend Vardos. Destroy the invasion. Preserve the world.','Defender Vardos. Destruir la invasión. Preservar el mundo.'],
+    disposition:'Purge the Foe',
     detachment:'Designation Force + Steel Hammer',
     details:'2,000-point main force. 10 Cadian Shock Troops, 20 Death Korps of Krieg, Cadian Recon, 2 Kasrkin units, Leman Russ Battle Tank and Leman Russ Exterminator (recorded core, not a complete roster).',
     reserve:'500-point reserve: Commissar Helena Veyr (reserve Warlord), 20 Death Korps of Krieg, 6 Bullgryns, Leman Russ Vanquisher.',
     note:'Old Vengeance, a Baneblade, planned for Phase II.',
-    honours:['Born Survivor','High Strategy']},
+    honours:['Grim Veterans'],skills:['Born Survivor','High Strategy']},
   orks:{name:'Orks',army:'THE WAR',color:'#8ca95d',symbol:'◆',
+    command:['Warboss Krag da Killa','Warboss Krag da Killa'],
+    aim:['Take the factories. Take the guns. Take the world.','Tomar las fábricas. Tomar las armas. Tomar el mundo.'],
+    disposition:'Take and Hold',
     detachment:'Not recorded',
     details:'1,995-point force recorded.',
-    honours:['Fire and Fury','Natural Leader']},
+    honours:['Fire and Fury'],skills:['Natural Leader'],
+    pending:['Korthax Battle Skill not yet recorded','Habilidad de batalla de Korthax aún sin registrar']},
   scars:{name:'White Scars',army:'Hunters of Vardos',color:'#d5d2bc',symbol:'ϟ',
+    command:['Baatar Khan','Baatar Khan'],
+    aim:['Find the Warboss. Destroy his army. End the hunt.','Encontrar al Warboss. Destruir su ejército. Terminar la cacería.'],
+    disposition:'Reconnaissance / Disruption',
     detachment:'Spearpoint + Librarius → Assault Brethren',
     details:'Further roster details not recorded.',
-    honours:['Kingslayer'],skills:['Tactical Redeployment']},
+    honours:['Kingslayer'],skills:['Tactical Redeployment','Natural Leader']},
   aeldari:{name:'Aeldari',army:'Bananin y Bananon',color:'#ef963e',symbol:'◇',
+    command:['Not identified by Imperial intelligence','No identificado por la inteligencia imperial'],
+    designation:['The Veiled Host (provisional)','La Hueste Velada (provisional)'],
+    aim:['Objective unknown. Hostile intent presumed.','Objetivo desconocido. Intención hostil presunta.'],
+    disposition:'Take and Hold',
     detachment:'Path of the Outcast + Spirit Conclave → Armoured Warhost + Spirit Conclave',
     details:'Recorded roster update (13 Oct): Take and Hold; Autarch with Fire Dragons, 2 Farseer Skyrunners, 2 Spiritseers, 2 Wraithblades units, 2 Wraithguard units, Falcon, 2 Wraithknights and Wraithlord.',
-    honours:['Fire and Fury','Kingslayer','Grim Veterans']}
+    honours:['Fire and Fury','Kingslayer','Grim Veterans'],skills:[]}
 };
 
+/* Narrative lines: a plain string is a paragraph, '## ' starts a one-line beat,
+   '+++' lines are transmission headers, vox('Speaker','“Line.”') is a vox exchange.
+   Every narrative has an English list (en) and a Spanish list (es) with the same order. */
+const vox=(speaker,text)=>({vox:speaker,text});
+
 const phases=[
-  {id:1,roman:'I',name:'The Mannheim Gap',desc:'First round robin. All six engagements recorded.',
+  {id:1,roman:'I',name:'The Green Tide',location:'The Mannheim Gap',desc:'First round robin. All six engagements recorded.',
+    opening:{en:[
+      '+++ Campaign phase I / The Green Tide +++',
+      'The first threat came out of the void.',
+      'An Ork fleet, larger with every new count, broke through the outer defences and began its descent. Roks burned through the atmosphere. Landers fell on the ash wastes like meteors. Trukks, Battlewagons and mobs beyond counting spread out from the impact zones.',
+      'Where the greenskins took a manufactorum, it did not stop working. It started building for them.',
+      vox('Intercepted Ork vox','“DA BIGGEST WAAAGH! STARTS ’ERE.”'),
+      'Close behind came the White Scars. Planetary High Command had not summoned them. They had followed Krag da Killa’s Waaagh! across several systems, and for the sons of Chogoris, Vardos was not a world to defend. It was the end of a hunt.',
+      'Then, at 0317 local, Recon Patrol Kappa-3 entered Restricted Zone Epsilon-Seven, a hundred and eighty kilometres behind the Ork advance. Vox contact was lost seven minutes later. Their last transmission asked for nothing.',
+      vox('Recon Patrol Kappa-3','“They were waiting.”'),
+      'At 0451, every auspex station watching the zone registered a single return from beneath the ground.',
+      '## Duration: 1.8 seconds. Depth: unknown.',
+      'Moments later, the Aeldari changed course toward it. Imperial intelligence filed them under a provisional name: the Veiled Host.',
+      'Four armies now fight over one world. The first days will decide what kind of war this becomes.'
+    ],es:[
+      '+++ Fase de campaña I / La Marea Verde +++',
+      'La primera amenaza llegó desde el vacío.',
+      'Una flota orka, más grande con cada nuevo recuento, atravesó las defensas exteriores y comenzó su descenso. Los Roks ardieron al cruzar la atmósfera. Las naves de desembarco cayeron sobre los páramos de ceniza como meteoritos. Trukks, Battlewagons y hordas incontables se extendieron desde las zonas de impacto.',
+      'Cuando los pielesverdes tomaban un manufactorum, este no dejaba de funcionar. Empezaba a construir para ellos.',
+      vox('Vox orko interceptado','“DA BIGGEST WAAAGH! STARTS ’ERE.”'),
+      'Tras ellos llegaron las Cicatrices Blancas. El Alto Mando Planetario no las había convocado. Habían seguido la Waaagh! de Krag da Killa a través de varios sistemas, y para los hijos de Chogoris, Vardos no era un mundo que defender. Era el final de una cacería.',
+      'Entonces, a las 0317 hora local, la Patrulla de Reconocimiento Kappa-3 entró en la Zona Restringida Épsilon-Siete, a ciento ochenta kilómetros por detrás del avance orko. El contacto vox se perdió siete minutos después. Su última transmisión no pedía nada.',
+      vox('Patrulla de Reconocimiento Kappa-3','“Nos estaban esperando.”'),
+      'A las 0451, todas las estaciones auspex que vigilaban la zona registraron un único retorno bajo tierra.',
+      '## Duración: 1.8 segundos. Profundidad: desconocida.',
+      'Momentos después, los aeldari cambiaron de rumbo hacia él. La inteligencia imperial los registró con un nombre provisional: la Hueste Velada.',
+      'Cuatro ejércitos se disputan ahora un mismo mundo. Los primeros días decidirán qué clase de guerra será esta.'
+    ]},
+    conditionsIntro:['The battlefield itself is trying to kill you.','El propio campo de batalla intenta matarte.'],
+    conditions:[
+      {en:['Canyon walls','Battlefield edges other than the attacker’s and defender’s count as canyon walls. A unit making an Ingress move cannot be set up within 6" of one unless it can FLY or Deep Strike.'],
+       es:['Paredes del cañón','Los bordes del campo de batalla que no sean del atacante ni del defensor cuentan como paredes del cañón. Una unidad que haga un movimiento de Ingress no puede colocarse a 6" o menos de una, salvo que tenga FLY o Deep Strike.']},
+      {en:['Rock falls','A unit that ends a move within 6" of a canyon wall takes a Hazard roll, once per unit. Pile-in and consolidation moves do not trigger it.'],
+       es:['Desprendimientos','Una unidad que termina un movimiento a 6" o menos de una pared del cañón hace una tirada de Hazard, una vez por unidad. Pile-in y Consolidation no la activan.']}
+    ],
     closure:{
       heading:'+++ Final theatre assessment / Phase I complete +++',
-      title:'The Mannheim Gap falls under Aeldari control',
-      text:'The Ork invasion opened the fighting. The White Scars pursued the Warboss, while the Aeldari sought the Veiled Gate. After six engagements, the Aeldari secured the Mannheim Gap through their campaign Battle Honours. Imperial forces held Korthax in the final battle.',
+      title:['The Green Tide reached the wall','La Marea Verde llegó al muro'],
+      text:{en:[
+        'When the first reports reached High Command, the invasion still had a shape. There was an enemy. There was a front. And somewhere between them, a line that had to be held.',
+        'That illusion did not survive the Mannheim Gap.',
+        'The Aeldari leave Phase I undefeated: three battles, three victories, and the Gap is theirs. Whatever waits beneath Vardos, they are closer to it now.',
+        'The White Scars know the xenos are following something. They still do not know what.',
+        'The Waaagh! has suffered its first real halt. It has not been destroyed.',
+        'The soldiers who entered Mannheim were defenders. The soldiers who leave it are veterans. They have seen Wraithknights walk through tank fire. They have watched Space Marines become enemies for a day. They have seen the horizon turn green.',
+        '## And they are still here.'
+      ],es:[
+        'Cuando los primeros informes llegaron al Alto Mando, la invasión todavía tenía forma. Había un enemigo. Había un frente. Y en algún punto entre ambos, una línea que había que mantener.',
+        'Esa ilusión no sobrevivió a la brecha de Mannheim.',
+        'Los aeldari terminan la Fase I invictos: tres batallas, tres victorias, y la brecha es suya. Sea lo que sea que espera bajo Vardos, ahora están más cerca.',
+        'Las Cicatrices Blancas saben que los xenos siguen algo. Todavía no saben qué.',
+        'La Waaagh! ha sufrido su primer alto real. No ha sido destruida.',
+        'Los soldados que entraron en Mannheim eran defensores. Los que salen son veteranos. Han visto a los Wraithknights caminar a través del fuego de los tanques. Han visto a los Marines Espaciales convertirse en enemigos por un día. Han visto el horizonte volverse verde.',
+        '## Y siguen aquí.'
+      ]},
       outcomes:[
-        {label:'Theatre control',value:'Aeldari',note:'3 victories · 3 agendas achieved'},
-        {label:'Imperial defensive line',value:'Korthax held',note:'143rd Vardos Defence Army · 100–80'}
+        {faction:'aeldari',value:['Mannheim Gap taken','Brecha de Mannheim tomada'],note:['3 victories · 3 agendas achieved','3 victorias · 3 agendas cumplidas']},
+        {faction:'astra',value:['Korthax held','Korthax resistió'],note:['The line bent. It did not break.','La línea se dobló. No se rompió.']},
+        {faction:'orks',value:['Halted, not broken','Detenidos, no derrotados'],note:['3 agendas achieved','3 agendas cumplidas']},
+        {faction:'scars',value:['The hunt goes on','La cacería continúa'],note:['Krag da Killa is still at large','Krag da Killa sigue suelto']}
       ]}},
-  {id:2,roman:'II',name:'Theatre unconfirmed',desc:'Second round robin. Theatre, missions and results await confirmation.'},
-  {id:3,roman:'III',name:'Theatre unconfirmed',desc:'Final round robin. Theatre, missions and battle reports await confirmation.'}
+  {id:2,roman:'II',name:'Designation pending',location:'Theatre unconfirmed',desc:'Second round robin. New 2,000-point forces. Missions and results await confirmation.',
+    opening:{en:[
+      '+++ Campaign phase II / Dispatch from Vardos Planetary High Command +++',
+      'For several hours after Korthax, the guns were quiet.',
+      'Not silent. Vardos had forgotten what silence sounded like. Quiet enough to hear the fires burning beyond the trenches. Quiet enough to count the dead.',
+      'The Orks had been stopped. Not defeated. Stopped.',
+      'And for the first time since the invasion began, Vardos had something it had not had before.',
+      '## Time.',
+      'Not much. Enough to open arsenals that had stayed sealed while High Command still believed this war could be fought conventionally. That belief died at Mannheim.',
+      'Across the planet, broken formations are pulled apart and rebuilt. New officers take command. Fresh armour rolls out of the manufactorum gates. Entire battlegroups vanish from the old order of battle and reappear under new designations.',
+      'The armies that fight the next stage of this war will not be the armies that fought the first. But the war remembers. Every honour, every skill, every Agenda and every defeat follows its owner into Phase II. The Mannheim Gap remains in Aeldari hands.',
+      'Then the artillery begins. Single batteries at first. Then whole sectors, until no one can tell where one bombardment ends and the next begins. Friendly shells pass overhead toward battles beyond the horizon. Enemy guns answer from positions no one can see. The sky itself seems to pulse.',
+      'Deep beneath Korthax, a transmission reaches Armoured Command. The same old encryption. Older than most of the officers receiving it.',
+      vox('Armoured Command','“Korthax Command…”'),
+      'Warning lights wake one after another. Clamps retract from armour that has not seen daylight since before the invasion. A Tech-Priest lays one hand on the ancient hull. Somewhere in the dark, an engine turns over. Once. Twice. Then it catches.',
+      vox('Armoured Command','“…open the hangar.”'),
+      'Red emergency light slides along an enormous gun barrel, and over the name painted beneath it.',
+      '## OLD VENGEANCE.',
+      '+++ The wall held. Now the guns answer. +++'
+    ],es:[
+      '+++ Fase de campaña II / Despacho del Alto Mando Planetario de Vardos +++',
+      'Durante varias horas después de Korthax, los cañones callaron.',
+      'No hubo silencio. Vardos había olvidado cómo sonaba. Pero sí la calma suficiente para oír los incendios más allá de las trincheras. La suficiente para contar a los muertos.',
+      'Los orkos habían sido detenidos. No derrotados. Detenidos.',
+      'Y por primera vez desde que comenzó la invasión, Vardos tenía algo que antes no tenía.',
+      '## Tiempo.',
+      'No mucho. Lo suficiente para abrir arsenales que habían seguido sellados mientras el Alto Mando aún creía que esta guerra podía librarse de forma convencional. Esa creencia murió en Mannheim.',
+      'En todo el planeta, las formaciones rotas se desarman y se reconstruyen. Nuevos oficiales toman el mando. Blindados nuevos salen por las puertas de los manufactorums. Grupos de batalla enteros desaparecen del antiguo orden de batalla y reaparecen con nuevas designaciones.',
+      'Los ejércitos que libren la siguiente etapa de esta guerra no serán los que libraron la primera. Pero la guerra recuerda. Cada honor, cada habilidad, cada Agenda y cada derrota acompañan a su dueño a la Fase II. La brecha de Mannheim sigue en manos aeldari.',
+      'Entonces empieza la artillería. Primero baterías sueltas. Después sectores enteros, hasta que nadie sabe dónde termina un bombardeo y empieza el siguiente. Proyectiles aliados pasan por encima hacia batallas más allá del horizonte. Cañones enemigos responden desde posiciones que nadie ve. El cielo mismo parece latir.',
+      'En lo profundo bajo Korthax, una transmisión llega al Mando Blindado. El mismo cifrado antiguo. Más antiguo que la mayoría de los oficiales que la reciben.',
+      vox('Mando Blindado','“Mando de Korthax…”'),
+      'Las luces de alerta se encienden una tras otra. Las abrazaderas se retraen de un blindaje que no ha visto la luz del día desde antes de la invasión. Un Tecnosacerdote apoya una mano sobre el casco antiguo. En algún lugar de la oscuridad, un motor intenta arrancar. Una vez. Dos. Y prende.',
+      vox('Mando Blindado','“…abran el hangar.”'),
+      'La luz roja de emergencia recorre un cañón enorme y el nombre pintado debajo.',
+      '## OLD VENGEANCE.',
+      '+++ El muro resistió. Ahora responden los cañones. +++'
+    ]},
+    conditionsIntro:['The armies are now fighting inside a war too large for any one commander to understand.','Los ejércitos luchan ahora dentro de una guerra demasiado grande para que un solo comandante la entienda.'],
+    conditions:[
+      {en:['Relentless Barrage','From battle round 2, one objective in No Man’s Land is marked Incoming Barrage. Units caught under the shells may survive, but they will be slowed, disoriented and still standing there when the next salvo lands.'],
+       es:['Bombardeo Implacable','Desde la segunda ronda de batalla, un objetivo en tierra de nadie se marca como Incoming Barrage. Las unidades atrapadas bajo los proyectiles pueden sobrevivir, pero quedarán ralentizadas, desorientadas y todavía allí cuando caiga la siguiente salva.']},
+      {en:['Doctrine','Each army enters Phase II with a unique once-per-battle ability, born from what it learned in Phase I.'],
+       es:['Doctrina','Cada ejército entra en la Fase II con una habilidad única de una vez por batalla, nacida de lo que aprendió en la Fase I.']},
+      {en:['New forces','Each faction registers a new 2,000-point force. The Phase I pools are retired. Honours, skills, Agendas and results carry over.'],
+       es:['Nuevas fuerzas','Cada facción registra una nueva fuerza de 2,000 puntos. Los pools de la Fase I quedan retirados. Honores, habilidades, Agendas y resultados se conservan.']}
+    ]},
+  {id:3,roman:'III',name:'Designation pending',location:'Theatre unconfirmed',desc:'Final round robin. Theatre, missions and battle reports await confirmation.'}
 ];
 
 // Round-robin order for every phase.
 const pairs=[['orks','scars'],['orks','aeldari'],['scars','astra'],['aeldari','astra'],['aeldari','scars'],['astra','orks']];
 
+/* Each result: score, one-line note, a briefing hook, the after-action record (en/es),
+   agendas {faction:[name or null, achieved, agenda VP]} and rewards {faction:[card or null, 'honour'|'skill']}. */
 const recorded=[
-  {phase:1,a:'orks',b:'scars',title:'The Hunt Begins',score:[100,90],note:'Orks victory. Both armies achieved their agendas.'},
-  {phase:1,a:'orks',b:'aeldari',title:'Ghosts in the Ash',score:[41,90],note:'Aeldari victory.'},
-  {phase:1,a:'scars',b:'astra',title:'Conflicting Orders',score:[100,50],note:'White Scars victory.'},
-  {phase:1,a:'aeldari',b:'astra',title:'Xenos Incursion',score:[100,60],note:'Aeldari victory.'},
-  {phase:1,a:'aeldari',b:'scars',title:'Crossing Paths',score:[92,72],note:'Aeldari victory.',brief:'White Scars: Reconnaissance / Vanguard Recon. Agenda: 35+ VP or scan three enemy units and three objectives. Aeldari: Take and Hold / Clandestine Infiltration. Agenda: 35+ VP or exfiltrate one Battleline unit or two non-Battleline units.'},
-  {phase:1,a:'astra',b:'orks',title:'The Korthax Line',score:[100,80],note:'Astra Militarum victory. Korthax held.'}
+  {phase:1,a:'orks',b:'scars',title:'The Hunt Begins',score:[100,90],note:'Orks victory. Both armies achieved their agendas.',
+    hook:['After months of pursuit, the sons of Chogoris finally run the Waaagh! to ground.','Tras meses de persecución, los hijos de Chogoris por fin alcanzan a la Waaagh! en Vardos.'],
+    agendas:{orks:[null,true],scars:[null,true]},rewards:{orks:['Fire and Fury','honour'],scars:['Tactical Redeployment','skill']},
+    record:{en:[
+      'For months, Baatar Khan’s hunters had followed the Waaagh! from one burning world to the next. At the Mannheim Gap, the trail ran into a wall of green.',
+      'The White Scars came in fast along the canyon floor. They struck, wheeled away and struck again, marking routes and testing the Ork line for a way through.',
+      'The Orks did not test anything. They answered with mass, momentum and violence.',
+      'Trukks burned. Bikes were torn apart. Marines went down under crude blades, and whole mobs vanished into disciplined bolter fire.',
+      'By the last hours, formations on both sides had been shattered. Neither warlord fell. Krag da Killa held the Waaagh! together. Baatar Khan withdrew bloodied, carrying everything his riders had learned about their prey.',
+      '## The Gap belonged to the Orks.',
+      'As the last shots faded, the vox caught one final exchange.',
+      vox('Ork vox','“OI! WHITE BOYZ! COME BACK! WE AIN’T FINISHED!”'),
+      'A pause. Then, on a clean Astartes channel:',
+      vox('White Scars','“Neither are we.”'),
+      'To the east, beyond the ash plains, Ork scouts had begun to disappear. No bodies. No wreckage. Only auspex ghosts, and shapes moving where nothing should move.'
+    ],es:[
+      'Durante meses, los cazadores de Baatar Khan habían seguido a la Waaagh! de un mundo en llamas al siguiente. En la brecha de Mannheim, el rastro terminó contra un muro verde.',
+      'Las Cicatrices Blancas entraron rápido por el fondo del cañón. Golpeaban, viraban y volvían a golpear, marcando rutas y probando la línea orka en busca de un paso.',
+      'Los orkos no probaron nada. Respondieron con masa, impulso y violencia.',
+      'Los Trukks ardieron. Las motos quedaron destrozadas. Los marines caían bajo hojas toscas, y mobs enteros desaparecían bajo el fuego disciplinado de los bólteres.',
+      'En las últimas horas, formaciones enteras de ambos bandos habían sido destrozadas. Ningún señor de la guerra cayó. Krag da Killa mantuvo unida la Waaagh!. Baatar Khan se retiró ensangrentado, llevándose todo lo que sus jinetes habían aprendido sobre su presa.',
+      '## La brecha pertenecía a los orkos.',
+      'Cuando se apagaron los últimos disparos, el vox captó un último intercambio.',
+      vox('Vox orko','“OI! WHITE BOYZ! COME BACK! WE AIN’T FINISHED!”'),
+      'Una pausa. Luego, por un canal Astartes limpio:',
+      vox('Cicatrices Blancas','“Nosotros tampoco.”'),
+      'Al este, más allá de las llanuras de ceniza, los exploradores orkos habían empezado a desaparecer. Sin cuerpos. Sin restos. Solo fantasmas en el auspex y siluetas moviéndose donde nada debería moverse.'
+    ]}},
+  {phase:1,a:'orks',b:'aeldari',title:'Ghosts in the Ash',score:[41,90],note:'Aeldari victory.',
+    hook:['The Orks push into a sector of no apparent value. The Aeldari are already there.','Los orkos penetran un sector sin importancia aparente. Los aeldari ya estaban allí.'],
+    agendas:{orks:['Dig In',true],aeldari:['Clandestine Infiltration',true]},rewards:{aeldari:['Fire and Fury','honour'],orks:['Natural Leader','skill']},
+    record:{en:[
+      'The Orks went east because that was where the scouts kept vanishing, and a vanished scout meant something out there was worth fighting.',
+      'They found ruins of no value to anyone. They dug in to hold them anyway.',
+      'The Aeldari had no interest in the ruins. They wanted something underneath them.',
+      'It was not a battle for ground. It was an interruption. The xenos struck from positions the Orks never found and broke the advance in a few hours.',
+      'When it ended, the Orks still held their holes in the ash. It did them no good. The Aeldari had already finished whatever they came to do and moved on, deeper into the Gap.',
+      'An Ork transmission, intercepted after the fighting:',
+      vox('Ork vox','“DEY CAN ’AVE DA ’OLE. WE’Z ’ERE FER DA GUNZ.”'),
+      'Neither side understood the other. Neither cared.',
+      'Imperial analysts were the first to ask the question that mattered. What were the Aeldari looking for, and why here?'
+    ],es:[
+      'Los orkos fueron hacia el este porque allí seguían desapareciendo sus exploradores, y un explorador desaparecido significaba que ahí afuera había algo por lo que valía la pena pelear.',
+      'Encontraron ruinas que no le importaban a nadie. Se atrincheraron para mantenerlas de todos modos.',
+      'A los aeldari no les interesaban las ruinas. Querían algo que había debajo.',
+      'No fue una batalla por el terreno. Fue una interrupción. Los xenos atacaron desde posiciones que los orkos nunca encontraron y quebraron el avance en pocas horas.',
+      'Cuando terminó, los orkos seguían en sus agujeros entre la ceniza. No les sirvió de nada. Los aeldari ya habían terminado lo que vinieron a hacer y siguieron adelante, más adentro de la brecha.',
+      'Una transmisión orka, interceptada después del combate:',
+      vox('Vox orko','“DEY CAN ’AVE DA ’OLE. WE’Z ’ERE FER DA GUNZ.”'),
+      'Ninguno de los dos bandos entendía al otro. A ninguno le importaba.',
+      'Los analistas imperiales fueron los primeros en hacer la pregunta que importaba. ¿Qué buscaban los aeldari, y por qué aquí?'
+    ]}},
+  {phase:1,a:'scars',b:'astra',title:'Conflicting Orders',score:[100,50],note:'White Scars victory.',
+    hook:['The White Scars have judged that a strategic objective must be destroyed. High Command has ordered it preserved. Both serve the Imperium. Both have orders.','Las Cicatrices Blancas han decidido que un objetivo estratégico debe ser destruido. El Alto Mando ha ordenado preservarlo. Ambos sirven al Imperium. Ambos tienen órdenes.'],
+    agendas:{scars:['Vanguard Recon',true],astra:['Planetfall',false]},rewards:{scars:['Kingslayer','honour'],astra:['Born Survivor','skill']},
+    record:{en:[
+      'The White Scars crossed Imperial territory the way they crossed everything: fast, and straight toward their prey.',
+      'Bridges, supply roads and defensive sectors lay in their path. Orders from High Command began to contradict the Khan’s, and then to contradict each other.',
+      vox('Vardos High Command','“You are entering a restricted operational zone. Alter course.”'),
+      vox('White Scars','“Negative.”'),
+      vox('Vardos High Command','“That was not a request.”'),
+      'Imperial armour moved to secure ground the White Scars had no intention of holding. For a few violent hours, the war turned inward.',
+      'It was not close.',
+      'The Hunters rode on after the Orks. The Guard stayed behind to recover its dead from a battle fought against its own side.',
+      '## No report filed on Vardos records who fired first.'
+    ],es:[
+      'Las Cicatrices Blancas cruzaban territorio imperial como cruzaban todo: rápido y en línea recta hacia su presa.',
+      'Puentes, rutas de suministro y sectores defensivos quedaban en su camino. Las órdenes del Alto Mando empezaron a contradecir las del Khan, y después a contradecirse entre sí.',
+      vox('Alto Mando de Vardos','“Están entrando en una zona operativa restringida. Cambien el rumbo.”'),
+      vox('Cicatrices Blancas','“Negativo.”'),
+      vox('Alto Mando de Vardos','“No era una petición.”'),
+      'El blindaje imperial avanzó para asegurar un terreno que las Cicatrices Blancas no tenían intención de mantener. Durante unas pocas horas violentas, la guerra se volvió hacia dentro.',
+      'No fue reñido.',
+      'Los Cazadores siguieron tras los orkos. La Guardia se quedó atrás para recoger a sus muertos de una batalla librada contra su propio bando.',
+      '## Ningún informe archivado en Vardos registra quién disparó primero.'
+    ]}},
+  {phase:1,a:'aeldari',b:'astra',title:'Xenos Incursion',score:[100,60],note:'Aeldari victory.',
+    hook:['High Command confirms Aeldari forces inside Imperial installations. Observation ends. The military response begins.','El Alto Mando confirma fuerzas aeldari dentro de instalaciones imperiales. La observación termina. Comienza la respuesta militar.'],
+    agendas:{aeldari:['Vanguard Recon',true],astra:['Planetfall',false]},rewards:{aeldari:['Kingslayer','honour'],astra:['High Strategy','skill']},
+    record:{en:[
+      'The transmission came in under layers of static.',
+      vox('Major Garran Draev','“Vardos Command, this is Draev.”'),
+      'Distant detonations.',
+      vox('Major Garran Draev','“The line is broken.”'),
+      'The Aeldari had not come as raiders. Wraith-constructs walked into the Mannheim Gap while Imperial armour tried to contain the breach. Fire Dragons rose out of reserve on the flank. One by one, the firing positions went quiet.',
+      'A Wraithknight put a Vanquisher out of the war. A Rogal Dorn vanished under fusion fire before it could answer.',
+      'The Guard kept firing. The Aeldari kept walking.',
+      'By the time withdrawal orders went out, the field belonged to the xenos. Then they were gone. Not routed. Not pursued. Simply gone.',
+      'Among the burning wrecks, the survivors reported in. Kasrkin detachments. Bullgryn, still combat-capable. One Leman Russ command tank, still answering the vox.',
+      '## It was Draev’s.',
+      vox('Major Garran Draev','“Mark every route they used. Every firing position. Every place we failed to stop them.”'),
+      'A longer pause.',
+      vox('Major Garran Draev','“Next time, we will know where to aim.”')
+    ],es:[
+      'La transmisión llegó bajo capas de estática.',
+      vox('Mayor Garran Draev','“Mando de Vardos, aquí Draev.”'),
+      'Detonaciones lejanas.',
+      vox('Mayor Garran Draev','“La línea está rota.”'),
+      'Los aeldari no habían venido como saqueadores. Los constructos espectrales entraron caminando en la brecha de Mannheim mientras el blindaje imperial intentaba contener la ruptura. Los Dragones Llameantes surgieron de la reserva por el flanco. Una a una, las posiciones de tiro quedaron en silencio.',
+      'Un Wraithknight sacó de la guerra a un Vanquisher. Un Rogal Dorn desapareció bajo fuego de fusión antes de poder responder.',
+      'La Guardia siguió disparando. Los aeldari siguieron caminando.',
+      'Cuando se dio la orden de retirada, el campo pertenecía a los xenos. Luego desaparecieron. Sin huir. Sin ser perseguidos. Simplemente se fueron.',
+      'Entre los restos en llamas, los supervivientes se reportaron. Destacamentos Kasrkin. Bullgryns, aún en condiciones de combatir. Un tanque de mando Leman Russ que todavía respondía al vox.',
+      '## Era el de Draev.',
+      vox('Mayor Garran Draev','“Marquen cada ruta que usaron. Cada posición de tiro. Cada lugar donde no logramos detenerlos.”'),
+      'Una pausa más larga.',
+      vox('Mayor Garran Draev','“La próxima vez sabremos dónde apuntar.”')
+    ]}},
+  {phase:1,a:'aeldari',b:'scars',title:'Crossing Paths',score:[92,72],note:'Aeldari victory.',
+    hook:['The Hunters follow their quarry. The Aeldari follow a path no human understands. Now both have reached the same ground.','Los Cazadores siguen a su presa. Los aeldari siguen un camino que ningún humano comprende. Ahora ambos han llegado al mismo lugar.'],
+    agendas:{aeldari:['Clandestine Infiltration',true],scars:['Clandestine Infiltration',false]},rewards:{aeldari:['Grim Veterans','honour'],scars:['Natural Leader','skill']},
+    record:{en:[
+      'At first the sightings looked like coincidence. A flicker on the auspex. Tracks that ended in open ground. Silhouettes in the ruins, gone before a patrol could close the distance.',
+      'Then the White Scars saw the pattern. The Aeldari were not wandering through Vardos. They were following something. A route. A memory. Perhaps a destination.',
+      'Hunters learn quickly when another predator enters their ground.',
+      vox('White Scars strike leader','“You are not our quarry.”'),
+      'A pause.',
+      vox('White Scars strike leader','“Do not become it.”'),
+      'No answer came. Only distant engines.',
+      'Both forces took the field to do the same thing: get in, take what they came for and get out. The White Scars tried to force contact and tear an answer out of the xenos advance. Every time the net closed, the Aeldari slipped through another gap.',
+      'Whatever intelligence the Khan’s riders had come to recover left the field with the enemy.',
+      'The White Scars came looking for answers. The Aeldari left with another piece of the path.',
+      'That night, far from the battlefield, a single return flickered across Imperial auspex.',
+      '## Duration: 1.8 seconds.',
+      'Then nothing.'
+    ],es:[
+      'Al principio, los avistamientos parecían casualidad. Un parpadeo en el auspex. Huellas que terminaban en campo abierto. Siluetas entre las ruinas que desaparecían antes de que una patrulla pudiera acercarse.',
+      'Entonces las Cicatrices Blancas vieron el patrón. Los aeldari no vagaban por Vardos. Seguían algo. Una ruta. Un recuerdo. Quizá un destino.',
+      'Los cazadores aprenden rápido cuando otro depredador entra en su terreno.',
+      vox('Líder de ataque de las Cicatrices Blancas','“No son nuestra presa.”'),
+      'Una pausa.',
+      vox('Líder de ataque de las Cicatrices Blancas','“No se conviertan en ella.”'),
+      'No hubo respuesta. Solo motores a lo lejos.',
+      'Ambas fuerzas salieron al campo a hacer lo mismo: entrar, tomar lo que vinieron a buscar y salir. Las Cicatrices Blancas intentaron forzar el contacto y arrancarle una respuesta al avance xenos. Cada vez que la red se cerraba, los aeldari se escurrían por otro hueco.',
+      'La información que los jinetes del Khan habían venido a recuperar se fue del campo con el enemigo.',
+      'Las Cicatrices Blancas vinieron a buscar respuestas. Los aeldari se fueron con otro tramo del camino.',
+      'Esa noche, lejos del campo de batalla, un único retorno parpadeó en el auspex imperial.',
+      '## Duración: 1.8 segundos.',
+      'Después, nada.'
+    ]}},
+  {phase:1,a:'astra',b:'orks',title:'The Korthax Line',score:[100,80],note:'Astra Militarum victory. Korthax held.',
+    hook:['The Waaagh! reaches the line that guards the industrial heart of Vardos. There is no authorisation to withdraw.','La Waaagh! alcanza la línea que protege el corazón industrial de Vardos. No existe autorización para retirarse.'],
+    agendas:{astra:['Planetfall',true,49],orks:['Repel the Foe',true,49]},rewards:{astra:['Grim Veterans','honour'],orks:[null,'skill']},
+    record:{en:[
+      'Korthax did not receive word that the war was coming. It heard it.',
+      'First the distant guns. Then the broken transmissions. Then soldiers began arriving from the west. Some without weapons. Some without officers. Many unsure whether the units behind them still existed.',
+      'Every one of them told the same story. It did not matter how many Orks were killed. There were always more.',
+      'From the Korthax Line, they could finally be seen: a green mass along the horizon, under columns of black smoke.',
+      'Behind the line lay the manufactorums, the fuel depots and the ammunition vaults. There was nowhere left worth retreating to.',
+      '+++ Vardos Planetary High Command +++',
+      vox('High Command','“All formations, hold your positions.”'),
+      'Static.',
+      vox('High Command','“There is no fallback line.”'),
+      'Out in the valley, the first war cries rolled across the ash. The artillery answered.',
+      vox('High Command','“Korthax is the line.”'),
+      'Trench gates were sealed. Servitors fed shells into waiting guns. Officers checked their watches. Commissars checked ammunition. Men looked west.',
+      'Then the roar came out of the smoke. It needed no translation.',
+      'The Orks broke the outer positions and took ground inside Imperial territory. For a time, the line bent.',
+      '## It did not break.',
+      'Kasrkin came in from reserve. Tempestus Scions struck behind the advance. Lost objectives were retaken one trench at a time, and the centre held. By the final hour, the Orks were still fighting. They were simply running out of places to stand.',
+      'Both armies completed their Agendas with 49 points each. Only one of them held Korthax when the guns stopped.',
+      'In the worst of the fighting, one more signal had joined the command net. Old encryption. Armoured Command. The log records only its first two words.',
+      vox('Armoured Command','“Korthax Command…”')
+    ],es:[
+      'A Korthax no le avisaron que la guerra se acercaba. La oyó llegar.',
+      'Primero los cañones lejanos. Luego las transmisiones entrecortadas. Después empezaron a llegar soldados desde el oeste. Algunos sin armas. Algunos sin oficiales. Muchos sin saber si las unidades que venían detrás todavía existían.',
+      'Todos contaban la misma historia. No importaba cuántos orkos murieran. Siempre había más.',
+      'Desde la línea de Korthax por fin podían verse: una masa verde a lo largo del horizonte, bajo columnas de humo negro.',
+      'Detrás de la línea estaban los manufactorums, los depósitos de combustible y las bóvedas de munición. No quedaba ningún lugar al que valiera la pena retirarse.',
+      '+++ Alto Mando Planetario de Vardos +++',
+      vox('Alto Mando','“Todas las formaciones, mantengan sus posiciones.”'),
+      'Estática.',
+      vox('Alto Mando','“No hay línea de repliegue.”'),
+      'En el valle, los primeros gritos de guerra rodaron sobre la ceniza. La artillería respondió.',
+      vox('Alto Mando','“Korthax es la línea.”'),
+      'Se sellaron las puertas de las trincheras. Los servidores cargaron proyectiles en los cañones. Los oficiales miraron sus relojes. Los comisarios revisaron la munición. Los hombres miraron al oeste.',
+      'Entonces el rugido salió del humo. No necesitaba traducción.',
+      'Los orkos rompieron las posiciones exteriores y tomaron terreno dentro del territorio imperial. Durante un tiempo, la línea se dobló.',
+      '## No se rompió.',
+      'Los Kasrkin entraron desde la reserva. Los Tempestus Scions golpearon por detrás del avance. Los objetivos perdidos se recuperaron trinchera por trinchera, y el centro resistió. En la última hora, los orkos seguían peleando. Simplemente se estaban quedando sin lugares donde pararse.',
+      'Ambos ejércitos cumplieron sus Agendas con 49 puntos cada uno. Solo uno de ellos conservaba Korthax cuando callaron los cañones.',
+      'En lo peor del combate, una señal más se había unido a la red de mando. Cifrado antiguo. Mando Blindado. El registro solo conserva sus dos primeras palabras.',
+      vox('Mando Blindado','“Mando de Korthax…”')
+    ]}}
 ];
 
 const phaseOneAgendas={aeldari:3,orks:3,scars:2,astra:1};
+
+// Campaign card reference: [name, type, English effect, Spanish effect]
+const cardReference=[
+  ['Fire and Fury','honour','One CHARACTER. Its ranged weapons gain Assault and Heavy. Monster and Vehicle characters get the card’s extra benefit.','Un CHARACTER. Sus armas a distancia ganan Assault y Heavy. Los personajes Monster y Vehicle reciben el beneficio adicional de la carta.'],
+  ['Kingslayer','honour','One CHARACTER. Its melee weapons gain Precision, and it re-rolls hit rolls against CHARACTER units.','Un CHARACTER. Sus armas cuerpo a cuerpo ganan Precision, y repite las tiradas para impactar contra unidades CHARACTER.'],
+  ['Grim Veterans','honour','One CHARACTER gains +1 OC while its unit is not Battle-shocked. On an Infantry model, its unit can also re-roll Leadership.','Un CHARACTER gana +1 OC mientras su unidad no esté en Battle-shock. Si es Infantry, su unidad también puede repetir las tiradas de Liderazgo.'],
+  ['Tactical Redeployment','skill','One CHARACTER. In the Redeploy Units step, redeploy up to three friendly units or place them in Strategic Reserves, outside the normal limit.','Un CHARACTER. En el paso de Redeploy Units, redespliega hasta tres unidades amigas o colócalas en Strategic Reserves sin contar para el límite normal.'],
+  ['Born Survivor','skill','One CHARACTER gains Feel No Pain 6+, or 5+ if it is Infantry or Mounted.','Un CHARACTER gana Feel No Pain 6+, o 5+ si es Infantry o Mounted.'],
+  ['High Strategy','skill','One CHARACTER. Start the battle with +1 CP, or +2 CP if it is your Warlord.','Un CHARACTER. Empiezas la batalla con +1 CP, o +2 CP si es tu Warlord.'],
+  ['Natural Leader','skill','One CHARACTER. Friendly units within 9" that are not Below Half-strength pass Battle-shock tests automatically. If it is your Warlord, they also gain +1 Leadership.','Un CHARACTER. Las unidades amigas a 9" o menos que no estén Below Half-strength pasan automáticamente los tests de Battle-shock. Si es tu Warlord, además ganan +1 de Liderazgo.']
+];
 
 /* =====================================================================
    RENDERING: no need to edit below this line.
@@ -421,14 +833,79 @@ function phaseArt(){return paintedArt('phase-1','The Mannheim Gap — campaign i
 function battleArt(b){return b.phase===1?paintedArt('battle-'+b.slot,b.title+' — campaign illustration'):''}
 function forceArt(k){return k==='scars'?paintedArt('battle-5','White Scars — detail of Crossing Paths','scars-crop'):paintedArt('force-'+k,factions[k].name+' — force illustration')}
 
-const narrativeReports=[{"status":"Recovered account","en":["The opening clash in the Mannheim Gap ended in an Ork victory, 100–90. Both forces suffered heavy losses, but neither warlord fell. Both armies fulfilled their agendas.","The Orks earned Fire and Fury, while the White Scars gained Tactical Redeployment. Neither commander had been eliminated; the hunt was far from over."],"es":["El primer enfrentamiento en la brecha de Mannheim terminó con una victoria orka por 100–90. Ambas fuerzas sufrieron graves pérdidas, pero ninguno de los señores de la guerra cayó. Ambos ejércitos cumplieron sus agendas.","Los orkos obtuvieron Fuego y Furia, mientras que las Cicatrices Blancas adquirieron Redespliegue Táctico. Ninguno de los comandantes había sido eliminado; la cacería distaba de haber terminado."]},{"status":"Recovered account","en":["The Aeldari defeated the Orks, 90–41. Despite the decisive difference in victory points, both forces achieved their campaign agendas.","The Aeldari completed Clandestine Infiltration, while the Orks completed Dig In. The victory marked the beginning of the Aeldari's undefeated run through Phase I."],"es":["Los aeldari derrotaron a los orkos por 90–41. Pese a la diferencia decisiva en puntos de victoria, ambas fuerzas cumplieron sus agendas de campaña.","Los aeldari completaron Infiltración Clandestina, mientras que los orkos cumplieron Atrincherarse. La victoria marcó el inicio de la trayectoria invicta aeldari durante la Fase I."]},{"status":"Result summary","en":["The White Scars defeated the 143rd Vardos Defence Army, 100–50. The engagement between two Imperial forces ended with the Hunters of Vardos securing their sole victory in Phase I.","The detailed narrative and individual agendas of this encounter have not been recovered."],"es":["Las Cicatrices Blancas derrotaron al 143.º Ejército de Defensa de Vardos por 100–50. El enfrentamiento entre dos fuerzas imperiales concluyó con los Cazadores de Vardos asegurando su única victoria en la Fase I.","No se ha recuperado el relato detallado ni las agendas individuales de este encuentro."]},{"status":"Result summary","en":["The Aeldari defeated the Astra Militarum, 100–60, securing their second recorded victory of the phase. The 143rd Vardos Defence Army suffered its second defeat.","The wider campaign concerned control of the Mannheim Gap and the Aeldari search for the Veiled Gate. The precise course of this engagement and its individual agendas remain undocumented in the recovered material."],"es":["Los aeldari derrotaron al Astra Militarum por 100–60, asegurando su segunda victoria registrada de la fase. El 143.º Ejército de Defensa de Vardos sufrió su segunda derrota.","La campaña giraba en torno al control de la brecha de Mannheim y la búsqueda aeldari de la Puerta Velada. El desarrollo preciso de este encuentro y sus agendas individuales no constan en el material recuperado."]},{"status":"Recovered account","en":["In the original mission briefing, the White Scars followed a trail of Aeldari sightings. The xenos appeared to be following a route, a memory, perhaps a destination beneath Vardos. Their movement was not a series of chance encounters.","The Aeldari won 92–72, completed Clandestine Infiltration and earned Grim Veterans. A recovered after-action record also attributes Natural Leader to the White Scars; that attribution awaits reconciliation with the campaign-wide honours ledger."],"es":["En el briefing original, las Cicatrices Blancas seguían un rastro de avistamientos aeldari. Los xenos parecían seguir una ruta, un recuerdo, quizás un destino bajo Vardos. Sus movimientos no eran una sucesión de encuentros fortuitos.","Los aeldari vencieron por 92–72, completaron Infiltración Clandestina y obtuvieron Veteranos Implacables. Un registro posterior al combate también atribuye Líder Nato a las Cicatrices Blancas; esa atribución queda pendiente de contraste con el registro general de honores."]},{"status":"Recovered account","quote":"The Green Tide reached the wall. The wall held.","quoteEs":"La Marea Verde llegó al muro. El muro resistió.","en":["The original briefing left no room for retreat: Korthax was the line. An ancient Armoured Command transmission ended with the order to open the hangar, foreshadowing Old Vengeance.","The Astra Militarum defeated the Orks, 100–80. Both armies achieved their agendas. Imperial reserves retook objectives, and Korthax held. Although the wider Mannheim Gap passed into Aeldari control, the 143rd had preserved its defensive line."],"es":["El briefing original no dejaba margen para la retirada: Korthax era la línea. Una antigua transmisión del Mando Blindado concluía con la orden de abrir el hangar, presagiando la llegada de Old Vengeance.","El Astra Militarum derrotó a los orkos por 100–80. Ambos ejércitos cumplieron sus agendas. Las reservas imperiales recuperaron objetivos y Korthax resistió. Aunque la brecha de Mannheim pasó a control aeldari, el 143.º había preservado su línea defensiva."]}];
 const spanish={"Skip to the operations ledger":"Saltar al registro de operaciones","Sections":"Secciones","Language":"Idioma","Operations":"Operaciones","Standings":"Clasificación","Forces":"Fuerzas","Honours":"Honores","Protocol":"Protocolo","Gallery":"Galería","Campaign archive / Warhammer 40,000 /":"Archivo de campaña / Warhammer 40,000 /","11th edition":"11.ª edición","THE WAR FOR VARDOS":"LA GUERRA POR VARDOS","Four armies. Three phases. One war for Vardos. Consult the operational ledger for engagements, faction deployments and battlefield distinctions.":"Cuatro ejércitos. Tres fases. Una guerra por Vardos. Consulta las operaciones, los despliegues de las facciones y las distinciones de batalla.","FACTIONS":"FACCIONES","CAMPAIGN PHASES":"FASES DE CAMPAÑA","RECORDED BATTLES":"BATALLAS REGISTRADAS","ARMY POOL · PTS":"POOL DEL EJÉRCITO · PTS","Enter the campaign archive":"Entrar al archivo de campaña","MANNHEIM GAP":"BRECHA DE MANNHEIM","AELDARI HELD":"CONTROL AELDARI","KORTHAX LINE":"LÍNEA DE KORTHAX","IMPERIAL HELD":"CONTROL IMPERIAL","01 / Operations ledger":"01 / Registro de operaciones","Campaign phases":"Fases de campaña","Select a phase to inspect its engagements.":"Selecciona una fase para consultar sus enfrentamientos.","Field reports":"Informes de campo","Battle dossiers":"Expedientes de batalla","Select a battle to inspect its report and illustration.":"Selecciona una batalla para consultar su crónica e ilustración.","Filter engagements":"Filtrar enfrentamientos","02 / Strategic assessment":"02 / Evaluación estratégica","Phase I complete · campaign totals":"Fase I completada · totales de campaña","FACTION":"FACCIÓN","PLAYED":"JUGADAS","WINS":"VICTORIAS","LOSSES":"DERROTAS","DRAWS":"EMPATES","VP":"PV","Δ VP":"Δ PV","PH I AGENDAS":"AGENDAS F I","Ranked by wins, then win rate. Tied factions share a rank, marked with =. Agendas are the recorded Phase I totals, separate from VP. Theatre control is decided by campaign Battle Honours, not VP alone.":"Ordenado por victorias y luego por porcentaje de victorias. Las facciones empatadas comparten posición, marcada con =. Las agendas son los totales registrados de la Fase I, independientes de los PV. El control del teatro se decide por los honores de campaña, no únicamente por los PV.","03 / Order of battle":"03 / Orden de batalla","Belligerents":"Fuerzas en conflicto","Phase I · recovered roster records":"Fase I · listas recuperadas","04 / Roll of distinction":"04 / Registro de distinciones","Battle honours & skills":"Honores y habilidades de batalla","Recorded distinctions":"Distinciones registradas","05 / Campaign protocol":"05 / Protocolo de campaña","Rules of engagement":"Reglas de enfrentamiento","Fixed 2,500-point army pool. Rebuild within the main force and reserves.":"Pool fijo de 2,500 puntos. Reorganiza el ejército dentro de la fuerza principal y sus reservas.","6 per phase":"6 por fase","Round robin: each faction faces every other faction once, for six engagements per phase.":"Todos contra todos: cada facción se enfrenta una vez a cada una de las demás, para un total de seis batallas por fase.","9 per faction":"9 por facción","Three games per faction in each phase: nine per faction and eighteen engagements across the campaign.":"Tres partidas por facción en cada fase: nueve por facción y dieciocho enfrentamientos en toda la campaña.","Phase I results are complete. Full individual agenda reports, original narrative briefings and some army roster details remain unavailable in this archive. Later phases remain open.":"Los resultados de la Fase I están completos. Faltan algunos informes íntegros de agendas, briefings originales y detalles de las listas. Las fases posteriores permanecen abiertas.","06 / Pictorial archive":"06 / Archivo pictórico","War chronicle":"Crónica de guerra","Cinematic campaign illustrations":"Ilustraciones cinematográficas de campaña","DOMINATUS / ARCHIVE DOSSIER":"DOMINATUS / EXPEDIENTE DE ARCHIVO","Close dossier":"Cerrar expediente","DOMINATUS // VARDOS CAMPAIGN ARCHIVE · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP":"DOMINATUS // ARCHIVO DE LA CAMPAÑA DE VARDOS · PROYECTO DE FANS NO OFICIAL · SIN AFILIACIÓN CON GAMES WORKSHOP","The Mannheim Gap":"La brecha de Mannheim","Theatre unconfirmed":"Teatro por confirmar","First round robin. All six engagements recorded.":"Primera ronda de todos contra todos. Los seis enfrentamientos están registrados.","Second round robin. Theatre, missions and results await confirmation.":"Segunda ronda de todos contra todos. Teatro, misiones y resultados por confirmar.","Final round robin. Theatre, missions and battle reports await confirmation.":"Última ronda de todos contra todos. Teatro, misiones e informes por confirmar.","+++ Final theatre assessment / Phase I complete +++":"+++ Evaluación final del teatro / Fase I completada +++","The Mannheim Gap falls under Aeldari control":"La brecha de Mannheim cae bajo control aeldari","The Ork invasion opened the fighting. The White Scars pursued the Warboss, while the Aeldari sought the Veiled Gate. After six engagements, the Aeldari secured the Mannheim Gap through their campaign Battle Honours. Imperial forces held Korthax in the final battle.":"La invasión orka dio inicio a la lucha. Las Cicatrices Blancas persiguieron al Warboss, mientras los aeldari buscaban la Puerta Velada. Tras seis enfrentamientos, los aeldari aseguraron la brecha de Mannheim gracias a sus honores de campaña. Las fuerzas imperiales mantuvieron Korthax en la última batalla.","Theatre control":"Control del teatro","3 victories · 3 agendas achieved":"3 victorias · 3 agendas cumplidas","Imperial defensive line":"Línea defensiva imperial","Korthax held":"Korthax resistió","143rd Vardos Defence Army · 100–80":"143.º Ejército de Defensa de Vardos · 100–80","SEALED ARCHIVE":"ARCHIVO SELLADO","Awaiting confirmed theatre and operations.":"A la espera de la confirmación del teatro y las operaciones.","All":"Todas","Recorded":"Registrada","Awaiting report":"Informe pendiente","Awaiting report.":"Informe pendiente.","Mission title unconfirmed":"Título de misión por confirmar","The Hunt Begins":"Comienza la cacería","Ghosts in the Ash":"Fantasmas entre las cenizas","Conflicting Orders":"Órdenes contradictorias","Xenos Incursion":"Incursión xenos","Crossing Paths":"Caminos que se cruzan","The Korthax Line":"La línea de Korthax","Orks victory. Both armies achieved their agendas.":"Victoria orka. Ambos ejércitos cumplieron sus agendas.","Aeldari victory.":"Victoria aeldari.","White Scars victory.":"Victoria de las Cicatrices Blancas.","Astra Militarum victory. Korthax held.":"Victoria del Astra Militarum. Korthax resistió.","White Scars: Reconnaissance / Vanguard Recon. Agenda: 35+ VP or scan three enemy units and three objectives. Aeldari: Take and Hold / Clandestine Infiltration. Agenda: 35+ VP or exfiltrate one Battleline unit or two non-Battleline units.":"Cicatrices Blancas: Reconocimiento / Reconocimiento de vanguardia. Agenda: 35+ PV o escanear tres unidades enemigas y tres objetivos. Aeldari: Tomar y mantener / Infiltración clandestina. Agenda: 35+ PV o exfiltrar una unidad de línea de batalla o dos unidades que no sean de línea de batalla.","Mission & agenda briefing":"Briefing de misión y agenda","Open battle dossier":"Abrir expediente de batalla","Mission & agenda":"Misión y agenda","Original individual briefing not yet archived.":"El briefing original individual todavía no está archivado.","Concept illustration, not a verified depiction of specific units or terrain.":"Ilustración conceptual; no representa necesariamente las unidades o el terreno exactos.","Concept illustration of Phase I.":"Ilustración conceptual de la Fase I.","Concept illustration of Vardos under siege":"Ilustración conceptual de Vardos bajo asedio","Result unrecorded":"Resultado sin registrar","Draw":"Empate","Draw.":"Empate.","WIN":"VICTORIA","DRAW":"EMPATE","LOSS":"DERROTA","Orks":"Orkos","White Scars":"Cicatrices Blancas","143rd Vardos Defence Army":"143.º Ejército de Defensa de Vardos","Hunters of Vardos":"Cazadores de Vardos","THE WAR":"LA GUERRA","Not recorded":"Sin registrar","Detachments":"Destacamentos","Deployment":"Despliegue","Reserve":"Reserva","Phase II":"Fase II","Designation Force + Steel Hammer":"Fuerza de designación (Designation Force) + Martillo de Acero (Steel Hammer)","Spearpoint + Librarius → Assault Brethren":"Punta de lanza (Spearpoint) + Librarius → Hermanos de asalto (Assault Brethren)","Path of the Outcast + Spirit Conclave → Armoured Warhost + Spirit Conclave":"Senda del Proscrito + Cónclave Espiritual → Hueste Blindada + Cónclave Espiritual","2,000-point main force. 10 Cadian Shock Troops, 20 Death Korps of Krieg, Cadian Recon, 2 Kasrkin units, Leman Russ Battle Tank and Leman Russ Exterminator (recorded core, not a complete roster).":"Fuerza principal de 2,000 puntos. 10 tropas de choque cadianas, 20 Death Korps de Krieg, reconocimiento cadiano, 2 unidades de Kasrkin, Leman Russ Battle Tank y Leman Russ Exterminator (núcleo registrado, no lista completa).","500-point reserve: Commissar Helena Veyr (reserve Warlord), 20 Death Korps of Krieg, 6 Bullgryns, Leman Russ Vanquisher.":"Reserva de 500 puntos: comisaria Helena Veyr (señora de la guerra de la reserva), 20 Death Korps de Krieg, 6 Bullgryns y Leman Russ Vanquisher.","Old Vengeance, a Baneblade, planned for Phase II.":"Old Vengeance, un Baneblade, previsto para la Fase II.","1,995-point force recorded.":"Fuerza registrada de 1,995 puntos.","Further roster details not recorded.":"No se han registrado más detalles de la lista.","Recorded roster update (13 Oct): Take and Hold; Autarch with Fire Dragons, 2 Farseer Skyrunners, 2 Spiritseers, 2 Wraithblades units, 2 Wraithguard units, Falcon, 2 Wraithknights and Wraithlord.":"Actualización de lista registrada (13 oct.): Tomar y mantener; Autarca con Dragones Llameantes, 2 Farseer Skyrunners, 2 Spiritseers, 2 unidades de Wraithblades, 2 unidades de Wraithguard, Falcon, 2 Wraithknights y Wraithlord.","Battle honours":"Honores de batalla","Battle skills":"Habilidades de batalla","Born Survivor":"Superviviente Nato","High Strategy":"Alta Estrategia","Fire and Fury":"Fuego y Furia","Natural Leader":"Líder Nato","Kingslayer":"Matarreyes","Grim Veterans":"Veteranos Implacables","Tactical Redeployment":"Redespliegue Táctico","Recovered account":"Relato recuperado","Result summary":"Resumen del resultado","After-action chronicle":"Crónica posterior a la batalla","Archive note: this is an editorial summary of recovered campaign records, not the complete original narrative report.":"Nota de archivo: este es un resumen editorial de los registros recuperados, no el informe narrativo original íntegro.","Recovered line from the original report":"Frase recuperada del informe original","The opening clash in the Mannheim Gap ended in an Ork victory, 100–90. Both forces suffered heavy losses, but neither warlord fell. Both armies fulfilled their agendas.":"El primer enfrentamiento en la brecha de Mannheim terminó con una victoria orka por 100–90. Ambas fuerzas sufrieron graves pérdidas, pero ninguno de los señores de la guerra cayó. Ambos ejércitos cumplieron sus agendas.","The Orks earned Fire and Fury, while the White Scars gained Tactical Redeployment. Neither commander had been eliminated; the hunt was far from over.":"Los orkos obtuvieron Fuego y Furia, mientras que las Cicatrices Blancas adquirieron Redespliegue Táctico. Ninguno de los comandantes había sido eliminado; la cacería distaba de haber terminado.","The Aeldari defeated the Orks, 90–41. Despite the decisive difference in victory points, both forces achieved their campaign agendas.":"Los aeldari derrotaron a los orkos por 90–41. Pese a la diferencia decisiva en puntos de victoria, ambas fuerzas cumplieron sus agendas de campaña.","The Aeldari completed Clandestine Infiltration, while the Orks completed Dig In. The victory marked the beginning of the Aeldari's undefeated run through Phase I.":"Los aeldari completaron Infiltración Clandestina, mientras que los orkos cumplieron Atrincherarse. La victoria marcó el inicio de la trayectoria invicta aeldari durante la Fase I.","The White Scars defeated the 143rd Vardos Defence Army, 100–50. The engagement between two Imperial forces ended with the Hunters of Vardos securing their sole victory in Phase I.":"Las Cicatrices Blancas derrotaron al 143.º Ejército de Defensa de Vardos por 100–50. El enfrentamiento entre dos fuerzas imperiales concluyó con los Cazadores de Vardos asegurando su única victoria en la Fase I.","The detailed narrative and individual agendas of this encounter have not been recovered.":"No se ha recuperado el relato detallado ni las agendas individuales de este encuentro.","The Aeldari defeated the Astra Militarum, 100–60, securing their second recorded victory of the phase. The 143rd Vardos Defence Army suffered its second defeat.":"Los aeldari derrotaron al Astra Militarum por 100–60, asegurando su segunda victoria registrada de la fase. El 143.º Ejército de Defensa de Vardos sufrió su segunda derrota.","The wider campaign concerned control of the Mannheim Gap and the Aeldari search for the Veiled Gate. The precise course of this engagement and its individual agendas remain undocumented in the recovered material.":"La campaña giraba en torno al control de la brecha de Mannheim y la búsqueda aeldari de la Puerta Velada. El desarrollo preciso de este encuentro y sus agendas individuales no constan en el material recuperado.","In the original mission briefing, the White Scars followed a trail of Aeldari sightings. The xenos appeared to be following a route, a memory, perhaps a destination beneath Vardos. Their movement was not a series of chance encounters.":"En el briefing original, las Cicatrices Blancas seguían un rastro de avistamientos aeldari. Los xenos parecían seguir una ruta, un recuerdo, quizás un destino bajo Vardos. Sus movimientos no eran una sucesión de encuentros fortuitos.","The Aeldari won 92–72, completed Clandestine Infiltration and earned Grim Veterans. A recovered after-action record also attributes Natural Leader to the White Scars; that attribution awaits reconciliation with the campaign-wide honours ledger.":"Los aeldari vencieron por 92–72, completaron Infiltración Clandestina y obtuvieron Veteranos Implacables. Un registro posterior al combate también atribuye Líder Nato a las Cicatrices Blancas; esa atribución queda pendiente de contraste con el registro general de honores.","The original briefing left no room for retreat: Korthax was the line. An ancient Armoured Command transmission ended with the order to open the hangar, foreshadowing Old Vengeance.":"El briefing original no dejaba margen para la retirada: Korthax era la línea. Una antigua transmisión del Mando Blindado concluía con la orden de abrir el hangar, presagiando la llegada de Old Vengeance.","The Astra Militarum defeated the Orks, 100–80. Both armies achieved their agendas. Imperial reserves retook objectives, and Korthax held. Although the wider Mannheim Gap passed into Aeldari control, the 143rd had preserved its defensive line.":"El Astra Militarum derrotó a los orkos por 100–80. Ambos ejércitos cumplieron sus agendas. Las reservas imperiales recuperaron objetivos y Korthax resistió. Aunque la brecha de Mannheim pasó a control aeldari, el 143.º había preservado su línea defensiva.","The Green Tide reached the wall. The wall held.":"La Marea Verde llegó al muro. El muro resistió."};
-function reportHTML(b){const r=b.phase===1?narrativeReports[b.slot-1]:null;if(!r)return '';return '<section class="report-text"><div class="report-meta">'+esc(r.status)+'</div><h3>After-action chronicle</h3>'+(r.quote?'<div class="small">Recovered line from the original report</div><blockquote>'+esc(r.quote)+'</blockquote>':'')+r.en.map(x=>'<p>'+esc(x)+'</p>').join('')+'<p class="small">Archive note: this is an editorial summary of recovered campaign records, not the complete original narrative report.</p></section>'}
+/* Spanish for the narrative and the new interface text. Narrative pairs are read from the data block above. */
+Object.assign(spanish,{
+"Briefing":"Informe","01 / Theatre briefing":"01 / Informe del teatro","Departmento Munitorum strategic assessment":"Evaluación estratégica del Departmento Munitorum",
+"+++ Transmission I / The war begins +++":"+++ Transmisión I / Comienza la guerra +++",
+"For nine thousand years, the manufactorums of Vardos Prime have fed the armies of the Imperium.":"Durante nueve mil años, los manufactorums de Vardos Prime han alimentado a los ejércitos del Imperium.",
+"Shells. Promethium. Engines. Tanks.":"Proyectiles. Promethium. Motores. Tanques.",
+"Vardos is not sacred. No Primarch was born beneath its skies. No prophecy speaks its name, and no relic draws pilgrims across the void to kneel there.":"Vardos no es un mundo sagrado. Ningún Primarca nació bajo sus cielos. Ninguna profecía pronuncia su nombre, y ninguna reliquia atrae peregrinos a través del vacío para arrodillarse allí.",
+"Its people are born under the smokestacks, work under the thunder of the presses and die knowing their labour armed wars on worlds whose names they will never learn.":"Su gente nace bajo las chimeneas, trabaja bajo el estruendo de las prensas y muere sabiendo que su trabajo armó guerras en mundos cuyos nombres nunca conocerá.",
+"Vardos matters for a simpler reason. The Imperium needs it.":"Vardos importa por una razón mucho más sencilla. El Imperium lo necesita.",
+"The war began with silence. One by one, the astropathic relays beyond the outer moons stopped answering. Hours later, the first greenskin hulks translated into the system. Then hundreds more.":"La guerra empezó con silencio. Uno a uno, los relés astropáticos más allá de las lunas exteriores dejaron de responder. Horas después, los primeros pecios pielesverdes emergieron en el sistema. Luego cientos más.",
+"No surrender was demanded. No terms were offered. Imperial vox stations recovered a single transmission, crude and distorted, repeated on every frequency.":"No exigieron rendición. No ofrecieron condiciones. Las estaciones vox imperiales captaron una sola transmisión, tosca y distorsionada, repetida en todas las frecuencias.",
+"Ork fleet / all frequencies":"Flota orka / todas las frecuencias","The Waaagh! has reached Vardos.":"La Waaagh! ha llegado a Vardos.",
+"Departmento Munitorum decree":"Decreto del Departmento Munitorum","World":"Mundo","Class":"Clase","Industrial / Militarum supply world":"Mundo industrial / de suministro del Militarum","Status":"Estado","Active war zone":"Zona de guerra activa","Designation":"Designación","Imperative":"Imperativo",
+"Industrial capacity is to be preserved.":"La capacidad industrial debe preservarse.","Enemy occupation is unacceptable.":"La ocupación enemiga es inaceptable.","Evacuation is not authorised.":"No se autoriza la evacuación.","Planetary abandonment is not authorised.":"No se autoriza el abandono planetario.","The Tithe must continue.":"El Diezmo debe continuar.",
+"02 / Operations ledger":"02 / Registro de operaciones","03 / Strategic assessment":"03 / Evaluación estratégica","04 / Order of battle":"04 / Orden de batalla","05 / Roll of distinction":"05 / Registro de distinciones","06 / Campaign protocol":"06 / Protocolo de campaña","07 / Pictorial archive":"07 / Archivo pictórico",
+"Latest dispatch":"Último despacho","The wall held. Now the guns answer.":"El muro resistió. Ahora responden los cañones.","PTS PER BATTLE":"PTS POR BATALLA",
+"The Green Tide":"La Marea Verde","Designation pending":"Designación pendiente",
+"Second round robin. New 2,000-point forces. Missions and results await confirmation.":"Segunda ronda de todos contra todos. Nuevas fuerzas de 2,000 puntos. Misiones y resultados por confirmar.",
+"Theatre conditions":"Condiciones del teatro","Read the full dispatch":"Leer el despacho completo","Read the after-action record":"Leer el registro de batalla","After-action record":"Registro de batalla",
+"Agendas & rewards":"Agendas y recompensas","Faction":"Facción","Reward":"Recompensa","Achieved":"Cumplida","Failed":"Fallida","Battle honour":"Honor de batalla","Battle skill":"Habilidad de batalla","None yet":"Ninguna todavía",
+"MOBILISATION UNDER WAY":"MOVILIZACIÓN EN CURSO","Forces are being registered. Theatre to be confirmed.":"Las fuerzas se están registrando. Teatro por confirmar.",
+"Command":"Mando","Imperial file":"Expediente imperial","Disposition":"Disposición",
+"Phase I rosters · Phase II forces pending registration":"Listas de la Fase I · fuerzas de la Fase II pendientes de registro",
+"Card reference":"Referencia de cartas","One upgrade per unit. Up to three campaign upgrades per battle, revealed when battle formations are declared.":"Una mejora por unidad. Hasta tres mejoras de campaña por batalla, reveladas al declarar las formaciones de batalla.",
+"Phase I: a fixed pool of 2,000 points plus a 500-point strategic reserve, locked once the war began.":"Fase I: un pool fijo de 2,000 puntos más una reserva estratégica de 500, cerrado al comenzar la guerra.",
+"New 2,000":"Nuevos 2,000","Phase II: every faction registers a new 2,000-point force. Everything earned in Phase I carries over.":"Fase II: cada facción registra una nueva fuerza de 2,000 puntos. Todo lo ganado en la Fase I se conserva.",
+"An accepted Agenda replaces the primary mission. Secondaries are played as normal. Lists are locked before the mission and Agendas are revealed: no counter-picking.":"Una Agenda aceptada reemplaza la misión primaria. Los secundarios se juegan normalmente. Las listas se fijan antes de revelar la misión y las Agendas: no se permite el counter-picking.",
+"Win / lose":"Ganar / perder","The winner draws a Battle Honour and the loser a Battle Skill; on a draw, both draw a skill. An achieved Agenda lets you draw two and keep one, and counts toward Ascendancy.":"El ganador roba un Honor de batalla y el perdedor una Habilidad de batalla; en caso de empate, ambos roban una habilidad. Cumplir la Agenda permite robar dos y quedarse con una, y suma para la Ascendancy.",
+"Every battle is canon. No result will be changed because another would have made a better story.":"Cada batalla es canon. Ningún resultado se cambiará porque otro habría hecho una historia mejor.",
+"The dice write history.":"Los dados escriben la historia.",
+"DOMINATUS // VARDOS CAMPAIGN ARCHIVE · THE DICE WRITE HISTORY · UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH GAMES WORKSHOP":"DOMINATUS // ARCHIVO DE LA CAMPAÑA DE VARDOS · LOS DADOS ESCRIBEN LA HISTORIA · PROYECTO DE FANS NO OFICIAL · SIN AFILIACIÓN CON GAMES WORKSHOP",
+"Read the after-action record →":"Leer el registro de batalla →"
+});
+(function registerNarrative(){
+  const pair=(en,es)=>{if(en&&es&&en!==es)spanish[String(en).trim()]=es};
+  const lines=o=>{if(!o)return;o.en.forEach((e,i)=>{const t=o.es[i];if(typeof e==='object'){pair(e.vox,t.vox);pair(e.text,t.text)}else pair(e.replace(/^## /,''),t.replace(/^## /,''))})};
+  for(const p of phases){
+    lines(p.opening);
+    if(p.conditionsIntro)pair(p.conditionsIntro[0],p.conditionsIntro[1]);
+    (p.conditions||[]).forEach(c=>{pair(c.en[0],c.es[0]);pair(c.en[1],c.es[1])});
+    if(p.closure){pair(p.closure.title[0],p.closure.title[1]);lines(p.closure.text);p.closure.outcomes.forEach(o=>{pair(o.value[0],o.value[1]);pair(o.note[0],o.note[1])})}
+  }
+  for(const r of recorded){if(r.hook)pair(r.hook[0],r.hook[1]);lines(r.record)}
+  for(const f of Object.values(factions)){for(const k of ['command','aim','designation','pending'])if(f[k])pair(f[k][0],f[k][1])}
+  for(const c of cardReference)pair(c[2],c[3]);
+})();
+function rich(lines){return lines.map(l=>{
+  if(typeof l==='object')return '<div class="vox"><span class="speaker">'+esc(l.vox)+'</span><p>'+esc(l.text)+'</p></div>';
+  if(l.startsWith('+++'))return '<p class="kicker">'+esc(l)+'</p>';
+  if(l.startsWith('## '))return '<p class="beat">'+esc(l.slice(3))+'</p>';
+  return '<p>'+esc(l)+'</p>'}).join('')}
+function reportHTML(b){return b.record?'<section class="report-text dispatch"><div class="report-meta">After-action record</div>'+rich(b.record.en)+'</section>':''}
+function resultHTML(b){
+  const rows=[b.a,b.b].map(k=>{const ag=(b.agendas||{})[k],rw=(b.rewards||{})[k];
+    return '<div><span style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span><span>'+
+      (ag?(ag[0]?'<span>'+esc(ag[0])+'</span> ':'')+'<b class="'+(ag[1]?'ok':'fail')+'">'+(ag[1]?'Achieved':'Failed')+'</b>'+(ag[2]?' <small>'+ag[2]+' VP</small>':''):'<span>Not recorded</span>')+
+      '</span><span>'+(rw?'<span>'+esc(rw[0]||'Not recorded')+'</span> <small>'+(rw[1]==='honour'?'Battle honour':'Battle skill')+'</small>':'<span>Not recorded</span>')+'</span></div>'}).join('');
+  return '<div class="result"><div class="rh"><span>Faction</span><span>Agenda</span><span>Reward</span></div>'+rows+'</div>'}
+function openingHTML(p){
+  if(!p.opening)return '';
+  const lines=p.opening.en;
+  if(recordedIn(p.id)===perPhase)return '<div class="phase-opening dispatch">'+rich(lines.slice(0,4))+'<details class="dispatch-more"><summary>Read the full dispatch</summary>'+rich(lines.slice(4))+'</details></div>';
+  return '<div class="phase-opening dispatch">'+rich(lines)+'</div>'}
+function conditionsHTML(p){
+  if(!p.conditions)return '';
+  return '<div class="conditions-block"><div class="kicker">Theatre conditions</div><p class="small">'+esc(p.conditionsIntro[0])+'</p><div class="conditions">'+
+    p.conditions.map(c=>'<div class="condition"><strong>'+esc(c.en[0])+'</strong><p>'+esc(c.en[1])+'</p></div>').join('')+'</div></div>'}
 function factionLabel(k){return '<span style="color:'+factions[k].color+'">'+esc(factions[k].name)+'</span>'}
 
 function closureHTML(c){
-  return '<div class="closure"><div class="kicker">'+esc(c.heading)+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.text)+'</p>'+
-    (c.outcomes?'<div class="outcome">'+c.outcomes.map(o=>'<div><span class="kicker">'+esc(o.label)+'</span><strong>'+esc(o.value)+'</strong><small>'+esc(o.note)+'</small></div>').join('')+'</div>':'')+'</div>';
+  return '<div class="closure"><div class="kicker">'+esc(c.heading)+'</div><h3>'+esc(c.title[0])+'</h3><div class="dispatch">'+rich(c.text.en)+'</div>'+
+    '<div class="outcome">'+c.outcomes.map(o=>'<div><span class="kicker" style="color:'+factions[o.faction].color+'">'+esc(factions[o.faction].name)+'</span><strong>'+esc(o.value[0])+'</strong><small>'+esc(o.note[0])+'</small></div>').join('')+'</div></div>';
 }
 
 function battleHTML(b,p){
@@ -445,23 +922,25 @@ function battleHTML(b,p){
     '<h3>'+esc(b.title||'Mission title unconfirmed')+'</h3>'+
     '<div class="versus">'+side(b.a,0)+'<span class="vs">VS</span>'+side(b.b,1)+'</div>'+
     '<div class="note">'+esc(b.note||(w==='draw'?'Draw.':factions[w].name+' victory.'))+'</div>'+
-    (b.brief?'<details><summary>Mission &amp; agenda briefing</summary><p>'+esc(b.brief)+'</p></details>':'')+(b.phase===1?'<p class="report-hint">After-action chronicle</p>':'')+'<button class="dossier-link" data-dossier="'+b.phase+'-'+b.slot+'">Open battle dossier <span>→</span></button></div></article>';
+    (b.hook?'<p class="hook">'+esc(b.hook[0])+'</p>':'')+'<button class="dossier-link" data-dossier="'+b.phase+'-'+b.slot+'">'+(b.record?'Read the after-action record':'Open battle dossier')+' <span>→</span></button></div></article>';
 }
 
 function render(){
   const p=phases.find(x=>x.id===phase);
   $('phases').innerHTML=phases.map(x=>{
     const n=recordedIn(x.id),complete=n===perPhase;
-    return '<button class="phase'+(phase===x.id?' active':'')+(n?'':' sealed')+'" data-phase="'+x.id+'" aria-pressed="'+(phase===x.id)+'">'+
+    return '<button class="phase'+(phase===x.id?' active':'')+(n||x.opening?'':' sealed')+'" data-phase="'+x.id+'" aria-pressed="'+(phase===x.id)+'">'+
       '<span class="roman">'+x.roman+'</span><span class="phase-name">'+esc(x.name)+'</span>'+
       '<span class="small">'+(complete?'Complete · '+n+'/'+perPhase:n+'/'+perPhase+' recorded')+'</span></button>';
   }).join('');
-  $('phase-label').textContent='Phase '+p.roman+' / Engagements';
+  $('phase-label').textContent='Phase '+p.roman+' / '+p.location;
   $('phase-title').textContent=p.name;
   $('phase-desc').textContent=p.desc;
+  $('phase-opening').innerHTML=openingHTML(p);
+  $('phase-conditions').innerHTML=conditionsHTML(p);
   $('phase-count').textContent=recordedIn(p.id)+' / '+perPhase+' recorded';
   $('phase-closure').innerHTML=p.closure?closureHTML(p.closure):'';
-  $('phase-illustration').innerHTML=p.id===1?phaseArt():'<div class="sealed-visual"><span>⌖</span><div class="kicker">SEALED ARCHIVE</div><h3>Phase '+p.roman+'</h3><p>Awaiting confirmed theatre and operations.</p></div>';
+  $('phase-illustration').innerHTML=p.id===1?phaseArt():(p.opening?'<div class="sealed-visual"><span>⌖</span><div class="kicker">MOBILISATION UNDER WAY</div><h3>Phase '+p.roman+'</h3><p>Forces are being registered. Theatre to be confirmed.</p></div>':'<div class="sealed-visual"><span>⌖</span><div class="kicker">SEALED ARCHIVE</div><h3>Phase '+p.roman+'</h3><p>Awaiting confirmed theatre and operations.</p></div>');
   $('filters').innerHTML=[['all','All'],['recorded','Recorded'],['pending','Awaiting report'],...Object.entries(factions).map(([k,v])=>[k,v.name])]
     .map(([k,v])=>'<button class="filter'+(filter===k?' active':'')+'" data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+esc(v)+'</button>').join('');
   const list=battles.filter(b=>b.phase===phase&&(filter==='all'||(filter==='recorded'&&done(b))||(filter==='pending'&&!done(b))||b.a===filter||b.b===filter));
@@ -469,7 +948,7 @@ function render(){
   $('battles').innerHTML=list.map(b=>battleHTML(b,p)).join('')||'<div class="empty">'+emptyMsg+'</div>';
 }
 
-$('phases').onclick=e=>{const b=e.target.closest('[data-phase]');if(b){phase=+b.dataset.phase;filter='all';render();$('phases').querySelector('.active').focus()}};
+$('phases').onclick=e=>{const b=e.target.closest('[data-phase]');if(b){phase=+b.dataset.phase;filter='all';render();try{history.replaceState(null,'','#phase-'+phase)}catch(err){}$('phases').querySelector('.active').focus()}};
 $('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;render();$('filters').querySelector('.active').focus()}};
 
 // Standings
@@ -492,15 +971,18 @@ $('stats').innerHTML=stats.map((s,i)=>{
 
 // Forces
 $('armies').innerHTML=Object.entries(factions).map(([k,f])=>'<article class="army illustrated-force" style="--accent:'+f.color+'"><div class="force-art">'+forceArt(k)+'</div><div class="force-inner">'+
-  '<div class="kicker" style="color:'+f.color+'">'+f.symbol+' '+esc(f.name)+'</div><h3>'+esc(f.army)+'</h3><dl>'+
+  '<div class="kicker" style="color:'+f.color+'">'+f.symbol+' '+esc(f.name)+'</div><h3>'+esc(f.army)+'</h3><p class="aim">'+esc(f.aim[0])+'</p><dl>'+
+  '<dt>Command</dt><dd>'+esc(f.command[0])+'</dd>'+(f.designation?'<dt>Imperial file</dt><dd>'+esc(f.designation[0])+'</dd>':'')+'<dt>Disposition</dt><dd>'+esc(f.disposition)+'</dd>'+
   '<dt>Detachments</dt><dd>'+esc(f.detachment)+'</dd><dt>Deployment</dt><dd>'+esc(f.details)+'</dd>'+
   (f.reserve?'<dt>Reserve</dt><dd>'+esc(f.reserve)+'</dd>':'')+(f.note?'<dt>Phase II</dt><dd>'+esc(f.note)+'</dd>':'')+'</dl></div></article>').join('');
 
 // Honours
 const tags=list=>list.map(h=>'<span class="honour">'+esc(h)+'</span>').join('');
 $('honour-list').innerHTML=Object.values(factions).map(f=>'<article class="army" style="--accent:'+f.color+'"><h3>'+esc(f.name)+'</h3>'+
-  '<div class="honours-group"><div class="kicker">Battle honours</div>'+tags(f.honours)+'</div>'+
-  (f.skills?'<div class="honours-group"><div class="kicker">Battle skills</div>'+tags(f.skills)+'</div>':'')+'</article>').join('');
+  '<div class="honours-group"><div class="kicker">Battle honours</div>'+(f.honours.length?tags(f.honours):'<span class="small">None yet</span>')+'</div>'+
+  '<div class="honours-group"><div class="kicker">Battle skills</div>'+(f.skills.length?tags(f.skills):'<span class="small">None yet</span>')+(f.pending?'<p class="small">'+esc(f.pending[0])+'</p>':'')+'</div></article>').join('');
+$('card-ref').innerHTML='<details class="card-ref"><summary>Card reference</summary><div class="cards">'+cardReference.map(c=>'<div class="card"><span class="kicker">'+(c[1]==='honour'?'Battle honour':'Battle skill')+'</span><strong>'+esc(c[0])+'</strong><p>'+esc(c[2])+'</p></div>').join('')+
+  '</div><p class="small">One upgrade per unit. Up to three campaign upgrades per battle, revealed when battle formations are declared.</p></details>';
 
 // Hero counters
 $('count').textContent=two(count)+'/'+battles.length;
@@ -509,7 +991,7 @@ $('progress').textContent=count+' of '+battles.length+' engagements recorded';
 
 
 $('gallery-grid').innerHTML=[{key:'phase',title:'The Mannheim Gap',art:phaseArt()},...battles.filter(b=>b.phase===1).map(b=>({key:b.phase+'-'+b.slot,title:b.title,art:battleArt(b)}))].map(x=>'<button class="gallery-tile" data-gallery="'+x.key+'">'+x.art+'<span>'+esc(x.title)+'</span></button>').join('');
-function showDossier(key){let b=battles.find(b=>b.phase+'-'+b.slot===key);if(!b)return;let w=winner(b);$('dialog-content').innerHTML=battleArt(b)+'<div class="dossier-content"><div class="kicker">Phase '+phases[b.phase-1].roman+' / Engagement '+two(b.slot)+'</div><h2>'+esc(b.title||'Mission title unconfirmed')+'</h2><div class="dossier-score"><div>'+factionLabel(b.a)+'<strong>'+(b.score?b.score[0]:'—')+'</strong></div><span>VS</span><div>'+factionLabel(b.b)+'<strong>'+(b.score?b.score[1]:'—')+'</strong></div></div><h3>'+(w==='draw'?'Draw':w?esc(factions[w].name)+' victory':'Result unrecorded')+'</h3><p>'+esc(b.note||'Awaiting report.')+'</p><h3>Mission &amp; agenda</h3><p>'+esc(b.brief||'Original individual briefing not yet archived.')+'</p>'+reportHTML(b)+'<p class="small">Concept illustration, not a verified depiction of specific units or terrain.</p></div>';$('battle-dialog').showModal()}
+function showDossier(key){let b=battles.find(b=>b.phase+'-'+b.slot===key);if(!b)return;let w=winner(b);$('dialog-content').innerHTML=battleArt(b)+'<div class="dossier-content"><div class="kicker">Phase '+phases[b.phase-1].roman+' / Engagement '+two(b.slot)+'</div><h2>'+esc(b.title||'Mission title unconfirmed')+'</h2><div class="dossier-score"><div>'+factionLabel(b.a)+'<strong>'+(b.score?b.score[0]:'—')+'</strong></div><span>VS</span><div>'+factionLabel(b.b)+'<strong>'+(b.score?b.score[1]:'—')+'</strong></div></div><h3>'+(w==='draw'?'Draw':w?esc(factions[w].name)+' victory':'Result unrecorded')+'</h3><p>'+esc(b.note||'Awaiting report.')+'</p>'+(b.hook?'<p class="hook">'+esc(b.hook[0])+'</p>':'')+(b.agendas?'<h3>Agendas &amp; rewards</h3>'+resultHTML(b):'')+reportHTML(b)+'<p class="small">Concept illustration, not a verified depiction of specific units or terrain.</p></div>';$('battle-dialog').showModal()}
 $('battles').onclick=e=>{let b=e.target.closest('[data-dossier]');if(b)showDossier(b.dataset.dossier)};
 $('gallery-grid').onclick=e=>{let b=e.target.closest('[data-gallery]');if(!b)return;if(b.dataset.gallery==='phase'){$('dialog-content').innerHTML=phaseArt()+'<div class="dossier-content"><h2>The Mannheim Gap</h2><p>Concept illustration of Phase I.</p></div>';$('battle-dialog').showModal()}else showDossier(b.dataset.gallery)};
 $('close-dossier').onclick=()=>$('battle-dialog').close();
@@ -519,7 +1001,7 @@ let language='en';try{const q=new URLSearchParams(location.search).get('lang');l
 const originalText=new WeakMap(),originalAttrs=new WeakMap();
 function translated(s){const trimmed=s.trim();if(!trimmed)return s;let out=spanish[trimmed];
 if(out===undefined){const patterns=[
-[/^(\d+) of (\d+) engagements recorded$/,'$1 de $2 enfrentamientos registrados'],[/^Complete · (\d+)\/(\d+)$/,'Completada · $1/$2'],[/^(\d+)\/(\d+) recorded$/,'$1/$2 registradas'],[/^(\d+) \/ (\d+) recorded$/,'$1 / $2 registradas'],[/^Phase ([IVX]+) \/ Engagements$/,'Fase $1 / Enfrentamientos'],[/^Phase ([IVX]+) \/ Engagement (\d+)$/,'Fase $1 / Enfrentamiento $2'],[/^Phase ([IVX]+)$/,'Fase $1'],[/^PH ([IVX]+) \/ ENG (\d+)$/,'F $1 / BAT $2'],[/^FIELD ILLUSTRATION \/ (\d+)$/,'ILUSTRACIÓN DE CAMPO / $1'],[/^No results recorded in Phase ([IVX]+) yet\.$/,'Aún no hay resultados registrados en la Fase $1.'],[/^Every Phase ([IVX]+) engagement has a recorded result\.$/,'Todos los enfrentamientos de la Fase $1 tienen resultado registrado.'],[/^No engagements match this filter\.$/,'No hay enfrentamientos que coincidan con este filtro.'],[/^Aeldari victory$/,'Victoria aeldari'],[/^Orks victory$/,'Victoria orka'],[/^White Scars victory$/,'Victoria de las Cicatrices Blancas'],[/^Astra Militarum victory$/,'Victoria del Astra Militarum'],[/^Open (.+) dossier$/,(m,t)=>'Abrir expediente de '+(spanish[t]||t)],[/^(.+) — campaign illustration$/,(m,t)=>(spanish[t]||t)+' — ilustración de campaña'],[/^(.+) — force illustration$/,(m,t)=>(spanish[t]||t)+' — ilustración de facción'],[/^White Scars — detail of Crossing Paths$/,'Cicatrices Blancas — detalle de Caminos que se cruzan'],[/^([✥◆ϟ◇]) (.+)$/,(m,i,t)=>i+' '+(spanish[t]||t)]];
+[/^(\d+) of (\d+) engagements recorded$/,'$1 de $2 enfrentamientos registrados'],[/^Complete · (\d+)\/(\d+)$/,'Completada · $1/$2'],[/^(\d+)\/(\d+) recorded$/,'$1/$2 registradas'],[/^(\d+) \/ (\d+) recorded$/,'$1 / $2 registradas'],[/^Phase ([IVX]+) \/ Engagements$/,'Fase $1 / Enfrentamientos'],[/^Phase ([IVX]+) \/ Engagement (\d+)$/,'Fase $1 / Enfrentamiento $2'],[/^Phase ([IVX]+)$/,'Fase $1'],[/^PH ([IVX]+) \/ ENG (\d+)$/,'F $1 / BAT $2'],[/^FIELD ILLUSTRATION \/ (\d+)$/,'ILUSTRACIÓN DE CAMPO / $1'],[/^No results recorded in Phase ([IVX]+) yet\.$/,'Aún no hay resultados registrados en la Fase $1.'],[/^Every Phase ([IVX]+) engagement has a recorded result\.$/,'Todos los enfrentamientos de la Fase $1 tienen resultado registrado.'],[/^No engagements match this filter\.$/,'No hay enfrentamientos que coincidan con este filtro.'],[/^Aeldari victory$/,'Victoria aeldari'],[/^Orks victory$/,'Victoria orka'],[/^White Scars victory$/,'Victoria de las Cicatrices Blancas'],[/^Astra Militarum victory$/,'Victoria del Astra Militarum'],[/^Open (.+) dossier$/,(m,t)=>'Abrir expediente de '+(spanish[t]||t)],[/^(.+) — campaign illustration$/,(m,t)=>(spanish[t]||t)+' — ilustración de campaña'],[/^(.+) — force illustration$/,(m,t)=>(spanish[t]||t)+' — ilustración de facción'],[/^White Scars — detail of Crossing Paths$/,'Cicatrices Blancas — detalle de Caminos que se cruzan'],[/^([✥◆ϟ◇]) (.+)$/,(m,i,t)=>i+' '+(spanish[t]||t)],[/^Phase ([IVX]+) \/ (.+)$/,(m,r,t)=>'Fase '+r+' / '+(spanish[t]||t)]];
 for(const [p,r] of patterns){if(p.test(trimmed)){out=trimmed.replace(p,r);break}}}
 return out===undefined?s:s.replace(trimmed,()=>out)}
 function localize(root=document.body){if(!root||!document.createTreeWalker)return;const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walk.nextNode()){if(n.parentElement?.closest('script,style,button[lang]'))continue;if(!originalText.has(n))originalText.set(n,n.nodeValue);const source=originalText.get(n);n.nodeValue=language==='es'?translated(source):source}
@@ -530,7 +1012,11 @@ $('lang-en').onclick=()=>setLanguage('en');$('lang-es').onclick=()=>setLanguage(
 const renderEnglish=render;render=function(){renderEnglish();localize()};
 const showDossierEnglish=showDossier;showDossier=function(key){showDossierEnglish(key);localize()};
 const openGalleryEnglish=$('gallery-grid').onclick;$('gallery-grid').onclick=function(e){openGalleryEnglish(e);localize()};
+function phaseFromHash(){const m=location.hash.match(/^#phase-(\d)$/);if(m&&phases.some(x=>x.id===+m[1])){phase=+m[1];filter='all';return true}return false}
+window.addEventListener('hashchange',()=>{if(phaseFromHash()){render();$('operations').scrollIntoView()}});
+const openedFromHash=phaseFromHash();
 render();
+if(openedFromHash)setTimeout(()=>$('operations').scrollIntoView(),60);
 </script>
 </body>
 </html>
